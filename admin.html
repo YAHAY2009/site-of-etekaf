@@ -37,6 +37,8 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
 <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل درخواست‌ها</span></div><div class="stat"><b id="pendingCount">۰</b><span>در انتظار بررسی</span></div><div class="stat"><b id="approvedCount">۰</b><span>تأییدشده</span></div></div>
 <div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
 </div>
+
+<div class="panel"><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
 </section>
 </main>
 <script>
@@ -55,7 +57,7 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await loadRows();
+   showDashboard();await loadRows();await loadPayments();
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -69,6 +71,24 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    const {data,error}=await client.from('registrations').select('id,student_name,grade,school,guardian_name,guardian_phone,student_phone,experience,notes,status,created_at').order('created_at',{ascending:false}).limit(500);
    if(error){$('dashboardStatus').textContent='دریافت اطلاعات ناموفق بود. دسترسی مدیر و سیاست‌های امنیتی پایگاه داده را بررسی کنید.';return;}
    allRows=data||[];render();
+ }
+
+ async function loadPayments(){
+  $('paymentStatus').textContent='در حال دریافت رسیدها...';
+  const {data,error}=await client.from('payment_submissions').select('id,payer_name,guardian_phone,amount_toman,receipt_path,status,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){$('paymentStatus').textContent='دریافت رسیدها ناموفق بود؛ مهاجرت پرداخت و سیاست‌های امنیتی را اجرا و بررسی کنید.';return;}
+  const body=$('paymentRows');body.replaceChildren();$('paymentEmpty').classList.toggle('hidden',(data||[]).length!==0);
+  for(const r of (data||[])){
+   const tr=document.createElement('tr');
+   [r.payer_name,r.guardian_phone,new Intl.NumberFormat('fa-IR').format(r.amount_toman)+' تومان',new Date(r.created_at).toLocaleDateString('fa-IR')].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.appendChild(td);});
+   const receiptCell=document.createElement('td'),link=document.createElement('a');link.textContent='در حال آماده‌سازی...';link.href='#';link.rel='noopener';receiptCell.appendChild(link);tr.appendChild(receiptCell);
+   const {data:urlData,error:urlError}=await client.storage.from('payment-receipts').createSignedUrl(r.receipt_path,300);
+   if(urlError||!urlData?.signedUrl){link.textContent='تصویر در دسترس نیست';}else{link.textContent='مشاهده رسید';link.href=urlData.signedUrl;link.target='_blank';}
+   const statusCell=document.createElement('td'),sel=document.createElement('select');
+   [['pending','در انتظار بررسی'],['approved','تأییدشده'],['rejected','ردشده']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);});
+   sel.value=r.status;sel.addEventListener('change',async()=>{sel.disabled=true;const {error:updateError}=await client.from('payment_submissions').update({status:sel.value}).eq('id',r.id);sel.disabled=false;if(updateError){$('paymentStatus').textContent='تغییر وضعیت رسید ذخیره نشد.';sel.value=r.status;}else{r.status=sel.value;$('paymentStatus').textContent='وضعیت رسید به‌روزرسانی شد.';}});statusCell.appendChild(sel);tr.appendChild(statusCell);body.appendChild(tr);
+  }
+  $('paymentStatus').textContent='تعداد رسیدها: '+new Intl.NumberFormat('fa-IR').format((data||[]).length);
  }
  function render(){
    const filter=$('filter').value;
@@ -91,7 +111,7 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    if(error){$('dashboardStatus').textContent='تغییر وضعیت ذخیره نشد.';await loadRows();return;}
    const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
  }
- $('filter').addEventListener('change',render);$('refresh').addEventListener('click',loadRows);
+ $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await loadRows();await loadPayments();});$('refreshPayments').addEventListener('click',loadPayments);
  client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
  verifyAndLoad();
 })();
