@@ -56,6 +56,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .tap-feedback{animation:tapFeedback .34s cubic-bezier(.2,.8,.2,1)}@keyframes tapFeedback{0%{transform:scale(1)}38%{transform:scale(.94)}72%{transform:scale(1.025)}100%{transform:scale(1)}}
 .ripple{z-index:0;background:radial-gradient(circle,#ffffffa8 0,#ffffff55 48%,transparent 72%)}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.pill{animation:none!important}.tap-feedback{animation:none!important}}
+
+/* افکت‌های پررنگ‌تر کلیک؛ حلقه طلایی، موج نور و ضربه واضح */
+.ripple{z-index:3;background:radial-gradient(circle,#fff 0%,#ffe8a6 18%,#f0c85e88 48%,transparent 72%);animation:ripple .9s cubic-bezier(.12,.7,.25,1) forwards;mix-blend-mode:screen}
+@keyframes ripple{to{transform:scale(8);opacity:0}}
+.tap-feedback{animation:tapFeedback .52s cubic-bezier(.16,1.3,.3,1)!important;box-shadow:0 0 0 3px #f0d99b88,0 0 26px #e4bd5b99!important;filter:brightness(1.12)}
+@keyframes tapFeedback{0%{transform:scale(1);filter:brightness(1)}22%{transform:scale(.91);filter:brightness(1.25)}58%{transform:scale(1.075);filter:brightness(1.16)}78%{transform:scale(.985)}100%{transform:scale(1);filter:brightness(1)}}
+.btn:hover,.dots-btn:hover{box-shadow:0 0 0 4px #f0d99b33,0 14px 34px #d8b45d55}
+.card:hover,.step:hover,.location-panel:hover{box-shadow:0 0 0 2px #d8b45d88,0 25px 55px #063e3530}
+@media(prefers-reduced-motion:reduce){.ripple,.tap-feedback{animation:none!important}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
