@@ -20,6 +20,15 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
 .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f4eb;color:var(--deep)}td select{min-width:125px;padding:7px}.logout{float:left;background:#ffffff1a;color:white;border:1px solid #ffffff55;margin:0}
 .empty{text-align:center;padding:35px;color:var(--muted)}.danger{color:#9a493b}
 @media(max-width:600px){main{margin:18px auto}.panel{padding:17px}.stats{grid-template-columns:1fr 1fr}header h1{font-size:18px}}
+
+/* انیمیشن و بازخورد کلیک پنل مدیریت */
+button,input,select{transition:transform .2s,box-shadow .2s,border-color .2s,filter .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #063e3520;filter:brightness(1.03)}button:active{transform:scale(.96)}
+.panel{transition:transform .25s,box-shadow .25s,border-color .25s}.panel:hover{box-shadow:0 20px 50px #063e3518;border-color:#d6bd7b}
+input:focus,select:focus{border-color:#0c7566;box-shadow:0 0 0 3px #0c756619;outline:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d8b45d;outline-offset:3px}
+.tap-feedback{animation:adminTap .34s ease}@keyframes adminTap{0%{transform:scale(1)}40%{transform:scale(.95)}75%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.tap-feedback{animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -116,6 +125,7 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    if(error){$('dashboardStatus').textContent='تغییر وضعیت ذخیره نشد.';await loadRows();return;}
    const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
  }
+  document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target||target.disabled)return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),380);});
  $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await loadRows();await loadPayments();});$('refreshPayments').addEventListener('click',loadPayments);
  client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
  verifyAndLoad();
