@@ -25,6 +25,12 @@ create table if not exists public.admins (
 alter table public.registrations enable row level security;
 alter table public.admins enable row level security;
 
+-- سطح دسترسی SQL؛ سیاست‌های RLS پایین‌تر مشخص می‌کنند هر کاربر چه ردیفی را می‌بیند.
+grant usage on schema public to anon, authenticated;
+grant insert on public.registrations to anon, authenticated;
+grant select, update on public.registrations to authenticated;
+grant select on public.admins to authenticated;
+
 create or replace function public.is_etekaf_admin()
 returns boolean language sql stable security definer
 set search_path = public
