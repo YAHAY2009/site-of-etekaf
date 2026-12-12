@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#043c37">
+<title>پنل مدیریت اعتکاف | مسجد ثامن‌الائمه آبادان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--deep:#043c37;--teal:#07594f;--gold:#d8b45d;--cream:#fbf8ef;--ink:#193b35;--muted:#718078;--line:#e7e1d3}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8}
+header{background:linear-gradient(120deg,var(--deep),var(--teal));color:white;padding:22px 4%}
+header h1{margin:0;font-size:21px}header p{margin:4px 0 0;color:#d4e6df;font-size:13px}
+main{width:min(1100px,94%);margin:35px auto}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 16px 45px #063e3510;margin-bottom:20px}
+h2{font-size:19px;color:var(--deep);margin:0 0 15px}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d8ded8;border-radius:10px;background:#fffefa}
+button{font:inherit;border:0;border-radius:10px;padding:10px 17px;background:linear-gradient(120deg,#f0d99b,var(--gold));color:#193b35;font-weight:800;cursor:pointer;margin-top:14px}
+button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:220px}.status{font-size:13px;margin-top:12px;color:var(--teal);white-space:pre-wrap}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fffdf7}.stat b{display:block;font-size:23px;color:var(--teal)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f4eb;color:var(--deep)}td select{min-width:125px;padding:7px}.logout{float:left;background:#ffffff1a;color:white;border:1px solid #ffffff55;margin:0}
+.empty{text-align:center;padding:35px;color:var(--muted)}.danger{color:#9a493b}
+@media(max-width:600px){main{margin:18px auto}.panel{padding:17px}.stats{grid-template-columns:1fr 1fr}header h1{font-size:18px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+</head>
+<body>
+<header><button id="logout" class="logout hidden">خروج امن</button><h1>پنل مدیریت اعتکاف دانش‌آموزی</h1><p>مسجد ثامن‌الائمه(ع) آبادان · دسترسی ویژه مدیران مجاز</p></header>
+<main>
+<section id="setupWarning" class="panel hidden"><h2>اتصال سامانه تکمیل نشده است</h2><p class="muted">ابتدا نشانی پروژه و کلید عمومی Supabase را در فایل supabase-config.js قرار دهید و جدول‌ها و سیاست‌های امنیتی را طبق فایل supabase-schema.sql بسازید.</p></section>
+<section id="loginPanel" class="panel">
+<h2>ورود مدیر</h2><p class="muted">این بخش فقط برای حساب‌هایی است که برگزارکننده در فهرست مدیران مجاز ثبت کرده است.</p>
+<form id="loginForm"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">ورود به پنل</button></form><div id="loginStatus" class="status" role="status"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="row"><div><h2>مدیریت پیش‌ثبت‌نام‌ها</h2><p class="muted">اطلاعات فقط پس از احراز هویت و تأیید دسترسی مدیر از پایگاه داده خوانده می‌شود.</p></div><div><label for="filter">فیلتر وضعیت</label><select id="filter"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div><div><button id="refresh" class="secondary">به‌روزرسانی فهرست</button></div></div>
+<div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل درخواست‌ها</span></div><div class="stat"><b id="pendingCount">۰</b><span>در انتظار بررسی</span></div><div class="stat"><b id="approvedCount">۰</b><span>تأییدشده</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
+</div>
+</section>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const configured=window.ETEKAF_SUPABASE_URL && window.ETEKAF_SUPABASE_ANON_KEY && window.supabase;
+ if(!configured){$('setupWarning').classList.remove('hidden');$('loginPanel').classList.add('hidden');return;}
+ const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
+ let allRows=[];
+ const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+ const statusName=s=>({pending:'در انتظار بررسی',approved:'تأییدشده',rejected:'ردشده'}[s]||s);
+ function showLogin(){ $('loginPanel').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');}
+ function showDashboard(){ $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');}
+ async function verifyAndLoad(){
+   const {data:{session}}=await client.auth.getSession();
+   if(!session){showLogin();return;}
+   const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+   if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
+   showDashboard();await loadRows();
+ }
+ $('loginForm').addEventListener('submit',async e=>{
+   e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
+   const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+   if(error){$('loginStatus').textContent='ورود انجام نشد. ایمیل و رمز را بررسی کنید.';return;}
+   await verifyAndLoad();
+ });
+ $('logout').addEventListener('click',async()=>{await client.auth.signOut();showLogin();});
+ async function loadRows(){
+   $('dashboardStatus').textContent='در حال دریافت اطلاعات...';
+   const {data,error}=await client.from('registrations').select('id,student_name,grade,school,guardian_name,guardian_phone,student_phone,experience,notes,status,created_at').order('created_at',{ascending:false}).limit(500);
+   if(error){$('dashboardStatus').textContent='دریافت اطلاعات ناموفق بود. دسترسی مدیر و سیاست‌های امنیتی پایگاه داده را بررسی کنید.';return;}
+   allRows=data||[];render();
+ }
+ function render(){
+   const filter=$('filter').value;
+   const rows=filter==='all'?allRows:allRows.filter(r=>r.status===filter);
+   $('totalCount').textContent=fa(allRows.length);$('pendingCount').textContent=fa(allRows.filter(r=>r.status==='pending').length);$('approvedCount').textContent=fa(allRows.filter(r=>r.status==='approved').length);
+   const body=$('rows');body.replaceChildren();$('empty').classList.toggle('hidden',rows.length!==0);
+   rows.forEach(r=>{
+     const tr=document.createElement('tr');
+     const values=[r.student_name,r.grade,r.school,r.guardian_name+' · '+r.guardian_phone,r.experience||'—',new Date(r.created_at).toLocaleDateString('fa-IR')];
+     values.forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.appendChild(td);});
+     const td=document.createElement('td'),sel=document.createElement('select');
+     [['pending','در انتظار بررسی'],['approved','تأییدشده'],['rejected','ردشده']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);});sel.value=r.status;sel.addEventListener('change',()=>updateStatus(r.id,sel.value,sel));td.appendChild(sel);tr.appendChild(td);body.appendChild(tr);
+     if(r.student_phone||r.notes){const detail=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=7;cell.className='muted';cell.textContent=[r.student_phone?'همراه دانش‌آموز: '+r.student_phone:'',r.notes?'توضیحات: '+r.notes:''].filter(Boolean).join(' | ');detail.appendChild(cell);body.appendChild(detail);}
+   });
+   $('dashboardStatus').textContent='آخرین دریافت: '+new Date().toLocaleTimeString('fa-IR');
+ }
+ async function updateStatus(id,status,select){
+   select.disabled=true;const {error}=await client.from('registrations').update({status}).eq('id',id);
+   select.disabled=false;
+   if(error){$('dashboardStatus').textContent='تغییر وضعیت ذخیره نشد.';await loadRows();return;}
+   const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
+ }
+ $('filter').addEventListener('change',render);$('refresh').addEventListener('click',loadRows);
+ client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
+ verifyAndLoad();
+})();
+</script>
+</body></html>
