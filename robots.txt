@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yahay2009.github.io/site-of-etekaf/sitemap.xml
