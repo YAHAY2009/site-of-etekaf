@@ -35,6 +35,27 @@ footer{background:#032f2b;color:#dcebe5;padding:35px 0;text-align:center}footer 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}.ripple{position:absolute;border-radius:50%;background:#ffffff70;transform:scale(0);animation:ripple .65s linear;pointer-events:none}@keyframes ripple{to{transform:scale(4);opacity:0}}
 @media(max-width:760px){.nav{min-height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;right:4%;left:4%;padding:16px;background:#043c37;border:1px solid #ffffff22;border-radius:14px;flex-direction:column;align-items:stretch;gap:8px}nav.open{display:flex}nav a{padding:7px}.hero{padding:65px 0}.cards,.steps,.location-grid{grid-template-columns:1fr}.location-art{min-height:210px}section{padding:54px 0}.form-body{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* جلوه‌های تعاملی و پرداخت بصری */
+:root{--shadow:0 20px 55px #063e3518}
+body{background-image:radial-gradient(#d8b45d12 1px,transparent 1px);background-size:22px 22px}
+header{box-shadow:0 8px 28px #032f2b18}
+.brand-mark{box-shadow:0 0 0 5px #ffffff08,0 8px 22px #001e1930;transition:transform .35s,box-shadow .35s}
+.brand:hover .brand-mark{transform:rotate(-12deg) scale(1.08);box-shadow:0 0 0 7px #ffffff0d,0 10px 26px #001e1940}
+.hero{isolation:isolate}.hero:before{animation:ornamentFloat 16s ease-in-out infinite alternate}.hero:after{animation:ornamentFloat 19s ease-in-out infinite alternate-reverse}
+@keyframes ornamentFloat{from{translate:0 0;rotate:0deg}to{translate:18px -14px;rotate:9deg}}
+.pill{box-shadow:inset 0 0 18px #ffffff0a;animation:pillGlow 4s ease-in-out infinite}
+@keyframes pillGlow{50%{box-shadow:inset 0 0 22px #f0d99b18,0 0 22px #f0d99b12}}
+.btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s}.btn:hover{filter:brightness(1.045);transform:translateY(-4px) scale(1.015)}.btn:active{transform:translateY(1px) scale(.96);filter:brightness(.97)}
+.card,.step,.location-panel,.form-shell,.faq details{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.card:hover,.step:hover,.location-panel:hover{transform:translateY(-5px);box-shadow:0 22px 48px #063e3520}
+.gallery-grid img{transition:transform .35s,box-shadow .35s,filter .35s;cursor:zoom-in}.gallery-grid img:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 22px 45px #063e3530;filter:saturate(1.08)}
+.faq summary{transition:color .2s,transform .2s}.faq summary:hover{color:#a27b27;transform:translateX(-3px)}
+a,button,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d8b45d;outline-offset:3px}
+.tap-feedback{animation:tapFeedback .34s cubic-bezier(.2,.8,.2,1)}@keyframes tapFeedback{0%{transform:scale(1)}38%{transform:scale(.94)}72%{transform:scale(1.025)}100%{transform:scale(1)}}
+.ripple{z-index:0;background:radial-gradient(circle,#ffffffa8 0,#ffffff55 48%,transparent 72%)}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.pill{animation:none!important}.tap-feedback{animation:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -45,7 +66,7 @@ footer{background:#032f2b;color:#dcebe5;padding:35px 0;text-align:center}footer 
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">✦</span><span>اعتکاف دانش‌آموزی<small>مسجد ثامن‌الائمه(ع) · آبادان</small></span></a>
 <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="منوی اصلی"><a href="#about">معرفی</a><a href="#mosque">مسجد میزبان</a><a href="#program">برنامه</a><a href="#register">پیش‌ثبت‌نام</a><a href="#payment">پرداخت هزینه</a><a href="#faq">سؤالات</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
+<nav id="nav" aria-label="منوی اصلی"><a href="#about">معرفی</a><a href="#mosque">مسجد میزبان</a><a href="#program">برنامه</a><a href="#register">پیش‌ثبت‌نام</a><a href="#payment">پرداخت هزینه</a><a href="#gallery">گالری</a><a href="#faq">سؤالات</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
@@ -113,7 +134,7 @@ adminMenuBtn.addEventListener('click',()=>{const open=adminDropdown.classList.to
 document.addEventListener('click',e=>{if(!e.target.closest('.admin-menu')){adminDropdown.classList.remove('open');adminMenuBtn.setAttribute('aria-expanded','false');}});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(()=>s.remove(),700)});
+document.addEventListener('click',e=>{const target=e.target.closest('a,button,summary,[role="button"]');if(!target||target.hasAttribute('disabled'))return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),380);if(target.matches('a,button')){const r=target.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';target.appendChild(s);setTimeout(()=>s.remove(),700);}});
 document.getElementById('registrationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]');if(!form.reportValidity())return;if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY||window.ETEKAF_SUPABASE_URL.includes('YOUR_')){status.textContent='سامانه ثبت‌نام هنوز توسط مسئول فنی پیکربندی نشده است.';return;}button.disabled=true;status.textContent='در حال ارسال امن اطلاعات...';try{const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const data=Object.fromEntries(new FormData(form).entries());const payload={student_name:data.studentName?.trim(),grade:data.grade,school:data.school?.trim(),city:data.city?.trim()||'آبادان',guardian_name:data.guardianName?.trim(),guardian_phone:data.guardianPhone?.trim(),student_phone:data.studentPhone?.trim()||null,experience:data.experience||null,notes:data.notes?.trim()||null};const {error}=await client.from('registrations').insert([payload]);if(error)throw error;form.reset();status.textContent='پیش‌ثبت‌نام با موفقیت دریافت شد. نتیجه بررسی از سوی برگزارکنندگان اطلاع‌رسانی خواهد شد.';}catch(err){console.error('Registration submission failed:',err);status.textContent='ارسال انجام نشد. لطفاً بعداً دوباره تلاش کنید یا با مسئول ثبت‌نام تماس بگیرید.';}finally{button.disabled=false;}});
 
 document.getElementById('paymentForm').addEventListener('submit',async e=>{
