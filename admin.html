@@ -39,6 +39,8 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
 </div>
 
 <div class="panel"><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
+
+<div class="panel"><h2>مدیریت گالری تصاویر سایت</h2><p class="muted">فقط مدیر واردشده می‌تواند تصویر اضافه یا حذف کند. تصاویر منتشرشده در صفحه اصلی برای همه قابل مشاهده‌اند.</p><form id="galleryUploadForm"><label for="galleryFiles">انتخاب تصاویر (JPG، PNG یا WEBP؛ هر تصویر حداکثر ۸ مگابایت)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button id="galleryUploadButton" type="submit">بارگذاری و انتشار تصاویر</button></form><div id="galleryAdminStatus" class="status" role="status"></div><div id="galleryAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px"></div></div>
 </section>
 </main>
 <script>
@@ -57,7 +59,7 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await loadRows();await loadPayments();
+   showDashboard();await loadRows();await loadPayments();await loadGalleryAdmin();
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -73,7 +75,10 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
    allRows=data||[];render();
  }
 
- async function loadPayments(){
+ 
+  async function loadGalleryAdmin(){const box=$('galleryAdminList');box.replaceChildren();const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){$('galleryAdminStatus').textContent='دریافت گالری ناموفق بود؛ مهاجرت گالری را در Supabase اجرا کنید.';return;}for(const f of (data||[]).filter(x=>x.name&&!x.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(x.name))){const card=document.createElement('div');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:8px';const img=document.createElement('img');img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;img.alt='تصویر گالری';img.style.cssText='width:100%;height:130px;object-fit:cover;border-radius:8px';const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف تصویر';del.addEventListener('click',async()=>{if(!confirm('این تصویر از سایت حذف شود؟'))return;del.disabled=true;const {error:removeError}=await client.storage.from('site-gallery').remove([f.name]);if(removeError){$('galleryAdminStatus').textContent='حذف تصویر انجام نشد.';del.disabled=false;}else{$('galleryAdminStatus').textContent='تصویر حذف شد.';await loadGalleryAdmin();}});card.append(img,del);box.appendChild(card);}if(!box.children.length)box.textContent='هنوز تصویری بارگذاری نشده است.';}
+  $('galleryUploadForm').addEventListener('submit',async e=>{e.preventDefault();const files=Array.from($('galleryFiles').files||[]),button=$('galleryUploadButton');if(!files.length)return;if(files.some(f=>f.size>8388608||!['image/jpeg','image/png','image/webp'].includes(f.type))){$('galleryAdminStatus').textContent='فقط تصاویر JPG، PNG یا WEBP تا حجم ۸ مگابایت برای هر فایل مجاز است.';return;}button.disabled=true;$('galleryAdminStatus').textContent='در حال بارگذاری تصاویر...';try{for(const f of files){const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';const path=crypto.randomUUID()+'.'+ext;const {error}=await client.storage.from('site-gallery').upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;}$('galleryFiles').value='';$('galleryAdminStatus').textContent='تصاویر با موفقیت منتشر شدند.';await loadGalleryAdmin();}catch(err){console.error('Gallery upload failed:',err);$('galleryAdminStatus').textContent='بارگذاری کامل نشد. تنظیمات و دسترسی گالری را بررسی کنید.';}finally{button.disabled=false;}});
+  async function loadPayments(){
   $('paymentStatus').textContent='در حال دریافت رسیدها...';
   const {data,error}=await client.from('payment_submissions').select('id,payer_name,guardian_phone,amount_toman,receipt_path,status,created_at').order('created_at',{ascending:false}).limit(300);
   if(error){$('paymentStatus').textContent='دریافت رسیدها ناموفق بود؛ مهاجرت پرداخت و سیاست‌های امنیتی را اجرا و بررسی کنید.';return;}
