@@ -29,6 +29,16 @@ input:focus,select:focus{border-color:#0c7566;box-shadow:0 0 0 3px #0c756619;out
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d8b45d;outline-offset:3px}
 .tap-feedback{animation:adminTap .34s ease}@keyframes adminTap{0%{transform:scale(1)}40%{transform:scale(.95)}75%{transform:scale(1.02)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.tap-feedback{animation:none!important}}
+
+/* بازخورد کلیک برجسته در پنل مدیریت */
+button{position:relative;overflow:hidden}
+button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
+.tap-feedback{animation:adminTap .52s cubic-bezier(.16,1.3,.3,1)!important;box-shadow:0 0 0 4px #f0d99b99,0 0 30px #d8b45d99!important;filter:brightness(1.14)}
+@keyframes adminTap{0%{transform:scale(1)}22%{transform:scale(.9)}58%{transform:scale(1.08)}78%{transform:scale(.985)}100%{transform:scale(1)}}
+.admin-ripple{position:absolute;z-index:2;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0%,#ffe8a6 20%,#e4bd5b99 52%,transparent 73%);transform:scale(0);animation:adminRipple .9s ease-out forwards}
+@keyframes adminRipple{to{transform:scale(8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.admin-ripple,.tap-feedback{animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -125,7 +135,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    if(error){$('dashboardStatus').textContent='تغییر وضعیت ذخیره نشد.';await loadRows();return;}
    const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
  }
-  document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target||target.disabled)return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),380);});
+  document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target||target.disabled)return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),560);const r=target.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='admin-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';target.appendChild(s);setTimeout(()=>s.remove(),950);});
  $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await loadRows();await loadPayments();});$('refreshPayments').addEventListener('click',loadPayments);
  client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
  verifyAndLoad();
