@@ -42,7 +42,7 @@ button.secondary{background:#edf3ef;color:var(--teal)}button:disabled{opacity:.6
 <script>
 (() => {
  const $=id=>document.getElementById(id);
- const configured=window.ETEKAF_SUPABASE_URL && window.ETEKAF_SUPABASE_ANON_KEY && window.supabase;
+ const configured=window.supabase && typeof window.ETEKAF_SUPABASE_URL==='string' && window.ETEKAF_SUPABASE_URL.startsWith('https://') && !window.ETEKAF_SUPABASE_URL.includes('YOUR_') && typeof window.ETEKAF_SUPABASE_ANON_KEY==='string' && window.ETEKAF_SUPABASE_ANON_KEY.length>20 && !window.ETEKAF_SUPABASE_ANON_KEY.includes('YOUR_');
  if(!configured){$('setupWarning').classList.remove('hidden');$('loginPanel').classList.add('hidden');return;}
  const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
  let allRows=[];
