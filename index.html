@@ -434,7 +434,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <a class="location-art reveal" href="https://nshn.ir/b9sbPvlwy5aeeA" target="_blank" rel="noopener noreferrer" aria-label="باز کردن موقعیت مسجد ثامن‌الائمه در نشان"><img draggable="false" loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/fe5cd5e3-3d8f-435f-98a9-45d7c3585e25.jpg" alt="نشان مسجد ثامن‌الائمه علیه‌السلام"><span class="image-watermark" aria-hidden="true">اعتکاف دانش‌آموزی | مسجد ثامن‌الائمه آبادان</span></a><div class="map-caption" style="display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:relative!important;inset:auto!important;margin:12px auto 0;text-align:center;color:#07594f;font-weight:900;font-size:16px;padding:8px 14px;min-height:58px"><span aria-hidden="true" style="display:block!important;visibility:visible!important;opacity:1!important;font-size:38px;line-height:1;color:#b38a32;font-weight:900;text-shadow:0 1px 2px #ffffff">⬆</span><span style="display:block">نشانی مسجد در نقشه</span></div>
 </div></section>
 <section id="program"><div class="wrap"><div class="section-head reveal"><div class="kicker">همراه با برنامه‌های معنوی و فرهنگی</div><h2 class="section-title">در این چند روز چه می‌گذرد؟</h2><p class="lead">این بخش معرفی کلی است؛ جدول قطعی برنامه‌ها پس از تأیید مسئولان مسجد منتشر خواهد شد.</p></div>
-<div class="steps"><article class="step reveal"><div class="step-num">مرحله اول</div><h3>ورود و آشنایی</h3><p>پذیرش، استقرار، آشنایی با قوانین مسجد و شروع برنامه‌های عبادی.</p></article><article class="step reveal" role="button" tabindex="0" onclick="window.launchWorshipFriendshipEffect()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.launchWorshipFriendshipEffect()}"><div class="step-num">مرحله دوم</div><h3>عبادت و رفاقت</h3><p>قرائت قرآن، دعا، حلقه‌های معرفتی و برنامه‌های فرهنگی نوجوانان.</p></article><article class="step reveal"><div class="step-num">مرحله سوم</div><h3>جمع‌بندی و عهد تازه</h3><p>مرور تجربه اعتکاف و انتخاب قدم‌های کوچک برای ادامه مسیر معنوی.</p></article></div>
+<div class="steps"><article class="step reveal"><div class="step-num">مرحله اول</div><h3>ورود و آشنایی</h3><p>پذیرش، استقرار، آشنایی با قوانین مسجد و شروع برنامه‌های عبادی.</p></article><article class="step reveal" role="button" tabindex="0" onclick="window.launchWorshipFriendshipEffect()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.launchWorshipFriendshipEffect()}"><div class="step-num">مرحله دوم</div><h3>عبادت و رفاقت</h3><p>قرائت قرآن، دعا، حلقه‌های معرفتی و برنامه‌های فرهنگی نوجوانان.</p></article><article class="step reveal" role="button" tabindex="0" onclick="window.launchNewPromiseEffect()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.launchNewPromiseEffect()}"><div class="step-num">مرحله سوم</div><h3>جمع‌بندی و عهد تازه</h3><p>مرور تجربه اعتکاف و انتخاب قدم‌های کوچک برای ادامه مسیر معنوی.</p></article></div>
 </div></section>
 <section class="form-section" id="register"><div class="wrap"><div class="section-head reveal"><div class="kicker">قدم اول برای حضور</div><h2 class="section-title">فرم پیش‌ثبت‌نام اعتکاف دانش‌آموزی</h2><p class="lead">ویژه دانش‌آموزان پسر پایه هفتم، هشتم، نهم و دهم</p></div>
 <div class="form-shell reveal"><div class="form-banner"><h3>✦ اطلاعات متقاضی</h3><p>لطفاً اطلاعات را دقیق وارد کنید. تکمیل این فرم به‌تنهایی به معنی ثبت‌نام قطعی نیست.</p></div>
@@ -783,6 +783,65 @@ window.launchWorshipFriendshipEffect=function(){
  window.setTimeout(close,10000);
 };
 
+window.launchNewPromiseEffect=function(){
+ if(document.querySelector('.new-promise-scene'))return;
+ const scene=document.createElement('div');
+ scene.className='new-promise-scene';
+ scene.setAttribute('role','dialog');
+ scene.setAttribute('aria-label','نمایش بیست ثانیه‌ای جمع‌بندی اعتکاف و عهد تازه');
+ scene.innerHTML=`
+  <div class="np-panel">
+   <button class="np-close" type="button" aria-label="بستن">×</button>
+   <div class="np-stage np-review">
+    <div class="np-kicker">پایان یک سفر نورانی</div>
+    <div class="np-title">خاطرات خوب اعتکاف...</div>
+    <div class="np-memory-row"><span>📖</span><span>🤲</span><span>🤝</span><span>🌙</span></div>
+    <p>لحظه‌های قرآن، دعا و رفاقت را مرور کن</p>
+   </div>
+   <div class="np-stage np-write">
+    <div class="np-kicker">یک تصمیم کوچک، یک شروع بزرگ</div>
+    <div class="np-title">عهد تازه من</div>
+    <div class="np-paper"><span>✍️</span><strong>هر روز یک قدم به خدا نزدیک‌تر می‌شوم</strong><small>با قرآن • با مهربانی • با نماز</small></div>
+    <p>قرار نیست همه‌چیز یک‌شبه عوض شود؛ از یک قدم شروع کن.</p>
+   </div>
+   <div class="np-stage np-sunrise">
+    <div class="np-sun">☀️</div>
+    <div class="np-title">راه بندگی ادامه دارد...</div>
+    <div class="np-path">🌱　🌿　🌳　✨</div>
+    <div class="np-final">اعتکاف تمام می‌شود؛ عهد ما تازه می‌ماند.</div>
+   </div>
+   <div class="np-progress"><i></i></div>
+  </div>`;
+ const styleId='newPromiseEffectStyle';
+ if(!document.getElementById(styleId)){
+  const st=document.createElement('style');st.id=styleId;
+  st.textContent=`
+  .new-promise-scene{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:16px;background:rgba(0,27,20,.82);backdrop-filter:blur(8px);animation:npFade .3s ease both}
+  .np-panel{position:relative;box-sizing:border-box;width:min(92vw,580px);min-height:360px;overflow:hidden;border:2px solid #e6c875;border-radius:26px;padding:48px 18px 42px;background:linear-gradient(145deg,#fffdf2,#e3f5e9);color:#164d3c;text-align:center;box-shadow:0 24px 90px #0009}
+  .np-close{position:absolute;top:9px;left:12px;z-index:5;width:36px;height:36px;border:0;border-radius:50%;background:#164d3c;color:white;font-size:26px;cursor:pointer}
+  .np-stage{position:absolute;inset:48px 14px 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;opacity:0;pointer-events:none}
+  .np-kicker{font-size:14px;font-weight:900;color:#98721e}.np-title{font-size:clamp(23px,5vw,31px);font-weight:1000;color:#07543d}
+  .np-memory-row{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,32px);font-size:clamp(38px,9vw,58px);padding:10px 0}
+  .np-memory-row span{animation:npMemory 1.2s ease-in-out infinite alternate}.np-memory-row span:nth-child(2){animation-delay:.15s}.np-memory-row span:nth-child(3){animation-delay:.3s}.np-memory-row span:nth-child(4){animation-delay:.45s}
+  .np-stage p{margin:0;color:#4f7162;font-weight:800;font-size:15px;line-height:1.9}
+  .np-paper{width:min(90%,390px);min-height:125px;box-sizing:border-box;padding:18px 14px;border:2px dashed #c69b3d;border-radius:18px;background:repeating-linear-gradient(#fffdf5 0 34px,#e9dfc5 35px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 25px #5c48201c;animation:npPaper .9s ease both}
+  .np-paper span{font-size:32px}.np-paper strong{font-size:clamp(15px,3.8vw,19px);color:#15583f}.np-paper small{font-size:12px;color:#8c6b25;font-weight:900}
+  .np-sun{font-size:58px;filter:drop-shadow(0 0 18px #e6bc4b);animation:npSun 2s ease-in-out infinite alternate}
+  .np-path{font-size:clamp(25px,6vw,38px);letter-spacing:2px;animation:npGrow 1.4s ease both}
+  .np-final{font-size:clamp(17px,4.2vw,22px);font-weight:1000;color:#986e16;line-height:1.9}
+  .np-review{animation:npReview 20s linear both}.np-write{animation:npWrite 20s linear both}.np-sunrise{animation:npSunrise 20s linear both}
+  .np-progress{position:absolute;bottom:17px;left:18px;right:18px;height:6px;border-radius:9px;background:#d7e7dc;overflow:hidden}.np-progress i{display:block;width:100%;height:100%;background:#c59b3b;transform-origin:right;animation:npProgress 20s linear both}
+  @keyframes npFade{from{opacity:0}to{opacity:1}}@keyframes npMemory{from{transform:translateY(4px) scale(.92)}to{transform:translateY(-8px) scale(1.08)}}@keyframes npPaper{from{opacity:0;transform:translateY(28px) rotate(-3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}@keyframes npSun{from{transform:translateY(5px) scale(.9)}to{transform:translateY(-8px) scale(1.08)}}@keyframes npGrow{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}@keyframes npReview{0%,29%{opacity:1;transform:scale(1)}31%,100%{opacity:0;transform:scale(.96)}}@keyframes npWrite{0%,29%{opacity:0}31%,64%{opacity:1}66%,100%{opacity:0}}@keyframes npSunrise{0%,64%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}@keyframes npProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media(prefers-reduced-motion:reduce){.np-stage,.np-progress i,.np-memory-row span,.np-sun,.np-path,.np-paper{animation:none!important}.np-review{opacity:1}.np-write,.np-sunrise{opacity:0}}
+  `;
+  document.head.appendChild(st);
+ }
+ document.body.appendChild(scene);
+ const close=()=>scene.remove();
+ scene.querySelector('.np-close').addEventListener('click',close);
+ scene.addEventListener('click',e=>{if(e.target===scene)close()});
+ window.setTimeout(close,20000);
+};
 focusCards.forEach(card=>{
  card.setAttribute('role','button');
  card.setAttribute('tabindex','0');
