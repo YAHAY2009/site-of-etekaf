@@ -213,6 +213,19 @@ html[data-theme="black"] #mosque .location-panel {
   background: #1c2420 !important;
 }
 
+.faq-focus-card{
+ position:fixed!important;z-index:92!important;top:50%!important;left:50%!important;
+ width:min(90vw,620px)!important;max-width:calc(100vw - 32px)!important;
+ max-height:78vh!important;overflow:auto!important;margin:0!important;
+ padding:26px 24px!important;transform:translate(-50%,-50%)!important;
+ background:var(--paper)!important;color:var(--ink)!important;
+ border:2px solid var(--gold)!important;border-radius:20px!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 0 5px rgba(240,217,155,.25)!important;
+ animation:cardFocusIn .32s cubic-bezier(.16,1,.3,1) both!important;
+}
+.faq-focus-card h3{margin:0 0 12px;color:var(--deep);font-size:1.15rem;line-height:1.9}
+.faq-focus-card p{margin:0;color:var(--muted);line-height:2;font-size:1rem}
+@media(prefers-reduced-motion:reduce){.faq-focus-card{animation:none!important}}
 /* همان افکت بزرگ‌نمایی و مات‌شدن اطراف برای پرسش‌های متداول */
 #faq .faq details{cursor:zoom-in}
 #faq .faq details.focused-card{
@@ -397,14 +410,36 @@ focusCards.forEach(card=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();openFocusedCard(card);}
  });
 });
-/* کنترل مستقل سؤالات متداول؛ جلوگیری از تداخل رفتار پیش‌فرض details با افکت فوکوس */
+/* نمایش پرسش متداول در پنجره شناور؛ خود آکاردئون در جای اصلی باز نمی‌شود */
+let faqFocusCard=null;
+function closeFaqFocus(){
+ if(!faqFocusCard)return;
+ faqFocusCard.remove();
+ faqFocusCard=null;
+ focusBackdrop.classList.remove('visible');
+ document.body.style.overflow='';
+}
 document.querySelectorAll('#faq .faq details').forEach(item=>{
  item.querySelector('summary')?.addEventListener('click',e=>{
   e.preventDefault();
-  item.open=true;
-  openFocusedCard(item);
+  e.stopPropagation();
+  closeFocusedCard();
+  closeFaqFocus();
+  const popup=document.createElement('article');
+  popup.className='faq-focus-card';
+  const question=document.createElement('h3');
+  question.textContent=item.querySelector('summary')?.textContent||'پرسش متداول';
+  const answer=document.createElement('p');
+  answer.textContent=item.querySelector('p')?.textContent||'';
+  popup.append(question,answer);
+  document.body.appendChild(popup);
+  faqFocusCard=popup;
+  focusBackdrop.classList.add('visible');
+  document.body.style.overflow='hidden';
  });
 });
+focusBackdrop.addEventListener('click',closeFaqFocus);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFaqFocus();});
 focusBackdrop.addEventListener('click',closeFocusedCard);
 // بستن مطمئن پنجره با لمس خود کارت یا هر نقطه از لایه‌ی روی صفحه
 document.addEventListener('click',e=>{
