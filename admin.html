@@ -82,6 +82,95 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
 
 /* جلوگیری بازدارنده از ذخیره سریع تصاویر پیش‌نمایش پنل */
 img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-select:none!important;-webkit-user-select:none!important}
+
+/* داشبورد مدرن پنل مدیریت */
+:root{--admin-shadow:0 18px 55px rgba(8,65,49,.09);--admin-radius:22px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 85% 0%,#dff4e8 0,transparent 36%),linear-gradient(180deg,#f5faf6 0%,#edf5ef 100%);min-height:100vh}
+header{position:relative;isolation:isolate;overflow:hidden;padding:28px max(4%,calc((100% - 1120px)/2));background:linear-gradient(120deg,#063c32 0%,#08765b 58%,#0b8d68 100%);box-shadow:0 12px 36px #063e3525}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+header:before{width:260px;height:260px;left:-75px;top:-150px}
+header:after{width:170px;height:170px;left:90px;top:-115px}
+header h1{font-size:clamp(21px,3vw,30px);font-weight:900;letter-spacing:-.4px}
+header p{font-size:13px;opacity:.9}
+.logout{float:left;padding:9px 16px;border-radius:12px;background:#ffffff18;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px)}
+main{width:min(1120px,94%);margin:28px auto 70px}
+#loginPanel{max-width:520px;margin:6vh auto;padding:30px}
+#loginPanel h2{font-size:23px}
+#loginForm button{width:100%;padding:13px 20px}
+.panel{position:relative;background:rgba(255,255,255,.92);border:1px solid #deebe2;border-radius:var(--admin-radius);padding:25px;margin-bottom:22px;box-shadow:var(--admin-shadow);backdrop-filter:blur(10px)}
+.admin-section{scroll-margin-top:88px}
+.admin-section>h2,.admin-section .row h2{font-size:20px;font-weight:900;letter-spacing:-.2px;margin-bottom:5px}
+.section-kicker{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:#0a8a66;font-size:11px;font-weight:900;letter-spacing:.3px}
+.section-kicker:before{content:"";width:20px;height:3px;border-radius:5px;background:linear-gradient(90deg,#d9b45e,#0b9871)}
+.admin-nav{position:sticky;top:10px;z-index:20;display:flex;gap:9px;flex-wrap:wrap;padding:10px;margin:0 0 20px;border:1px solid #dcebe1;border-radius:17px;background:rgba(250,255,251,.9);box-shadow:0 10px 28px #164c3510;backdrop-filter:blur(14px)}
+.admin-nav a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;text-decoration:none;color:#315b49;font-size:12px;font-weight:800;transition:background .2s,transform .2s}
+.admin-nav a span{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#e6f4eb;color:#087654;font-size:10px}
+.admin-nav a:hover{background:#e8f6ed;transform:translateY(-1px)}
+.row{align-items:center;gap:16px}
+.row>div{min-width:180px}
+label{color:#315849;font-size:12px;font-weight:800}
+input,select,textarea{min-height:46px;border:1px solid #d9e5dc;border-radius:12px;background:#fbfdfb;padding:11px 14px;color:#173e30;transition:border-color .2s,box-shadow .2s,background .2s}
+input[type=file]{padding:9px;background:#f7fbf8}
+textarea{width:100%;resize:vertical;min-height:100px}
+input:focus,select:focus,textarea:focus{border-color:#0a9870;box-shadow:0 0 0 4px #0a987018;outline:none;background:#fff}
+button{border-radius:12px;padding:11px 18px;background:linear-gradient(120deg,#f2d98f,#d5ad4f);box-shadow:0 7px 18px #b58b3424;font-size:13px}
+button.secondary{background:#eaf4ed;color:#126447;border:1px solid #d6e9dc;box-shadow:none}
+button.danger,.danger{color:#a23f36}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:23px 0}
+.stat{position:relative;overflow:hidden;min-height:108px;padding:18px 20px;border:1px solid #dcebe1;border-radius:17px;background:linear-gradient(145deg,#fff,#f3faf5);box-shadow:0 8px 22px #164c3509}
+.stat:after{content:"";position:absolute;width:72px;height:72px;left:-20px;bottom:-27px;border-radius:50%;background:#dff2e6}
+.stat b{position:relative;z-index:1;font-size:30px;color:#087b5b;font-weight:900}
+.stat span{position:relative;z-index:1;display:block;font-size:12px;color:#61776b;font-weight:700}
+.table-wrap{border:1px solid #e2ebe4;border-radius:15px;background:#fff;overflow:auto}
+table{border-collapse:separate;border-spacing:0;min-width:760px;font-size:12px}
+th{position:sticky;top:0;background:#edf6ef;color:#24513d;font-weight:900}
+th,td{padding:13px 12px;border-bottom:1px solid #edf1ed}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f8fcf9}
+td select{min-width:125px;min-height:38px;padding:6px 9px}
+.empty{padding:36px 15px;color:#829187}
+.status{padding:9px 12px;border-radius:10px;color:#17694e;background:#edf8f0;white-space:pre-wrap}
+#servantAdminList>article,#galleryAdminList>div{background:#fbfefb!important;border:1px solid #dfebe2!important;border-radius:16px!important;padding:12px!important;box-shadow:0 8px 22px #164c3508;overflow:hidden}
+#servantAdminList img,#galleryAdminList img{border-radius:12px!important}
+#servantAdminList b{display:block;margin-top:8px;color:#173e30}
+#servantAdminList button,#galleryAdminList button{margin-inline-end:6px}
+#servantForm,#galleryUploadForm{padding:17px;border-radius:15px;background:#f7fbf8;border:1px solid #e5eee7}
+#servantForm button,#galleryUploadForm button{margin-top:15px}
+.hidden{display:none!important}
+:root[data-theme="black"] body{background:#101713}
+:root[data-theme="black"] .admin-nav{background:#1b2821;border-color:#35483b}
+:root[data-theme="black"] .admin-nav a{color:#d8e9de}
+:root[data-theme="black"] .admin-nav a span{background:#2b4436;color:#b8f0d4}
+:root[data-theme="black"] .stat{background:linear-gradient(145deg,#202d25,#1a251f);border-color:#35483b}
+:root[data-theme="black"] .stat span{color:#bdc9c1}
+:root[data-theme="black"] .table-wrap{background:#1b2420;border-color:#35443c}
+:root[data-theme="black"] tbody tr:hover td{background:#26332c}
+:root[data-theme="black"] #servantAdminList>article,:root[data-theme="black"] #galleryAdminList>div,:root[data-theme="black"] #servantForm,:root[data-theme="black"] #galleryUploadForm{background:#202b25!important;border-color:#35443c!important}
+:root[data-theme="black"] label,:root[data-theme="black"] #servantAdminList b{color:#d8e9de}
+:root[data-theme="black"] input,:root[data-theme="black"] select,:root[data-theme="black"] textarea{background:#111a16;color:#f2f6f3;border-color:#53645a}
+:root[data-theme="black"] .status{background:#20392c;color:#c9f0d9}
+@media(max-width:700px){
+ main{width:94%;margin:18px auto 48px}
+ header{padding:22px 4%}
+ header h1{font-size:19px;padding-left:70px}
+ header p{font-size:11px}
+ .panel{padding:17px;border-radius:17px}
+ .admin-nav{top:6px;gap:6px;padding:7px}
+ .admin-nav a{flex:1 1 calc(50% - 6px);justify-content:flex-start;padding:8px 9px;font-size:11px}
+ .row{align-items:stretch}
+ .row>div{min-width:100%}
+ .row button{width:100%}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .stat{min-height:88px;padding:12px 9px}
+ .stat b{font-size:23px}
+ .stat span{font-size:10px}
+ #loginPanel{margin:5vh auto;padding:22px}
+ .table-wrap{border-radius:12px}
+ #servantForm,#galleryUploadForm{padding:12px}
+}
+@media(max-width:390px){.admin-nav a{flex-basis:100%}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.admin-nav a{transition:none}}
 </style>
 <script>
 (()=>{const allowed=['white','black','green','yellow'];function applySavedTheme(){let theme='green';try{const requested=new URLSearchParams(location.search).get('theme');theme=allowed.includes(requested)?requested:(localStorage.getItem('etekaf-site-theme')||'green')}catch(e){}if(!allowed.includes(theme))theme='green';document.documentElement.dataset.theme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=({white:'#454b48',black:'#090d0c',green:'#07594f',yellow:'#624800'})[theme]}applySavedTheme();window.addEventListener('storage',e=>{if(e.key==='etekaf-site-theme')applySavedTheme()});window.addEventListener('pageshow',applySavedTheme);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySavedTheme()});})();
@@ -98,15 +187,21 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <form id="loginForm"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">ورود به پنل</button></form><div id="loginStatus" class="status" role="status"></div>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel"><div class="row"><div><h2>مدیریت پیش‌ثبت‌نام‌ها</h2><p class="muted">اطلاعات فقط پس از احراز هویت و تأیید دسترسی مدیر از پایگاه داده خوانده می‌شود.</p></div><div><label for="filter">فیلتر وضعیت</label><select id="filter"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div><div><button id="refresh" class="secondary">به‌روزرسانی فهرست</button></div></div>
+<nav class="admin-nav" aria-label="دسترسی سریع پنل">
+ <a href="#registrationsPanel"><span>۰۱</span> پیش‌ثبت‌نام‌ها</a>
+ <a href="#paymentsPanel"><span>۰۲</span> رسیدهای پرداخت</a>
+ <a href="#servantsManager"><span>۰۳</span> خادمان</a>
+ <a href="#galleryAdminPanel"><span>۰۴</span> گالری تصاویر</a>
+</nav>
+<div class="panel admin-section" id="registrationsPanel"><div class="section-kicker">مدیریت شرکت‌کنندگان</div><div class="row"><div><h2>مدیریت پیش‌ثبت‌نام‌ها</h2><p class="muted">اطلاعات فقط پس از احراز هویت و تأیید دسترسی مدیر از پایگاه داده خوانده می‌شود.</p></div><div><label for="filter">فیلتر وضعیت</label><select id="filter"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div><div><button id="refresh" class="secondary">به‌روزرسانی فهرست</button></div></div>
 <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل درخواست‌ها</span></div><div class="stat"><b id="pendingCount">۰</b><span>در انتظار بررسی</span></div><div class="stat"><b id="approvedCount">۰</b><span>تأییدشده</span></div></div>
 <div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
 </div>
 
-<div class="panel"><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
+<div class="panel admin-section" id="paymentsPanel"><div class="section-kicker">امور مالی و تأیید پرداخت</div><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
 
 
-<div class="panel" id="servantsManager">
+<div class="panel admin-section" id="servantsManager"><div class="section-kicker">تیم اجرایی و پشتیبانی</div>
  <h2>مدیریت خادمان اعتکاف</h2>
  <p class="muted">نام، مسئولیت، توضیحات کوتاه و عکس خادمان را ثبت کنید. موارد منتشرشده در صفحه اصلی برای همه قابل مشاهده خواهند بود.</p>
  <form id="servantForm" onsubmit="return false;">
@@ -121,7 +216,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
  <div id="servantAdminStatus" class="status" role="status"></div>
  <div id="servantAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px"></div>
 </div>
-<div class="panel"><h2>مدیریت گالری تصاویر سایت</h2><p class="muted">فقط مدیر واردشده می‌تواند تصویر اضافه یا حذف کند. تصاویر منتشرشده در صفحه اصلی برای همه قابل مشاهده‌اند.</p><form id="galleryUploadForm"><label for="galleryFiles">انتخاب تصاویر (JPG، PNG یا WEBP؛ هر تصویر حداکثر ۸ مگابایت)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button id="galleryUploadButton" type="submit">بارگذاری و انتشار تصاویر</button></form><div id="galleryAdminStatus" class="status" role="status"></div><div id="galleryAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px"></div></div>
+<div class="panel admin-section" id="galleryAdminPanel"><div class="section-kicker">رسانه و خاطرات</div><h2>مدیریت گالری تصاویر سایت</h2><p class="muted">فقط مدیر واردشده می‌تواند تصویر اضافه یا حذف کند. تصاویر منتشرشده در صفحه اصلی برای همه قابل مشاهده‌اند.</p><form id="galleryUploadForm"><label for="galleryFiles">انتخاب تصاویر (JPG، PNG یا WEBP؛ هر تصویر حداکثر ۸ مگابایت)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button id="galleryUploadButton" type="submit">بارگذاری و انتشار تصاویر</button></form><div id="galleryAdminStatus" class="status" role="status"></div><div id="galleryAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px"></div></div>
 </section>
 </main>
 <script>
