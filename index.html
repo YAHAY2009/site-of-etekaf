@@ -485,11 +485,7 @@ themeChoices.forEach(b=>b.addEventListener('click',()=>{setSiteTheme(b.dataset.t
 document.addEventListener('click',e=>{if(!e.target.closest('.theme-picker')){themeOptions.classList.remove('open');themeToggle.setAttribute('aria-expanded','false');}});
 
 
-const introDialog=document.getElementById('introDialog'),introClose=document.getElementById('introDialogClose');
-const introNavLink=nav.querySelector('a[href="#about"]');
-introNavLink.addEventListener('click',e=>{e.preventDefault();nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';introDialog.showModal();});
-introClose.addEventListener('click',()=>introDialog.close());
-introDialog.addEventListener('click',e=>{if(e.target===introDialog)introDialog.close();});
+// لینک «آشنایی با اعتکاف» رفتار عادی anchor دارد و فقط به بخش #about اسکرول می‌کند.
 
 
 
