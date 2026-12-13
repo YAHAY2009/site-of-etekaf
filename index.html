@@ -752,5 +752,40 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 })();
 </script>
 <script>(()=>{const isImage=e=>e.target instanceof Element&&e.target.closest('img');['contextmenu','dragstart'].forEach(type=>document.addEventListener(type,e=>{if(isImage(e)){e.preventDefault();e.stopPropagation();}},true));})();</script>
+
+<script>
+/* افکت مستقل دعا؛ جدا از اسکریپت‌های اصلی سایت */
+(function(){
+ function showPrayer(){
+  if(document.querySelector('.prayer-entry-effect-live'))return;
+  const layer=document.createElement('div');
+  layer.className='prayer-entry-effect-live';
+  layer.setAttribute('aria-hidden','true');
+  layer.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(5,75,53,.28),transparent 70%);animation:prayerLiveFade 1.8s ease both';
+  const halo=document.createElement('div');
+  halo.style.cssText='width:190px;height:190px;border:3px solid #e8c978;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle,#fff8df,#d9b85b);box-shadow:0 0 0 12px #e8c97833,0 0 65px #e8c978aa;animation:prayerLiveRise 1.7s ease both';
+  halo.innerHTML='<span style="font-size:76px;line-height:1;filter:drop-shadow(0 7px 8px #553c1850)">🤲</span><strong style="font-size:23px;color:#07533d">یا الله</strong>';
+  layer.appendChild(halo);
+  document.body.appendChild(layer);
+  setTimeout(()=>layer.remove(),1900);
+ }
+ if(!document.getElementById('prayerLiveAnimations')){
+  const style=document.createElement('style');style.id='prayerLiveAnimations';
+  style.textContent='@keyframes prayerLiveFade{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}@keyframes prayerLiveRise{0%{opacity:0;transform:translateY(45px) scale(.55)}25%{opacity:1;transform:translateY(0) scale(1.05)}70%{opacity:1;transform:translateY(-8px) scale(1)}100%{opacity:0;transform:translateY(-38px) scale(.88)}}';
+  document.head.appendChild(style);
+ }
+ function bindPrayerCard(){
+  document.querySelectorAll('.cards .card').forEach(card=>{
+   const title=(card.querySelector('h3')?.textContent||'').replace(/\s+/g,' ').trim();
+   if(title!=='دعا و مناجات'||card.dataset.prayerLiveBound==='1')return;
+   card.dataset.prayerLiveBound='1';
+   card.addEventListener('click',showPrayer);
+   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPrayer();}});
+  });
+ }
+ bindPrayerCard();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindPrayerCard,{once:true});
+})();
+</script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
