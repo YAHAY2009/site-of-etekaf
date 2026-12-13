@@ -68,6 +68,17 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
 :root[data-theme="white"] .panel,:root[data-theme="green"] .panel,:root[data-theme="yellow"] .panel{background:#fffefa}
 :root[data-theme="white"] header{background:linear-gradient(120deg,#343d39,#596b63)}
 :root[data-theme="yellow"] header{background:linear-gradient(120deg,#624800,#9a7200)}
+
+/* بهینه‌سازی پنل مدیریت برای موبایل و دستگاه‌های ضعیف */
+@media(max-width:700px){
+ header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .panel:hover{transform:none!important;box-shadow:0 12px 30px #063e3510!important}
+ button:hover{transform:none!important;filter:none!important}
+ .shrine-flight,.admin-ripple{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 <script>
 (()=>{const allowed=['white','black','green','yellow'];function applySavedTheme(){let theme='green';try{const requested=new URLSearchParams(location.search).get('theme');theme=allowed.includes(requested)?requested:(localStorage.getItem('etekaf-site-theme')||'green')}catch(e){}if(!allowed.includes(theme))theme='green';document.documentElement.dataset.theme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=({white:'#454b48',black:'#090d0c',green:'#07594f',yellow:'#624800'})[theme]}applySavedTheme();window.addEventListener('storage',e=>{if(e.key==='etekaf-site-theme')applySavedTheme()});window.addEventListener('pageshow',applySavedTheme);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySavedTheme()});})();
@@ -126,7 +137,7 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await loadRows();await loadPayments();await loadGalleryAdmin();await loadServantsAdmin();
+   showDashboard();await Promise.all([loadRows(),loadPayments(),loadGalleryAdmin(),loadServantsAdmin()]);
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -143,7 +154,7 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
  }
 
  
-  async function loadGalleryAdmin(){const box=$('galleryAdminList');box.replaceChildren();const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){$('galleryAdminStatus').textContent='دریافت گالری ناموفق بود؛ مهاجرت گالری را در Supabase اجرا کنید.';return;}for(const f of (data||[]).filter(x=>x.name&&!x.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(x.name))){const card=document.createElement('div');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:8px';const img=document.createElement('img');img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;img.alt='تصویر گالری';img.style.cssText='width:100%;height:130px;object-fit:cover;border-radius:8px';const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف تصویر';del.addEventListener('click',async()=>{if(!confirm('این تصویر از سایت حذف شود؟'))return;del.disabled=true;const {error:removeError}=await client.storage.from('site-gallery').remove([f.name]);if(removeError){$('galleryAdminStatus').textContent='حذف تصویر انجام نشد.';del.disabled=false;}else{$('galleryAdminStatus').textContent='تصویر حذف شد.';await loadGalleryAdmin();}});card.append(img,del);box.appendChild(card);}if(!box.children.length)box.textContent='هنوز تصویری بارگذاری نشده است.';}
+  async function loadGalleryAdmin(){const box=$('galleryAdminList');box.replaceChildren();const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){$('galleryAdminStatus').textContent='دریافت گالری ناموفق بود؛ مهاجرت گالری را در Supabase اجرا کنید.';return;}for(const f of (data||[]).filter(x=>x.name&&!x.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(x.name))){const card=document.createElement('div');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:8px';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;img.alt='تصویر گالری';img.style.cssText='width:100%;height:130px;object-fit:cover;border-radius:8px';const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف تصویر';del.addEventListener('click',async()=>{if(!confirm('این تصویر از سایت حذف شود؟'))return;del.disabled=true;const {error:removeError}=await client.storage.from('site-gallery').remove([f.name]);if(removeError){$('galleryAdminStatus').textContent='حذف تصویر انجام نشد.';del.disabled=false;}else{$('galleryAdminStatus').textContent='تصویر حذف شد.';await loadGalleryAdmin();}});card.append(img,del);box.appendChild(card);}if(!box.children.length)box.textContent='هنوز تصویری بارگذاری نشده است.';}
   $('galleryUploadForm').addEventListener('submit',async e=>{e.preventDefault();const files=Array.from($('galleryFiles').files||[]),button=$('galleryUploadButton');if(!files.length)return;if(files.some(f=>f.size>8388608||!['image/jpeg','image/png','image/webp'].includes(f.type))){$('galleryAdminStatus').textContent='فقط تصاویر JPG، PNG یا WEBP تا حجم ۸ مگابایت برای هر فایل مجاز است.';return;}button.disabled=true;$('galleryAdminStatus').textContent='در حال بارگذاری تصاویر...';try{for(const f of files){const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';const path=crypto.randomUUID()+'.'+ext;const {error}=await client.storage.from('site-gallery').upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;}$('galleryFiles').value='';$('galleryAdminStatus').textContent='تصاویر با موفقیت منتشر شدند.';await loadGalleryAdmin();}catch(err){console.error('Gallery upload failed:',err);$('galleryAdminStatus').textContent='بارگذاری کامل نشد. تنظیمات و دسترسی گالری را بررسی کنید.';}finally{button.disabled=false;}});
  
 
@@ -156,7 +167,7 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
   if(!data?.length){box.textContent='هنوز خادمی ثبت نشده است.';$('servantAdminStatus').textContent='فهرست خادمان خالی است.';return;}
   for(const person of data){
    const card=document.createElement('article');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:10px';
-   const img=document.createElement('img');img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.alt='تصویر '+person.name;img.style.cssText='width:100%;height:150px;object-fit:cover;border-radius:9px';
+   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.alt='تصویر '+person.name;img.style.cssText='width:100%;height:150px;object-fit:cover;border-radius:9px';
    const name=document.createElement('b');name.textContent=person.name;
    const role=document.createElement('div');role.textContent=person.role;role.className='muted';
    const bio=document.createElement('p');bio.textContent=person.bio||'';bio.className='muted';
@@ -254,34 +265,11 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
    if(error){$('dashboardStatus').textContent='تغییر وضعیت ذخیره نشد.';await loadRows();return;}
    const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
  }
-  document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target||target.disabled)return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),560);const r=target.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='admin-ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';target.appendChild(s);setTimeout(()=>s.remove(),950);});
- $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await loadRows();await loadPayments();});$('refreshPayments').addEventListener('click',loadPayments);
+  /* افکت‌های ripple سراسری حذف شدند تا هر کلیک باعث layout و ساخت عنصر تازه نشود. */
+ $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await Promise.all([loadRows(),loadPayments()]);});$('refreshPayments').addEventListener('click',loadPayments);
  client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
  verifyAndLoad();
 })();
 </script>
-<script>
 
-(()=>{ 
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced)return;
- const svg='<svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="shrineGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3bd"/><stop offset=".48" stop-color="#e6bd58"/><stop offset="1" stop-color="#a97922"/></linearGradient></defs><g class="shrine-glow" fill="url(#shrineGold)" stroke="#fff1b8" stroke-width="1.2" stroke-linejoin="round"><path d="M9 74V31h7v43M7 31h11l-5.5-9zM72 74V31h7v43M70 31h11l-5.5-9z"/><path d="M4 75h80v5H4zM18 74V54q26-28 52 0v20z"/><path d="M28 54q16-31 32 0z"/><path d="M43 23q-2-9 1-15 3 6 1 15zM44 8l7 3-7 2z"/><path d="M38 74V61q6-10 12 0v13z" fill="#07594f"/><path d="M21 74V59h5v15M62 74V59h5v15" fill="#07594f"/></g><g fill="#fff0b1"><circle cx="7" cy="12" r="2"/><circle cx="78" cy="15" r="1.8"/><path d="M29 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>';
- document.addEventListener('click',event=>{
-  if(!event.isTrusted)return;
-  const target=event.target.closest('a,button,summary,[role="button"]');
-  if(!target||target.disabled||target.getAttribute('aria-disabled')==='true')return;
-  const rect=target.getBoundingClientRect();
-  const x=Math.max(8,Math.min(window.innerWidth-74,rect.left+Math.min(12,rect.width*.12)));
-  const y=Math.max(8,Math.min(window.innerHeight-84,rect.top+rect.height*.12));
-  const flyer=document.createElement('span');
-  flyer.className='shrine-flight';flyer.setAttribute('aria-hidden','true');flyer.innerHTML=svg;
-  flyer.style.left=x+'px';flyer.style.top=y+'px';
-  document.body.appendChild(flyer);
-  requestAnimationFrame(()=>flyer.classList.add('go'));
-  flyer.addEventListener('animationend',()=>flyer.remove(),{once:true});
-  window.setTimeout(()=>flyer.remove(),1500);
- },true);
-})();
-
-</script>
 </body></html>
