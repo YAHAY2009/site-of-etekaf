@@ -616,6 +616,63 @@ document.addEventListener('click',e=>{
  launchQuranBookEffect();
 },true);
 
+function launchWelcomeDoorEffect(){
+ const overlay=document.createElement('div');
+ overlay.className='welcome-door-scene';
+ overlay.setAttribute('aria-hidden','true');
+ overlay.innerHTML=`
+ <div class="welcome-scene-card">
+  <div class="welcome-scene-caption">به اعتکاف خوش آمدی</div>
+  <svg class="welcome-scene-art" viewBox="0 0 640 360" role="presentation">
+   <defs>
+    <linearGradient id="welcomeWall" x2="0" y2="1"><stop stop-color="#f8efd9"/><stop offset="1" stop-color="#d9e8d8"/></linearGradient>
+    <linearGradient id="welcomeDoor" x2="1" y2="1"><stop stop-color="#9b663b"/><stop offset="1" stop-color="#5d3927"/></linearGradient>
+   </defs>
+   <rect width="640" height="360" rx="22" fill="url(#welcomeWall)"/>
+   <path d="M0 292H640V360H0Z" fill="#b9a17c"/>
+   <path d="M236 42H444V294H236Z" fill="#65432f"/>
+   <path d="M251 55H429V292H251Z" fill="#fff1d1"/>
+   <path d="M265 70H415V292H265Z" fill="#d5e9d8"/>
+   <!-- پسر میزبان پشت در -->
+   <g class="welcome-host">
+    <path d="M367 223Q366 185 398 185Q431 185 431 223V292H367Z" fill="#187b62"/>
+    <path d="M382 195Q398 180 414 195L422 215H374Z" fill="#f3f0e5"/>
+    <circle cx="399" cy="151" r="31" fill="#d99c70"/>
+    <path d="M369 146Q369 113 400 115Q431 116 430 148Q417 131 397 133Q382 134 369 146Z" fill="#292321"/>
+    <circle cx="389" cy="153" r="3" fill="#30231f"/><circle cx="410" cy="153" r="3" fill="#30231f"/>
+    <path d="M391 168Q400 176 410 167" fill="none" stroke="#7b3e35" stroke-width="3" stroke-linecap="round"/>
+    <g class="welcome-wave"><path d="M420 211Q449 188 454 160" fill="none" stroke="#d99c70" stroke-width="13" stroke-linecap="round"/><circle cx="456" cy="154" r="10" fill="#d99c70"/></g>
+   </g>
+   <!-- درِ متحرک -->
+   <g class="welcome-moving-door">
+    <path d="M251 55H429V292H251Z" fill="url(#welcomeDoor)" stroke="#4b2c20" stroke-width="5"/>
+    <path d="M270 75H410V272H270Z" fill="none" stroke="#d8b27b" stroke-width="5"/>
+    <circle cx="395" cy="180" r="7" fill="#edc46f"/>
+   </g>
+   <!-- پسر مهمان -->
+   <g class="welcome-visitor">
+    <path d="M90 254Q93 206 130 206Q168 206 171 254V292H90Z" fill="#3476a5"/>
+    <path d="M113 212L130 234L148 212" fill="#f5f1e7"/>
+    <circle cx="131" cy="170" r="31" fill="#d99c70"/>
+    <path d="M100 164Q99 132 131 132Q161 132 163 163Q148 146 129 149Q111 150 100 164Z" fill="#292321"/>
+    <circle cx="120" cy="172" r="3" fill="#30231f"/><circle cx="141" cy="172" r="3" fill="#30231f"/>
+    <path d="M122 187Q131 193 140 186" fill="none" stroke="#7b3e35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M101 224L79 247" stroke="#d99c70" stroke-width="13" stroke-linecap="round"/>
+   </g>
+   <g class="welcome-speech"><path d="M448 73H602Q614 73 614 85V135Q614 147 602 147H491L470 164V147H448Q436 147 436 135V85Q436 73 448 73Z" fill="#fff" stroke="#d4a84e" stroke-width="4"/><text x="525" y="119" text-anchor="middle" font-size="24" font-weight="bold" fill="#145b47">خوش آمدی!</text></g>
+   <g class="welcome-sparkles" fill="#d5a43d"><path d="M205 86l6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/><path d="M555 218l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+  </svg>
+  <div class="welcome-scene-subtitle">اینجا با هم رفیق می‌شویم و رشد می‌کنیم</div>
+ </div>`;
+ document.body.appendChild(overlay);
+ window.setTimeout(()=>overlay.remove(),7000);
+}
+if(!document.getElementById('welcomeDoorEffectStyle')){
+ const style=document.createElement('style');
+ style.id='welcomeDoorEffectStyle';
+ style.textContent='.welcome-door-scene{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(5,28,22,.78);backdrop-filter:blur(7px);pointer-events:none;animation:welcomeSceneFade 7s ease both}.welcome-scene-card{width:min(94vw,680px);padding:16px;border:2px solid #d5ad5d;border-radius:24px;background:#fffaf0;box-shadow:0 24px 80px #0008;text-align:center;overflow:hidden}.welcome-scene-caption{font-size:clamp(20px,4vw,30px);font-weight:900;color:#145b47;margin:2px 0 8px}.welcome-scene-art{display:block;width:100%;height:auto}.welcome-scene-subtitle{font-size:clamp(14px,2.7vw,19px);font-weight:800;color:#65452e;margin:7px 0 2px}.welcome-moving-door{transform-box:fill-box;transform-origin:left center;animation:welcomeDoorOpen 1.5s cubic-bezier(.2,.8,.2,1) 1.1s both}.welcome-host{opacity:0;animation:welcomeHostAppear .6s ease 2.2s forwards}.welcome-wave{transform-box:fill-box;transform-origin:top left;animation:welcomeWave 1s ease-in-out 2.8s 3}.welcome-visitor{animation:welcomeVisitorArrive 1.4s ease 2.1s both}.welcome-speech{opacity:0;transform:translateY(12px);animation:welcomeSpeech 0.6s ease 3.2s forwards}.welcome-sparkles{opacity:0;animation:welcomeSparkle .8s ease 3.4s 2 alternate forwards}@keyframes welcomeDoorOpen{to{transform:perspective(600px) rotateY(-78deg);opacity:.92}}@keyframes welcomeHostAppear{to{opacity:1}}@keyframes welcomeWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}@keyframes welcomeVisitorArrive{from{transform:translateX(-65px);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes welcomeSpeech{to{opacity:1;transform:translateY(0)}}@keyframes welcomeSparkle{to{opacity:1}}@keyframes welcomeSceneFade{0%,88%{opacity:1}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.welcome-door-scene,.welcome-moving-door,.welcome-host,.welcome-wave,.welcome-visitor,.welcome-speech,.welcome-sparkles{animation-duration:1ms!important;animation-delay:0ms!important}}@media(max-width:480px){.welcome-scene-card{padding:10px;border-radius:18px}.welcome-door-scene{padding:10px}}';
+ document.head.appendChild(style);
+}
 function launchFriendshipPetals(){
  const layer=document.createElement('div');
  layer.className='friendship-petal-layer';
@@ -649,12 +706,13 @@ focusCards.forEach(card=>{
  card.addEventListener('click',e=>{
   const cardTitle=(card.querySelector('h3')?.textContent||'').trim();
   if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();
+  if(cardTitle==='ورود و آشنایی')launchWelcomeDoorEffect();
   if(focusedCard===card){closeFocusedCard();return;}
   openFocusedCard(card);
   if(cardTitle==="انس با قرآن")launchQuranBookEffect();
  });
  card.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();const cardTitle=(card.querySelector('h3')?.textContent||'').trim();if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();openFocusedCard(card);if(cardTitle==="انس با قرآن")launchQuranBookEffect();}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();const cardTitle=(card.querySelector('h3')?.textContent||'').trim();if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();if(cardTitle==='ورود و آشنایی')launchWelcomeDoorEffect();openFocusedCard(card);if(cardTitle==="انس با قرآن")launchQuranBookEffect();}
  });
 });
 /* نمایش پرسش متداول در پنجره شناور؛ خود آکاردئون در جای اصلی باز نمی‌شود */
