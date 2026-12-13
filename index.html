@@ -763,5 +763,46 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindPrayerCard,{once:true});
 })();
 </script>
+
+<script>
+/* افکت گلبرگ برای کارت رفاقت و رشد */
+(function(){
+ if(document.getElementById('friendshipPetalStyle'))return;
+ const style=document.createElement('style');
+ style.id='friendshipPetalStyle';
+ style.textContent='@keyframes friendshipPetalFloat{0%{opacity:0;transform:translate3d(0,35px,0) rotate(0deg) scale(.55)}12%{opacity:1}55%{opacity:1;transform:translate3d(var(--drift),-48vh,0) rotate(260deg) scale(1)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.45),-105vh,0) rotate(620deg) scale(.7)}}.friendship-petal-layer{position:fixed;inset:0;z-index:99998;overflow:hidden;pointer-events:none}.friendship-petal{position:absolute;bottom:-45px;left:var(--left);font-size:var(--size);filter:drop-shadow(0 3px 4px #56334a55);animation:friendshipPetalFloat var(--duration) cubic-bezier(.2,.65,.35,1) var(--delay) both;will-change:transform,opacity}@media(prefers-reduced-motion:reduce){.friendship-petal{animation-duration:.01ms!important}}';
+ document.head.appendChild(style);
+ function launchPetals(){
+  const layer=document.createElement('div');
+  layer.className='friendship-petal-layer';
+  layer.setAttribute('aria-hidden','true');
+  const flowers=['🌸','🌷','🌺','🌼','🌹'];
+  for(let i=0;i<24;i++){
+   const petal=document.createElement('span');
+   petal.className='friendship-petal';
+   petal.textContent=flowers[i%flowers.length];
+   petal.style.setProperty('--left',((i*37)%97)+'%');
+   petal.style.setProperty('--size',(20+(i%4)*7)+'px');
+   petal.style.setProperty('--drift',(((i*19)%180)-90)+'px');
+   petal.style.setProperty('--duration',(2.4+(i%5)*.32)+'s');
+   petal.style.setProperty('--delay',(i%8)*.055+'s');
+   layer.appendChild(petal);
+  }
+  document.body.appendChild(layer);
+  setTimeout(()=>layer.remove(),4800);
+ }
+ function bind(){
+  document.querySelectorAll('.cards .card').forEach(card=>{
+   const title=(card.querySelector('h3')?.textContent||'').replace(/\s+/g,' ').trim();
+   if(title!=='رفاقت و رشد'||card.dataset.friendshipPetalsBound==='1')return;
+   card.dataset.friendshipPetalsBound='1';
+   card.addEventListener('click',launchPetals);
+   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();launchPetals();}});
+  });
+ }
+ bind();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+})();
+</script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
