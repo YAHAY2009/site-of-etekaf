@@ -1024,12 +1024,35 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
     document.addEventListener('keydown',esc);
     closeTimer=window.setTimeout(function(){close();document.removeEventListener('keydown',esc)},20000);
   };
-  function isTarget(e){
-    var card=e.target&&e.target.closest?e.target.closest('#program .steps .step'):null;
-    return !!(card&&card.querySelector('h3')&&card.querySelector('h3').textContent.replace(/\\s+/g,' ').trim()==='جمع‌بندی و عهد تازه');
+  function findStageThree(target){
+    var el=target&&target.nodeType===1?target:target&&target.parentElement;
+    var card=el&&el.closest?el.closest('#program .steps .step'):null;
+    if(!card)return null;
+    var heading=card.querySelector('h3');
+    return heading&&heading.textContent.indexOf('جمع‌بندی و عهد تازه')!==-1?card:null;
   }
-  window.addEventListener('click',function(e){if(!isTarget(e))return;e.preventDefault();e.stopImmediatePropagation();window.launchNewPromiseEffect()},true);
-  window.addEventListener('keydown',function(e){if((e.key!=='Enter'&&e.key!==' ')||!isTarget(e))return;e.preventDefault();e.stopImmediatePropagation();window.launchNewPromiseEffect()},true);
+  function launchFromEvent(e){
+    var card=findStageThree(e.target);
+    if(!card)return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    window.launchNewPromiseEffect();
+  }
+  document.addEventListener('click',launchFromEvent,true);
+  document.addEventListener('pointerup',function(e){
+    var card=findStageThree(e.target);
+    if(!card||e.pointerType==='mouse')return;
+    launchFromEvent(e);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    launchFromEvent(e);
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    var card=findStageThree(document.querySelector('#program .steps .step:last-child'));
+    if(card){card.setAttribute('role','button');card.setAttribute('tabindex','0');}
+  },{once:true});
 })();
 </script>
 <script id="school-custom-field-handler">
