@@ -185,6 +185,15 @@ html[data-theme="yellow"] footer{background:#493600}
 .intro-dialog-point b{display:block;color:var(--deep);margin-bottom:3px}
 @media(prefers-reduced-motion:reduce){.intro-dialog[open]{animation:none}}
 
+
+/* تمرکز روی یک کارت: نوشته‌ی انتخاب‌شده واضح و اطراف مات */
+.card-focus-backdrop{position:fixed;inset:0;z-index:1000;background:#061b1680;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .22s ease}
+.card-focus-backdrop.visible{opacity:1}
+.card.focused-card{position:relative;z-index:1001;background:var(--paper);border:2px solid var(--gold);box-shadow:0 24px 80px #001c17a8;transform:translateY(-3px) scale(1.025);cursor:zoom-out}
+.card.focused-card p,.card.focused-card h3,.card.focused-card .card-icon{filter:none!important;opacity:1!important}
+.card{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card-focus-backdrop{transition:none}.card.focused-card{transform:none}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -295,6 +304,37 @@ const introNavLink=nav.querySelector('a[href="#about"]');
 introNavLink.addEventListener('click',e=>{e.preventDefault();nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';introDialog.showModal();});
 introClose.addEventListener('click',()=>introDialog.close());
 introDialog.addEventListener('click',e=>{if(e.target===introDialog)introDialog.close();});
+
+
+/* با انتخاب کارت، همان متن واضح می‌ماند و بقیه‌ی صفحه مات می‌شود */
+(()=>{
+ const backdrop=document.createElement('div');
+ backdrop.className='card-focus-backdrop';
+ backdrop.setAttribute('aria-hidden','true');
+ document.body.appendChild(backdrop);
+ let activeCard=null;
+ function closeCardFocus(){
+  if(!activeCard)return;
+  activeCard.classList.remove('focused-card');
+  activeCard=null;
+  backdrop.classList.remove('visible');
+  document.body.style.overflow='';
+ }
+ document.addEventListener('click',event=>{
+  const card=event.target.closest('#about .card');
+  if(card){
+   if(activeCard===card){closeCardFocus();return;}
+   if(activeCard)activeCard.classList.remove('focused-card');
+   activeCard=card;
+   activeCard.classList.add('focused-card');
+   backdrop.classList.add('visible');
+   document.body.style.overflow='hidden';
+   return;
+  }
+  if(event.target===backdrop)closeCardFocus();
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCardFocus();});
+})();
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
