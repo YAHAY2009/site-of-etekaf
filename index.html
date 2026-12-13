@@ -199,6 +199,19 @@ html[data-theme="yellow"] footer{background:#493600}
 @keyframes cardFocusIn{from{opacity:.7;transform:translate(-50%,-47%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.card-focus-backdrop,.cards .card.focused-card{transition:none!important;animation:none!important}}
 
+
+/* اصلاح نهایی کنتراست تمام نوشته‌های اطلاعات مسجد در تم سیاه */
+html[data-theme="black"] #mosque .location-panel .info-row,
+html[data-theme="black"] #mosque .location-panel .info-row span {
+  color: #f5f7f6 !important;
+}
+html[data-theme="black"] #mosque .location-panel .info-row b {
+  color: #b9f0d7 !important;
+  font-weight: 900 !important;
+}
+html[data-theme="black"] #mosque .location-panel {
+  background: #1c2420 !important;
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
