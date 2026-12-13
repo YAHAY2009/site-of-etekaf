@@ -403,6 +403,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 @media(max-width:760px){#student-personal-info .form-grid{grid-template-columns:1fr!important}#student-personal-info .field.full{grid-column:1!important}}
 .student-form-hero-link{margin-top:8px;display:inline-flex!important;align-items:center;justify-content:center}
 /* فرم مشخصات دانش‌آموز: چیدمان مستقل موبایل */
+#student-personal-info .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:760px){#student-personal-info .form-grid{grid-template-columns:1fr!important}#student-personal-info .field.full{grid-column:1!important}}
 </style>
 <script type="application/ld+json">
@@ -444,7 +445,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
       <div class="form-banner"><h3>✦ اطلاعات دانش‌آموز</h3><p>همه اطلاعات باید صحیح و قابل بررسی باشند.</p></div>
       <div class="form-body">
         <form id="studentPersonalInfoForm" onsubmit="return false;">
-          <div class="form-grid" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important;">
+          <div class="form-grid" style="display:grid!important;gap:17px!important;">
             <div class="field"><label for="studentFullName">نام و نام خانوادگی</label><input id="studentFullName" name="studentFullName" type="text" autocomplete="name" maxlength="100" placeholder="نام و نام خانوادگی دانش‌آموز"></div>
             <div class="field"><label for="studentFatherName">نام پدر</label><input id="studentFatherName" name="studentFatherName" type="text" maxlength="80"></div>
             <div class="field"><label for="studentBirthDate">تاریخ تولد</label><input id="studentBirthDate" name="studentBirthDate" type="text" inputmode="numeric" placeholder="مثلاً ۱۳۸۹/۰۵/۱۲"></div>
