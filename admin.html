@@ -49,7 +49,29 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
 @keyframes shrineGlow{from{filter:drop-shadow(0 0 2px #fff0b0)}to{filter:drop-shadow(0 0 12px #f4d47d)}}
 @media(prefers-reduced-motion:reduce){.shrine-flight{display:none!important}}
 
+
+/* همگام‌سازی ظاهر پنل مدیریت با تم انتخاب‌شده در صفحه اصلی */
+:root[data-theme="green"]{--deep:#004b36;--teal:#00865f;--gold:#d6a63b;--cream:#e4f7ed;--ink:#153d2d;--muted:#547365;--line:#8ed6ad}
+:root[data-theme="white"]{--deep:#343d39;--teal:#596b63;--gold:#c69a35;--cream:#f7f8f6;--ink:#26332d;--muted:#68756e;--line:#dce3de}
+:root[data-theme="black"]{--deep:#090d0c;--teal:#17221d;--gold:#d8b45d;--cream:#101614;--ink:#f2f6f3;--muted:#b7c5bd;--line:#35443c}
+:root[data-theme="yellow"]{--deep:#624800;--teal:#9a7200;--gold:#d6a63b;--cream:#fff8df;--ink:#493900;--muted:#78652a;--line:#e7d28c}
+:root[data-theme="black"] body{background:var(--cream);color:var(--ink)}
+:root[data-theme="black"] .panel{background:#1b2420;border-color:var(--line);color:var(--ink);box-shadow:0 16px 45px #0005}
+:root[data-theme="black"] h2,:root[data-theme="black"] .stat b{color:#d8f0e2}
+:root[data-theme="black"] input,:root[data-theme="black"] select,:root[data-theme="black"] textarea{background:#111a16;color:#f2f6f3;border-color:#53645a}
+:root[data-theme="black"] th{background:#26332c;color:#e5f5eb}
+:root[data-theme="black"] td{border-color:#35443c}
+:root[data-theme="black"] .stat,:root[data-theme="black"] .empty{background:#202b25;border-color:#35443c;color:#c3d0c8}
+:root[data-theme="black"] button.secondary{background:#30443a;color:#e7f5ec}
+:root[data-theme="black"] .muted{color:#bdc9c1}
+:root[data-theme="black"] header{background:linear-gradient(120deg,#090d0c,#17221d)}
+:root[data-theme="white"] .panel,:root[data-theme="green"] .panel,:root[data-theme="yellow"] .panel{background:#fffefa}
+:root[data-theme="white"] header{background:linear-gradient(120deg,#343d39,#596b63)}
+:root[data-theme="yellow"] header{background:linear-gradient(120deg,#624800,#9a7200)}
 </style>
+<script>
+(()=>{const allowed=['white','black','green','yellow'];function applySavedTheme(){let theme='green';try{const requested=new URLSearchParams(location.search).get('theme');theme=allowed.includes(requested)?requested:(localStorage.getItem('etekaf-site-theme')||'green')}catch(e){}if(!allowed.includes(theme))theme='green';document.documentElement.dataset.theme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=({white:'#454b48',black:'#090d0c',green:'#07594f',yellow:'#624800'})[theme]}applySavedTheme();window.addEventListener('storage',e=>{if(e.key==='etekaf-site-theme')applySavedTheme()});window.addEventListener('pageshow',applySavedTheme);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySavedTheme()});})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 </head>
