@@ -340,19 +340,7 @@ html[data-theme="black"] #mosque .location-panel {
       <h2 class="section-title">خادمان اعتکاف</h2>
       <p class="lead">معرفی عزیزانی که برای برگزاری هرچه بهتر این محفل معنوی خدمت می‌کنند.</p>
     </div>
-    <div class="form-shell reveal">
-      <div class="form-banner">
-        <h3>✦ خادمان اعتکاف دانش‌آموزی</h3>
-        <p>خدمت در مسیر بندگی، افتخاری برای دل‌های مشتاق</p>
-      </div>
-      <div class="form-body">
-        <div class="form-note" style="text-align:center;padding:28px 20px">
-          <div aria-hidden="true" style="font-size:38px;margin-bottom:10px">🌿</div>
-          <b style="display:block;font-size:1.08rem;margin-bottom:8px">معرفی خادمان به‌زودی منتشر می‌شود</b>
-          <p style="margin:0;line-height:2">پس از نهایی‌شدن اسامی و اطلاعات، نام و مسئولیت خادمان اعتکاف در همین بخش قرار خواهد گرفت.</p>
-        </div>
-      </div>
-    </div>
+    <div id="publicServants" class="gallery-grid"><p class="privacy">در حال بارگذاری فهرست خادمان...</p></div>
   </div>
 </section>
 </main>
@@ -500,5 +488,26 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 
 (async()=>{const box=document.getElementById('publicGallery');try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const img=document.createElement('img');img.loading='lazy';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;box.appendChild(img);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
 </script>
+
+(async()=>{
+ const box=document.getElementById('publicServants');
+ try{
+  if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');
+  const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
+  const {data,error}=await client.from('servants').select('id,name,role,bio,photo_path').order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+  if(error)throw error;
+  box.replaceChildren();
+  if(!data?.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='اطلاعات خادمان پس از ثبت توسط مدیر در این بخش نمایش داده می‌شود.';box.append(p);return;}
+  for(const person of data){
+   const card=document.createElement('article');card.className='form-shell';card.style.cssText='overflow:hidden;max-width:340px;width:100%;margin-inline:auto';
+   const img=document.createElement('img');img.loading='lazy';img.alt='تصویر '+person.name;img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.style.cssText='width:100%;height:240px;object-fit:cover;display:block';
+   const body=document.createElement('div');body.className='form-body';body.style.padding='18px';
+   const name=document.createElement('h3');name.textContent=person.name;name.style.cssText='margin:0 0 4px;color:var(--deep)';
+   const role=document.createElement('b');role.textContent=person.role;role.style.color='var(--jade)';
+   const bio=document.createElement('p');bio.textContent=person.bio||'';bio.style.cssText='margin:10px 0 0;line-height:2;color:var(--muted)';
+   body.append(name,role);if(person.bio)body.append(bio);card.append(img,body);box.append(card);
+  }
+ }catch(err){console.error('Servants load failed:',err);box.innerHTML='<p class="gallery-empty">فهرست خادمان در حال حاضر در دسترس نیست.</p>';}
+})();
 </script>
 </body></html>
