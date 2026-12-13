@@ -456,22 +456,23 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 </main>
 <footer id="contact"><div class="wrap"><div class="gold">✦ یا علی بن موسی‌الرضا(ع) ✦</div><div>پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران</div><small>مسجد ثامن‌الائمه(ع) · آبادان | پایه هفتم تا دهم</small></div></footer>
 
-<dialog class="intro-dialog" id="introDialog" aria-labelledby="introDialogTitle">
- <div class="intro-dialog-head"><h2 id="introDialogTitle">معرفی اعتکاف دانش‌آموزی</h2><button class="intro-dialog-close" id="introDialogClose" type="button" aria-label="بستن پنجره">×</button></div>
- <div class="intro-dialog-body">
-  <p>اعتکاف؛ فرصتی برای ساختن خودت. سه روز دوری از شلوغی‌های همیشگی و نزدیک‌ترشدن به خدا، قرآن و دوستانی که در مسیر خوب‌شدن همراهت هستند.</p>
-  <div class="intro-dialog-points">
-   <div class="intro-dialog-point"><b>📖 انس با قرآن</b>فرصتی برای تلاوت، تدبر و آشنایی بیشتر با پیام‌های زندگی‌ساز قرآن کریم.</div>
-   <div class="intro-dialog-point"><b>🤲 دعا و مناجات</b>زمانی برای آرامش، نیایش و خلوتی صمیمانه با پروردگار مهربان.</div>
-   <div class="intro-dialog-point"><b>🌱 رفاقت و رشد</b>تجربه کار گروهی، دوستی‌های سالم و تصمیم‌های خوب برای ادامه مسیر.</div>
-  </div>
- </div>
-</dialog>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script>
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{
+ const link=e.target.closest('a[href="#about"]');
+ if(!link)return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ nav.classList.remove('open');
+ menuBtn.setAttribute('aria-expanded','false');
+ menuBtn.textContent='☰';
+ history.replaceState(null,'','#about');
+ document.getElementById('about').scrollIntoView({behavior:'smooth',block:'start'});
+},true);
 menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
 const adminMenuBtn=document.getElementById('adminMenuBtn'),adminDropdown=document.getElementById('adminDropdown');
