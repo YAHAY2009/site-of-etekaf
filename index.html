@@ -441,7 +441,7 @@ focusBackdrop.setAttribute('aria-hidden','true');
 document.body.appendChild(focusBackdrop);
 let focusedCard=null;
 let focusedCardScrollY=0;
-let focusedCardBodyStyles=null;
+let focusedCardScrollStyles=null;
 function closeFocusedCard(){
  if(!focusedCard)return;
  if(focusedCard.matches('#faq .faq details'))focusedCard.open=false;
@@ -449,32 +449,27 @@ function closeFocusedCard(){
  focusedCard.setAttribute('aria-pressed','false');
  focusedCard=null;
  focusBackdrop.classList.remove('visible');
- if(focusedCardBodyStyles){
-  document.body.style.position=focusedCardBodyStyles.position;
-  document.body.style.top=focusedCardBodyStyles.top;
-  document.body.style.width=focusedCardBodyStyles.width;
-  document.body.style.overflow=focusedCardBodyStyles.overflow;
-  focusedCardBodyStyles=null;
+ if(focusedCardScrollStyles){
+  document.documentElement.style.overflow=focusedCardScrollStyles.htmlOverflow;
+  document.body.style.overflow=focusedCardScrollStyles.bodyOverflow;
+  focusedCardScrollStyles=null;
  }
- window.scrollTo(0,focusedCardScrollY);
+ const restoreY=focusedCardScrollY;
+ requestAnimationFrame(()=>{window.scrollTo({top:restoreY,left:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo(0,restoreY));});
 }
 function openFocusedCard(card){
  if(focusedCard===card){closeFocusedCard();return;}
  if(focusedCard)closeFocusedCard();
- focusedCardScrollY=window.scrollY||window.pageYOffset||0;
- focusedCardBodyStyles={
-  position:document.body.style.position,
-  top:document.body.style.top,
-  width:document.body.style.width,
-  overflow:document.body.style.overflow
+ focusedCardScrollY=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+ focusedCardScrollStyles={
+  htmlOverflow:document.documentElement.style.overflow,
+  bodyOverflow:document.body.style.overflow
  };
  focusedCard=card;
  card.classList.add('focused-card');
  card.setAttribute('aria-pressed','true');
  focusBackdrop.classList.add('visible');
- document.body.style.position='fixed';
- document.body.style.top=(-focusedCardScrollY)+'px';
- document.body.style.width='100%';
+ document.documentElement.style.overflow='hidden';
  document.body.style.overflow='hidden';
 }
 focusCards.forEach(card=>{
