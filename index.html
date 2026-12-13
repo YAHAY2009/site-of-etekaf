@@ -321,11 +321,11 @@ html[data-theme="black"] .gallery-zoom-hint p{color:#f5f7f6}
 @media(prefers-reduced-motion:reduce){.gallery-zoom-arrow{animation:none}}
 
 
-/* نمایش تصاویر گالری در یک ردیف افقی قابل پیمایش */
-#publicGallery{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:16px!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px 2px 18px!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;direction:rtl!important}
-#publicGallery .gallery-zoom-card{display:block!important;flex:0 0 min(78vw,320px)!important;width:min(78vw,320px)!important;max-width:320px!important;min-width:0!important;margin:0!important;scroll-snap-align:start!important}
-#publicGallery .gallery-zoom-card>img{display:block!important;width:100%!important;height:230px!important;max-height:230px!important;object-fit:cover!important}
-#publicGallery .gallery-empty{flex:0 0 100%!important}
+/* گالری اسلایدی: هر عکس به اندازه تمام عرض قاب، با حرکت افقی به عکس بعدی */
+#publicGallery{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px 0 18px!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;direction:rtl!important}
+#publicGallery .gallery-zoom-card{box-sizing:border-box!important;display:flex!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:100%!important;margin:0!important;padding:0 4px!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;justify-content:center!important;align-items:center!important}
+#publicGallery .gallery-zoom-card>img{display:block!important;width:100%!important;height:auto!important;max-height:520px!important;min-height:220px!important;object-fit:contain!important;border-radius:16px!important}
+#publicGallery .gallery-empty{box-sizing:border-box!important;flex:0 0 100%!important;width:100%!important}
 #publicGallery::-webkit-scrollbar{height:8px}
 #publicGallery::-webkit-scrollbar-thumb{background:var(--gold,#d6a63b);border-radius:20px}
 </style>
