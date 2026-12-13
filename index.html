@@ -13,8 +13,11 @@
 <meta property="og:description" content="ویژه دانش‌آموزان پسر پایه هفتم تا دهم؛ اطلاعیه‌ها و پیش‌ثبت‌نام اعتکاف.">
 <meta property="og:url" content="https://yahay2009.github.io/site-of-etekaf/">
 <title>اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم | مسجد ثامن‌الائمه آبادان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
 :root{--teal:#07594f;--deep:#043c37;--jade:#0c7566;--gold:#d8b45d;--gold2:#f0d99b;--cream:#fbf8ef;--paper:#fffefa;--ink:#193b35;--muted:#657b74;--line:#e8e1cf;--shadow:0 18px 50px #063e3512}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.gallery-grid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}.gallery-empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
@@ -328,6 +331,18 @@ html[data-theme="black"] .gallery-zoom-hint p{color:#f5f7f6}
 #publicGallery .gallery-empty{box-sizing:border-box!important;flex:0 0 100%!important;width:100%!important}
 #publicGallery::-webkit-scrollbar{height:8px}
 #publicGallery::-webkit-scrollbar-thumb{background:var(--gold,#d6a63b);border-radius:20px}
+
+/* بهینه‌سازی رندر موبایل و کاهش افکت‌های پرهزینه */
+@media(max-width:760px){
+ header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .hero:before,.hero:after,.pill{animation:none!important}
+ .card:hover,.step:hover,.location-panel:hover{transform:none!important;box-shadow:var(--shadow)!important}
+ .gallery-grid img:hover{transform:none!important;filter:none!important;box-shadow:var(--shadow)!important}
+ .intro-dialog::backdrop,.card-focus-backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -579,7 +594,7 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 });
 
 
-(async()=>{const box=document.getElementById('publicGallery');box.addEventListener('click',e=>{const card=e.target.closest('.gallery-zoom-card');if(!card||!box.contains(card))return;e.preventDefault();e.stopPropagation();if(focusedCard===card){closeFocusedCard();return;}openFocusedCard(card);});box.addEventListener('keydown',e=>{const card=e.target.closest('.gallery-zoom-card');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFocusedCard(card);}});try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const card=document.createElement('article');card.className='gallery-zoom-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label','برای بزرگ‌نمایی تصویر لمس کنید');const img=document.createElement('img');img.loading='lazy';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;card.appendChild(img);box.appendChild(card);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
+(async()=>{const box=document.getElementById('publicGallery');box.addEventListener('click',e=>{const card=e.target.closest('.gallery-zoom-card');if(!card||!box.contains(card))return;e.preventDefault();e.stopPropagation();if(focusedCard===card){closeFocusedCard();return;}openFocusedCard(card);});box.addEventListener('keydown',e=>{const card=e.target.closest('.gallery-zoom-card');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFocusedCard(card);}});try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const card=document.createElement('article');card.className='gallery-zoom-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label','برای بزرگ‌نمایی تصویر لمس کنید');const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;card.appendChild(img);box.appendChild(card);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
 
 (async()=>{
  const box=document.getElementById('publicServants');
@@ -594,7 +609,7 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   if(!data?.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='اطلاعات خادمان پس از ثبت توسط مدیر در این بخش نمایش داده می‌شود.';box.append(p);return;}
   for(const person of data){
    const card=document.createElement('article');card.className='form-shell servant-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label',(person.name||'خادم اعتکاف')+'؛ برای بزرگ‌نمایی کلیک کنید');card.style.cssText='overflow:hidden;max-width:340px;width:100%;margin-inline:auto;cursor:zoom-in';
-   const img=document.createElement('img');img.loading='lazy';img.alt='تصویر '+person.name;img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.style.cssText='width:100%;height:240px;object-fit:cover;display:block';
+   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='تصویر '+person.name;img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.style.cssText='width:100%;height:240px;object-fit:cover;display:block';
    const body=document.createElement('div');body.className='form-body';body.style.padding='18px';
    const name=document.createElement('h3');name.textContent=person.name;name.style.cssText='margin:0 0 4px;color:var(--deep)';
    const role=document.createElement('b');role.textContent=person.role;role.style.color='var(--jade)';
