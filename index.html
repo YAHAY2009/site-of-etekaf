@@ -320,6 +320,11 @@ html[data-theme="black"] main .form-note { color: #fff0bd !important; }
 html[data-theme="black"] .gallery-zoom-hint p{color:#f5f7f6}
 @media(prefers-reduced-motion:reduce){.gallery-zoom-arrow{animation:none}}
 
+
+/* نمایش تصاویر گالری به‌صورت عمودی و تک‌ستونه */
+#publicGallery{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;justify-items:center!important}
+#publicGallery .gallery-zoom-card{width:min(100%,760px)!important;max-width:760px!important}
+#publicGallery .gallery-zoom-card>img{width:100%!important;height:auto!important;max-height:520px!important;object-fit:contain!important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
