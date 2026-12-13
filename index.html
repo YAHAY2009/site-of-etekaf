@@ -393,6 +393,15 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 #nav a{display:flex;align-items:center;min-height:43px;padding:10px 13px;border-radius:10px;color:#f5fff9;font-size:14px;font-weight:800;transition:background .18s,transform .18s}
 #nav a:hover,#nav a:focus-visible{background:#ffffff18;color:#ffe7a0;transform:translateX(-3px)}
 @media(max-width:760px){#nav{top:calc(100% + 8px);right:0;left:auto;width:min(340px,calc(100vw - 24px))}}
+/* دسترسی مستقیم و نمایش مطمئن بخش مشخصات دانش‌آموز */
+#student-personal-info{display:block!important;visibility:visible!important;opacity:1!important;scroll-margin-top:100px!important;position:relative!important;z-index:1!important}
+#student-personal-info .wrap,#student-personal-info .section-head,#student-personal-info .form-shell{visibility:visible!important;opacity:1!important;transform:none!important}
+#student-personal-info .form-body,#student-personal-info form,#student-personal-info .form-grid{display:block}
+#student-personal-info .form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important}
+#student-personal-info .field{display:flex!important;min-width:0!important}
+#student-personal-info .field.full{grid-column:1/-1!important}
+@media(max-width:760px){#student-personal-info .form-grid{grid-template-columns:1fr!important}#student-personal-info .field.full{grid-column:1!important}}
+.student-form-hero-link{margin-top:8px;display:inline-flex!important;align-items:center;justify-content:center}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -420,6 +429,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <p>به پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه(ع) آبادان خوش آمدی؛ فرصتی برای رفاقت‌های خوب، انس با قرآن و تجربه‌ای متفاوت از بندگی.</p>
 <div class="actions"><a class="btn outline" href="#mosque">آشنایی با محل برگزاری</a></div>
 <div class="stats"><div class="stat"><b>۷ تا ۱۰</b> پایه‌های تحصیلی</div><div class="stat"><b>پسرانه</b> گروه مخاطب</div><div class="stat"><b>آبادان</b> شهر برگزاری</div></div>
+<div class="actions"><a class="btn student-form-hero-link" href="#student-personal-info">تکمیل بخش اول ثبت‌نام</a></div>
 </div></section>
 <section id="about"><div class="wrap">
 <div class="section-head reveal"><div class="kicker">یک فرصت برای رشد</div><h2 class="section-title">اعتکاف؛ فرصتی برای ساختن خودت</h2><p class="lead">سه روز دوری از شلوغی‌های همیشگی و نزدیک‌ترشدن به خدا، قرآن و دوستانی که در مسیر خوب‌شدن همراهت هستند.</p></div>
@@ -548,6 +558,20 @@ themeChoices.forEach(b=>b.addEventListener('click',()=>{setSiteTheme(b.dataset.t
 document.addEventListener('click',e=>{if(!e.target.closest('.theme-picker')){themeOptions.classList.remove('open');themeToggle.setAttribute('aria-expanded','false');}});
 
 
+
+/* مسیر مستقیم و پایدار برای بازکردن فرم مشخصات دانش‌آموز */
+document.addEventListener('click',function(e){
+ const link=e.target.closest('a[href="#student-personal-info"]');
+ if(!link)return;
+ const target=document.getElementById('student-personal-info');
+ if(!target)return;
+ e.preventDefault();
+ nav.classList.remove('open');
+ menuBtn.setAttribute('aria-expanded','false');
+ menuBtn.textContent='☰';
+ history.replaceState(null,'','#student-personal-info');
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+},true);
 // لینک «آشنایی با اعتکاف» رفتار عادی anchor دارد و فقط به بخش #about اسکرول می‌کند.
 
 
