@@ -712,6 +712,76 @@ if(!document.getElementById('friendshipPetalStyle')){
  petalStyle.textContent='.friendship-petal-layer{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none}.friendship-petal{position:absolute;bottom:-55px;filter:drop-shadow(0 3px 5px #44224466);animation:friendshipPetalRise 3.8s ease-out both}@keyframes friendshipPetalRise{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-110vh) rotate(700deg) scale(1.15)}}@media(prefers-reduced-motion:reduce){.friendship-petal{animation-duration:1ms!important}}';
  document.head.appendChild(petalStyle);
 }
+
+/* افکت ۱۰ ثانیه‌ای عبادت، قرآن و خوش‌آمدگویی دوستانه */
+function launchWorshipFriendshipEffect(){
+ if(document.querySelector('.worship-friendship-scene'))return;
+ const scene=document.createElement('div');
+ scene.className='worship-friendship-scene';
+ scene.setAttribute('role','status');
+ scene.setAttribute('aria-label','نمایش ده ثانیه‌ای عبادت، تلاوت قرآن و تبریک قبولی عبادت');
+ scene.innerHTML=`
+  <div class="wf-panel">
+   <button class="wf-close" type="button" aria-label="بستن">×</button>
+   <div class="wf-stage wf-prayer">
+    <div class="wf-caption">دو دوست، کنار هم در حال نماز</div>
+    <div class="wf-boys"><div class="wf-boy"><span>🧎🏻‍♂️</span><small>دوست اول</small></div><div class="wf-boy"><span>🧎🏻‍♂️</span><small>دوست دوم</small></div></div>
+    <div class="wf-subtitle">لحظه‌ای آرام برای بندگی</div>
+   </div>
+   <div class="wf-stage wf-quran">
+    <div class="wf-caption">پس از نماز، تلاوت قرآن</div>
+    <div class="wf-boys"><div class="wf-boy"><span>🧑🏻‍🦱</span><small>دوست اول</small></div><div class="wf-quran-book">📖<small>قرآن کریم</small></div><div class="wf-boy"><span>🧑🏽‍🦱</span><small>دوست دوم</small></div></div>
+    <div class="wf-subtitle">با هم، هم‌قدم در مسیر نور</div>
+   </div>
+   <div class="wf-stage wf-greeting">
+    <div class="wf-caption">پایان عبادت؛ آغاز رفاقت</div>
+    <div class="wf-boys"><div class="wf-boy"><span>🧑🏻‍🦱</span><small>دوست اول</small></div><div class="wf-handshake">🤝</div><div class="wf-boy"><span>🧑🏽‍🦱</span><small>دوست دوم</small></div></div>
+    <div class="wf-accepted">قبول باشه! 🌟</div>
+    <div class="wf-subtitle">قبول حق؛ رفیق روزهای بندگی</div>
+   </div>
+   <div class="wf-progress"><i></i></div>
+  </div>`;
+ const styleId='worshipFriendshipStyle';
+ if(!document.getElementById(styleId)){
+  const st=document.createElement('style');st.id=styleId;
+  st.textContent=`
+  .worship-friendship-scene{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(0,24,18,.78);backdrop-filter:blur(7px);animation:wfFade .25s ease both}
+  .wf-panel{position:relative;box-sizing:border-box;width:min(92vw,560px);min-height:330px;overflow:hidden;border:2px solid #e8ca7b;border-radius:26px;padding:38px 18px 34px;background:linear-gradient(145deg,#fffdf3,#e7f6ec);color:#164d3c;text-align:center;box-shadow:0 24px 90px #0008}
+  .wf-close{position:absolute;top:8px;left:12px;width:36px;height:36px;border:0;border-radius:50%;background:#164d3c;color:white;font-size:26px;cursor:pointer;z-index:5}
+  .wf-stage{position:absolute;inset:42px 12px 35px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;pointer-events:none}
+  .wf-caption{font-size:clamp(18px,4vw,23px);font-weight:900;color:#07543d}
+  .wf-boys{display:flex;align-items:center;justify-content:center;gap:22px;min-height:125px}
+  .wf-boy{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:58px;animation:wfBob 1.2s ease-in-out infinite alternate}
+  .wf-boy small,.wf-quran-book small{font-size:12px;font-weight:800;color:#386b57}
+  .wf-subtitle{font-size:15px;font-weight:700;color:#547567}
+  .wf-prayer{animation:wfPrayer 10s linear both}
+  .wf-quran{animation:wfQuran 10s linear both}
+  .wf-greeting{animation:wfGreeting 10s linear both}
+  .wf-quran-book{display:flex;flex-direction:column;align-items:center;font-size:66px;animation:wfBook 1.2s ease-in-out infinite alternate}
+  .wf-handshake{font-size:48px;animation:wfShake .7s ease-in-out infinite alternate}
+  .wf-accepted{font-size:29px;font-weight:1000;color:#a47719;text-shadow:0 2px 0 #fff;animation:wfPop .6s ease both}
+  .wf-progress{position:absolute;bottom:15px;left:18px;right:18px;height:6px;border-radius:8px;background:#d7e7dc;overflow:hidden}
+  .wf-progress i{display:block;width:100%;height:100%;background:#c59b3b;transform-origin:right;animation:wfProgress 10s linear both}
+  @keyframes wfFade{from{opacity:0}to{opacity:1}}
+  @keyframes wfBob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+  @keyframes wfPrayer{0%,34%{opacity:1;transform:scale(1)}36%,100%{opacity:0;transform:scale(.96)}}
+  @keyframes wfQuran{0%,34%{opacity:0}36%,66%{opacity:1}68%,100%{opacity:0}}
+  @keyframes wfGreeting{0%,66%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+  @keyframes wfBook{from{transform:translateY(3px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+  @keyframes wfShake{from{transform:scale(.9) rotate(-8deg)}to{transform:scale(1.12) rotate(8deg)}}
+  @keyframes wfPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes wfProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media(prefers-reduced-motion:reduce){.wf-stage,.wf-progress i,.wf-boy,.wf-quran-book,.wf-handshake{animation-duration:10s!important}}
+  `;
+  document.head.appendChild(st);
+ }
+ document.body.appendChild(scene);
+ const close=()=>{scene.remove();};
+ scene.querySelector('.wf-close').addEventListener('click',close);
+ scene.addEventListener('click',e=>{if(e.target===scene)close();});
+ window.setTimeout(close,10000);
+}
+
 focusCards.forEach(card=>{
  card.setAttribute('role','button');
  card.setAttribute('tabindex','0');
@@ -720,12 +790,13 @@ focusCards.forEach(card=>{
  card.addEventListener('click',e=>{
   const cardTitle=(card.querySelector('h3')?.textContent||'').trim();
   if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();
+  if(cardTitle==='عبادت و رفاقت')launchWorshipFriendshipEffect();
   if(focusedCard===card){closeFocusedCard();return;}
   openFocusedCard(card);
   if(cardTitle==="انس با قرآن")launchQuranBookEffect();
  });
  card.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();const cardTitle=(card.querySelector('h3')?.textContent||'').trim();if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();openFocusedCard(card);if(cardTitle==="انس با قرآن")launchQuranBookEffect();}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();const cardTitle=(card.querySelector('h3')?.textContent||'').trim();if(cardTitle==='رفاقت و رشد')launchFriendshipPetals();if(cardTitle==='عبادت و رفاقت')launchWorshipFriendshipEffect();openFocusedCard(card);if(cardTitle==="انس با قرآن")launchQuranBookEffect();}
  });
 });
 /* نمایش پرسش متداول در پنجره شناور؛ خود آکاردئون در جای اصلی باز نمی‌شود */
