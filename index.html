@@ -554,6 +554,13 @@ function closeFaqFocus(){
  focusBackdrop.classList.remove('visible');
  document.body.style.overflow='';
 }
+/* هر لمس/کلیک بعد از باز شدن پرسش، چه روی پنجره چه بیرون آن، فقط پنجره را می‌بندد */
+document.addEventListener('click',e=>{
+ if(!faqFocusCard)return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ closeFaqFocus();
+},true);
 document.querySelectorAll('#faq .faq details').forEach(item=>{
  item.querySelector('summary')?.addEventListener('click',e=>{
   e.preventDefault();
@@ -569,12 +576,6 @@ document.querySelectorAll('#faq .faq details').forEach(item=>{
   popup.append(question,answer);
   document.body.appendChild(popup);
   faqFocusCard=popup;
-  /* لمس خود پنجره یا متن پاسخ نیز پنجره را می‌بندد */
-  popup.addEventListener('click',e=>{
-   e.preventDefault();
-   e.stopPropagation();
-   closeFaqFocus();
-  });
   focusBackdrop.classList.add('visible');
   document.body.style.overflow='hidden';
  });
