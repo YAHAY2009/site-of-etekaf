@@ -994,5 +994,42 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 </script>
 
 
+<script id="stage-three-effect-runtime">
+(function(){
+ window.launchNewPromiseEffect=function(){
+  if(document.querySelector('.new-promise-scene'))return;
+  var scene=document.createElement('div');
+  scene.className='new-promise-scene';
+  scene.innerHTML='<div class="np-panel"><button class="np-close" type="button" aria-label="بستن">×</button><div class="np-stage np-review"><div class="np-kicker">پایان یک سفر نورانی</div><div class="np-title">خاطرات خوب اعتکاف...</div><div class="np-memory-row"><span>📖</span><span>🤲</span><span>🤝</span><span>🌙</span></div><p>لحظه‌های قرآن، دعا و رفاقت را مرور کن</p></div><div class="np-stage np-write"><div class="np-kicker">یک تصمیم کوچک، یک شروع بزرگ</div><div class="np-title">عهد تازه من</div><div class="np-paper"><span>✍️</span><strong>هر روز یک قدم به خدا نزدیک‌تر می‌شوم</strong><small>با قرآن • با مهربانی • با نماز</small></div><p>قرار نیست همه‌چیز یک‌شبه عوض شود؛ از یک قدم شروع کن.</p></div><div class="np-stage np-sunrise"><div class="np-sun">☀️</div><div class="np-title">راه بندگی ادامه دارد...</div><div class="np-path">🌱　🌿　🌳　✨</div><div class="np-final">اعتکاف تمام می‌شود؛ عهد ما تازه می‌ماند.</div></div><div class="np-progress"><i></i></div></div>';
+  if(!document.getElementById('np-runtime-style')){
+   var st=document.createElement('style');st.id='np-runtime-style';
+   st.textContent='.new-promise-scene{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(0,27,20,.84);backdrop-filter:blur(8px)}.np-panel{position:relative;box-sizing:border-box;width:min(92vw,580px);min-height:360px;overflow:hidden;border:2px solid #e6c875;border-radius:26px;padding:48px 18px 42px;background:linear-gradient(145deg,#fffdf2,#e3f5e9);color:#164d3c;text-align:center;box-shadow:0 24px 90px #0009}.np-close{position:absolute;top:9px;left:12px;z-index:5;width:36px;height:36px;border:0;border-radius:50%;background:#164d3c;color:white;font-size:26px}.np-stage{position:absolute;inset:48px 14px 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;opacity:0;pointer-events:none}.np-kicker{font-size:14px;font-weight:900;color:#98721e}.np-title{font-size:clamp(23px,5vw,31px);font-weight:1000;color:#07543d}.np-memory-row{display:flex;gap:clamp(14px,5vw,32px);font-size:clamp(38px,9vw,58px)}.np-memory-row span{animation:npMem 1s ease-in-out infinite alternate}.np-stage p{margin:0;color:#4f7162;font-weight:800;font-size:15px;line-height:1.9}.np-paper{width:min(90%,390px);min-height:125px;box-sizing:border-box;padding:18px 14px;border:2px dashed #c69b3d;border-radius:18px;background:repeating-linear-gradient(#fffdf5 0 34px,#e9dfc5 35px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.np-paper span{font-size:32px}.np-paper strong{font-size:clamp(15px,3.8vw,19px);color:#15583f}.np-paper small{font-size:12px;color:#8c6b25;font-weight:900}.np-sun{font-size:58px}.np-path{font-size:clamp(25px,6vw,38px)}.np-final{font-size:clamp(17px,4.2vw,22px);font-weight:1000;color:#986e16;line-height:1.9}.np-review{animation:npReview20 20s linear both}.np-write{animation:npWrite20 20s linear both}.np-sunrise{animation:npSunrise20 20s linear both}.np-progress{position:absolute;bottom:17px;left:18px;right:18px;height:6px;border-radius:9px;background:#d7e7dc;overflow:hidden}.np-progress i{display:block;width:100%;height:100%;background:#c59b3b;transform-origin:right;animation:npBar20 20s linear both}@keyframes npMem{to{transform:translateY(-8px) scale(1.08)}}@keyframes npReview{0%,29%{opacity:1}31%,100%{opacity:0}}@keyframes npWrite{0%,29%{opacity:0}31%,64%{opacity:1}66%,100%{opacity:0}}@keyframes npSunrise{0%,64%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}@keyframes npBar20{to{transform:scaleX(0)}}';
+   document.head.appendChild(st);
+  }
+  document.body.appendChild(scene);
+  var close=function(){scene.remove()};
+  scene.querySelector('.np-close').addEventListener('click',close);
+  scene.addEventListener('click',function(e){if(e.target===scene)close()});
+  window.setTimeout(close,20000);
+ };
+ document.addEventListener('click',function(e){
+  var card=e.target.closest('#program .steps .step');
+  if(!card)return;
+  var title=card.querySelector('h3');
+  if(!title||title.textContent.trim()!=='جمع‌بندی و عهد تازه')return;
+  e.preventDefault();e.stopImmediatePropagation();
+  window.launchNewPromiseEffect();
+ },true);
+ document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var card=e.target.closest('#program .steps .step');
+  if(!card)return;
+  var title=card.querySelector('h3');
+  if(!title||title.textContent.trim()!=='جمع‌بندی و عهد تازه')return;
+  e.preventDefault();e.stopImmediatePropagation();
+  window.launchNewPromiseEffect();
+ },true);
+})();
+</script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
