@@ -359,6 +359,16 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
  padding:5px 9px;border-radius:7px;color:#fff;background:rgba(0,0,0,.62);
  font-size:11px;font-weight:800;line-height:1.6;pointer-events:none;
 }
+
+/* منوی یکپارچه و کامل سایت */
+.nav{position:relative}
+.menu-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:42px;height:42px;font-size:21px;cursor:pointer;order:3}
+.theme-picker{order:2}
+#nav{display:none;position:absolute;top:calc(100% + 10px);right:0;left:auto;z-index:120;width:min(340px,calc(100vw - 32px));max-height:min(72vh,620px);overflow-y:auto;padding:10px;background:#063c32;border:1px solid #ffffff35;border-radius:17px;box-shadow:0 20px 55px #001e1950;flex-direction:column;align-items:stretch;gap:4px}
+#nav.open{display:flex}
+#nav a{display:flex;align-items:center;min-height:43px;padding:10px 13px;border-radius:10px;color:#f5fff9;font-size:14px;font-weight:800;transition:background .18s,transform .18s}
+#nav a:hover,#nav a:focus-visible{background:#ffffff18;color:#ffe7a0;transform:translateX(-3px)}
+@media(max-width:760px){#nav{top:calc(100% + 8px);right:0;left:auto;width:min(340px,calc(100vw - 24px))}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -377,7 +387,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch" style="background:#f2cf45"></span>زرد</button>
 </div></div>
 <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="منوی اصلی"><a href="#about">معرفی</a><a href="#mosque">مسجد میزبان</a><a href="#program">برنامه</a><a href="#register">پیش‌ثبت‌نام</a><a href="#payment">پرداخت هزینه</a><a href="#gallery">گالری</a><a href="#faq">سؤالات</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
+<nav id="nav" aria-label="منوی اصلی"><a href="#about">آشنایی با اعتکاف</a><a href="#mosque">مکان میزبانی اعتکاف</a><a href="#program">برنامه‌های اعتکاف</a><a href="#register">فرم ثبت‌نام</a><a href="#payment">پرداخت هزینه ورودی</a><a href="#gallery">گالری اعتکاف</a><a href="#faq">سؤالات متداول</a><a href="#servants">خادمین اعتکاف</a><a href="#contact">ارتباط با ما</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
@@ -444,7 +454,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
   </div>
 </section>
 </main>
-<footer><div class="wrap"><div class="gold">✦ یا علی بن موسی‌الرضا(ع) ✦</div><div>پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران</div><small>مسجد ثامن‌الائمه(ع) · آبادان | پایه هفتم تا دهم</small></div></footer>
+<footer id="contact"><div class="wrap"><div class="gold">✦ یا علی بن موسی‌الرضا(ع) ✦</div><div>پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران</div><small>مسجد ثامن‌الائمه(ع) · آبادان | پایه هفتم تا دهم</small></div></footer>
 
 <dialog class="intro-dialog" id="introDialog" aria-labelledby="introDialogTitle">
  <div class="intro-dialog-head"><h2 id="introDialogTitle">معرفی اعتکاف دانش‌آموزی</h2><button class="intro-dialog-close" id="introDialogClose" type="button" aria-label="بستن پنجره">×</button></div>
