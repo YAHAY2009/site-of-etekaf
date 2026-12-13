@@ -1102,19 +1102,29 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 </script>
 
 
+
 <script>
 (function(){
-  const day=document.getElementById('studentBirthDay');
-  const month=document.getElementById('studentBirthMonth');
-  const year=document.getElementById('studentBirthYear');
-  const hidden=document.getElementById('studentBirthDate');
-  if(!day||!month||!year||!hidden)return;
-  function syncBirthDate(){
-    hidden.value=(year.value&&month.value&&day.value)?year.value+'/'+month.value+'/'+day.value:'';
+  function initStudentBirthDate(){
+    const day=document.getElementById('studentBirthDay');
+    const month=document.getElementById('studentBirthMonth');
+    const year=document.getElementById('studentBirthYear');
+    const hidden=document.getElementById('studentBirthDate');
+    if(!day||!month||!year||!hidden)return;
+    const faDigits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const daysInMonth=(m)=>m<=6?31:(m<=11?30:29);
+    function sync(){
+      const max=month.value?daysInMonth(Number(month.value)):31;
+      Array.from(day.options).forEach(o=>{if(o.value)o.disabled=Number(o.value)>max;});
+      if(day.value&&Number(day.value)>max)day.value='';
+      hidden.value=(year.value&&month.value&&day.value)?year.value+'/'+month.value+'/'+day.value:'';
+      hidden.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    [day,month,year].forEach(el=>{el.addEventListener('change',sync);el.addEventListener('input',sync);});
+    sync();
   }
-  day.addEventListener('change',syncBirthDate);
-  month.addEventListener('change',syncBirthDate);
-  year.addEventListener('change',syncBirthDate);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initStudentBirthDate,{once:true});
+  else initStudentBirthDate();
 })();
 </script>
 </body></html>
