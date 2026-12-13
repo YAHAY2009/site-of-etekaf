@@ -583,6 +583,19 @@ function launchQuranBookEffect(){
  effect.addEventListener('animationend',e=>{if(e.animationName==='quranBookEmerge')effect.remove();});
  setTimeout(()=>effect.remove(),1800);
 }
+/* اجرای قطعی افکت قرآن با شنونده‌ی سراسری؛ مستقل از شنونده‌ی کارت */
+document.addEventListener('click',e=>{
+ const card=e.target.closest('.cards .card');
+ if(!card)return;
+ const heading=card.querySelector('h3');
+ if((heading?.textContent||'').replace(/\\s+/g,' ').trim()!=='انس با قرآن')return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ if(focusedCard===card)closeFocusedCard();
+ else openFocusedCard(card);
+ launchQuranBookEffect();
+},true);
+
 focusCards.forEach(card=>{
  card.setAttribute('role','button');
  card.setAttribute('tabindex','0');
