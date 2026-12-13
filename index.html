@@ -339,6 +339,16 @@ focusCards.forEach(card=>{
  });
 });
 focusBackdrop.addEventListener('click',closeFocusedCard);
+// بستن مطمئن پنجره با لمس خود کارت یا هر نقطه از لایه‌ی روی صفحه
+document.addEventListener('click',e=>{
+ if(!focusedCard)return;
+ const target=e.target;
+ if(focusBackdrop.contains(target)||focusedCard.contains(target)){
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  closeFocusedCard();
+ }
+},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFocusedCard();});
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
