@@ -124,6 +124,56 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
   async function loadGalleryAdmin(){const box=$('galleryAdminList');box.replaceChildren();const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){$('galleryAdminStatus').textContent='دریافت گالری ناموفق بود؛ مهاجرت گالری را در Supabase اجرا کنید.';return;}for(const f of (data||[]).filter(x=>x.name&&!x.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(x.name))){const card=document.createElement('div');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:8px';const img=document.createElement('img');img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;img.alt='تصویر گالری';img.style.cssText='width:100%;height:130px;object-fit:cover;border-radius:8px';const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='حذف تصویر';del.addEventListener('click',async()=>{if(!confirm('این تصویر از سایت حذف شود؟'))return;del.disabled=true;const {error:removeError}=await client.storage.from('site-gallery').remove([f.name]);if(removeError){$('galleryAdminStatus').textContent='حذف تصویر انجام نشد.';del.disabled=false;}else{$('galleryAdminStatus').textContent='تصویر حذف شد.';await loadGalleryAdmin();}});card.append(img,del);box.appendChild(card);}if(!box.children.length)box.textContent='هنوز تصویری بارگذاری نشده است.';}
   $('galleryUploadForm').addEventListener('submit',async e=>{e.preventDefault();const files=Array.from($('galleryFiles').files||[]),button=$('galleryUploadButton');if(!files.length)return;if(files.some(f=>f.size>8388608||!['image/jpeg','image/png','image/webp'].includes(f.type))){$('galleryAdminStatus').textContent='فقط تصاویر JPG، PNG یا WEBP تا حجم ۸ مگابایت برای هر فایل مجاز است.';return;}button.disabled=true;$('galleryAdminStatus').textContent='در حال بارگذاری تصاویر...';try{for(const f of files){const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';const path=crypto.randomUUID()+'.'+ext;const {error}=await client.storage.from('site-gallery').upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;}$('galleryFiles').value='';$('galleryAdminStatus').textContent='تصاویر با موفقیت منتشر شدند.';await loadGalleryAdmin();}catch(err){console.error('Gallery upload failed:',err);$('galleryAdminStatus').textContent='بارگذاری کامل نشد. تنظیمات و دسترسی گالری را بررسی کنید.';}finally{button.disabled=false;}});
  
+
+ async function loadServantsAdmin(){
+  const box=$('servantAdminList');
+  box.replaceChildren();
+  $('servantAdminStatus').textContent='در حال دریافت فهرست خادمان...';
+  const {data,error}=await client.from('servants').select('id,name,role,bio,photo_path,created_at').order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+  if(error){console.error('Load servants failed:',error);$('servantAdminStatus').textContent='دریافت خادمان ناموفق بود. ابتدا تنظیمات SQL خادمان را اجرا کنید. جزئیات: '+error.message;return;}
+  if(!data?.length){box.textContent='هنوز خادمی ثبت نشده است.';$('servantAdminStatus').textContent='فهرست خادمان خالی است.';return;}
+  for(const person of data){
+   const card=document.createElement('article');card.style.cssText='border:1px solid #e7e1d3;border-radius:12px;padding:10px';
+   const img=document.createElement('img');img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.alt='تصویر '+person.name;img.style.cssText='width:100%;height:150px;object-fit:cover;border-radius:9px';
+   const name=document.createElement('b');name.textContent=person.name;
+   const role=document.createElement('div');role.textContent=person.role;role.className='muted';
+   const bio=document.createElement('p');bio.textContent=person.bio||'';bio.className='muted';
+   const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='ویرایش';edit.addEventListener('click',()=>{ $('servantId').value=person.id;$('servantName').value=person.name;$('servantRole').value=person.role;$('servantBio').value=person.bio||'';$('servantPhoto').required=false;$('servantSaveButton').textContent='ذخیره تغییرات';$('servantCancelEdit').classList.remove('hidden');$('servantAdminStatus').textContent='در حال ویرایش: '+person.name; $('servantForm').scrollIntoView({behavior:'smooth',block:'center'});});
+   const del=document.createElement('button');del.type='button';del.className='secondary danger';del.textContent='حذف خادم';del.addEventListener('click',async()=>{if(!confirm('اطلاعات و عکس '+person.name+' برای همیشه حذف شود؟'))return;del.disabled=true;const {error:dbError}=await client.from('servants').delete().eq('id',person.id);if(dbError){del.disabled=false;$('servantAdminStatus').textContent='حذف خادم ناموفق بود: '+dbError.message;return;}if(person.photo_path){const {error:photoError}=await client.storage.from('servant-photos').remove([person.photo_path]);if(photoError)console.warn('Old servant photo cleanup failed:',photoError);}$('servantAdminStatus').textContent='خادم حذف شد.';await loadServantsAdmin();});
+   card.append(img,name,role);if(person.bio)card.append(bio);card.append(edit,del);box.append(card);
+  }
+  $('servantAdminStatus').textContent='تعداد خادمان: '+data.length;
+ }
+ function resetServantForm(){
+  $('servantForm').reset();$('servantId').value='';$('servantPhoto').required=true;$('servantSaveButton').textContent='ثبت و انتشار خادم';$('servantCancelEdit').classList.add('hidden');
+ }
+ $('servantCancelEdit').addEventListener('click',resetServantForm);
+ $('servantForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const id=$('servantId').value,name=$('servantName').value.trim(),role=$('servantRole').value.trim(),bio=$('servantBio').value.trim(),file=$('servantPhoto').files?.[0],button=$('servantSaveButton');
+  if(!name||!role){$('servantAdminStatus').textContent='نام و مسئولیت را کامل وارد کنید.';return;}
+  if(!id&&!file){$('servantAdminStatus').textContent='برای خادم جدید انتخاب عکس الزامی است.';return;}
+  if(file&&(file.size>5242880||!['image/jpeg','image/png','image/webp'].includes(file.type))){$('servantAdminStatus').textContent='فقط عکس JPG، PNG یا WEBP تا حجم ۵ مگابایت مجاز است.';return;}
+  button.disabled=true;$('servantAdminStatus').textContent='در حال ذخیره اطلاعات خادم...';
+  let photoPath=null;
+  try{
+   if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';photoPath=crypto.randomUUID()+'.'+ext;const {error:uploadError}=await client.storage.from('servant-photos').upload(photoPath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;}
+   if(id){
+    const payload={name,role,bio};if(photoPath)payload.photo_path=photoPath;
+    const {data:oldRow,error:oldError}=await client.from('servants').select('photo_path').eq('id',id).maybeSingle();if(oldError)throw oldError;
+    const {error:updateError}=await client.from('servants').update(payload).eq('id',id);if(updateError)throw updateError;
+    if(photoPath&&oldRow?.photo_path){const {error:removeOldError}=await client.storage.from('servant-photos').remove([oldRow.photo_path]);if(removeOldError)console.warn('Old photo cleanup failed:',removeOldError);}
+   }else{
+    const {error:insertError}=await client.from('servants').insert({name,role,bio,photo_path:photoPath});if(insertError)throw insertError;
+   }
+   resetServantForm();$('servantAdminStatus').textContent='اطلاعات خادم با موفقیت ذخیره و منتشر شد.';await loadServantsAdmin();
+  }catch(err){
+   console.error('Save servant failed:',err);
+   if(photoPath)await client.storage.from('servant-photos').remove([photoPath]);
+   $('servantAdminStatus').textContent='ذخیره خادم انجام نشد: '+(err?.message||'خطای نامشخص')+' — تنظیمات SQL و دسترسی‌های Supabase را بررسی کنید.';
+  }finally{button.disabled=false;}
+ });
+
  async function deleteRegistration(r,button){
    const ok=confirm('ثبت‌نام «'+r.student_name+'» و تمام اطلاعات فرم او برای همیشه حذف شود؟ این کار قابل بازگشت نیست.');
    if(!ok)return;button.disabled=true;$('dashboardStatus').textContent='در حال حذف ثبت‌نام...';
