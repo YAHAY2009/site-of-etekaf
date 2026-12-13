@@ -360,7 +360,7 @@ introDialog.addEventListener('click',e=>{if(e.target===introDialog)introDialog.c
 
 
 /* افکت فوکوس برای سه کارت معرفی؛ بدون لایه‌ی مزاحم دائمی */
-const focusCards=[...document.querySelectorAll('.cards .card, #program .steps .step, #faq .faq details')];
+const focusCards=[...document.querySelectorAll('.cards .card, #program .steps .step')];
 const focusBackdrop=document.createElement('div');
 focusBackdrop.className='card-focus-backdrop';
 focusBackdrop.setAttribute('aria-hidden','true');
@@ -368,6 +368,7 @@ document.body.appendChild(focusBackdrop);
 let focusedCard=null;
 function closeFocusedCard(){
  if(!focusedCard)return;
+ if(focusedCard.matches('#faq .faq details'))focusedCard.open=false;
  focusedCard.classList.remove('focused-card');
  focusedCard.setAttribute('aria-pressed','false');
  focusedCard=null;
@@ -394,6 +395,14 @@ focusCards.forEach(card=>{
  });
  card.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){e.preventDefault();openFocusedCard(card);}
+ });
+});
+/* کنترل مستقل سؤالات متداول؛ جلوگیری از تداخل رفتار پیش‌فرض details با افکت فوکوس */
+document.querySelectorAll('#faq .faq details').forEach(item=>{
+ item.querySelector('summary')?.addEventListener('click',e=>{
+  e.preventDefault();
+  item.open=true;
+  openFocusedCard(item);
  });
 });
 focusBackdrop.addEventListener('click',closeFocusedCard);
