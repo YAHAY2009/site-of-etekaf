@@ -603,30 +603,6 @@ function launchPrayerEffect(){
  document.body.appendChild(effect);
  setTimeout(()=>effect.remove(),1900);
 }
-/* اجرای مستقیم افکت دعا و مناجات */
-document.addEventListener('click',e=>{
- const card=e.target.closest('.cards .card');
- if(!card)return;
- const heading=card.querySelector('h3');
- if((heading?.textContent||'').replace(/\s+/g,' ').trim()!=='دعا و مناجات')return;
- e.preventDefault();
- e.stopImmediatePropagation();
- if(focusedCard===card)closeFocusedCard();
- else openFocusedCard(card);
- launchPrayerEffect();
-},true);
-document.addEventListener('keydown',e=>{
- if(e.key!=='Enter'&&e.key!==' ')return;
- const card=e.target.closest?.('.cards .card');
- if(!card)return;
- if((card.querySelector('h3')?.textContent||'').replace(/\s+/g,' ').trim()!=='دعا و مناجات')return;
- e.preventDefault();
- e.stopImmediatePropagation();
- if(focusedCard===card)closeFocusedCard();
- else openFocusedCard(card);
- launchPrayerEffect();
-},true);
-
 /* اجرای قطعی افکت قرآن با شنونده‌ی سراسری؛ مستقل از شنونده‌ی کارت */
 document.addEventListener('click',e=>{
  const card=e.target.closest('.cards .card');
