@@ -443,7 +443,7 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <div class="form-grid">
 <div class="field"><label for="studentName">نام و نام خانوادگی دانش‌آموز <span class="required">*</span></label><input id="studentName" name="studentName" autocomplete="name" required maxlength="70" placeholder="نام کامل"></div>
 <div class="field"><label for="grade">پایه تحصیلی <span class="required">*</span></label><select id="grade" name="grade" required><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option></select></div>
-<div class="field"><label for="school">نام مدرسه <span class="required">*</span></label><input id="school" name="school" required maxlength="100" placeholder="نام مدرسه محل تحصیل"></div>
+<div class="field"><label for="schoolChoice">نام مدرسه <span class="required">*</span></label><select id="schoolChoice" required><option value="">انتخاب مدرسه</option><option value="مدرسه پویش">مدرسه پویش</option><option value="مدرسه شهدای آموزش و پرورش">مدرسه شهدای آموزش و پرورش</option><option value="مدرسه صدرا">مدرسه صدرا</option><option value="مدرسه ابن سینا">مدرسه ابن سینا</option><option value="دلخواه">دلخواه</option></select><input type="hidden" id="school" name="school"><input id="schoolCustom" type="text" maxlength="100" placeholder="نام مدرسه خود را بنویسید" hidden></div>
 <div class="field"><label for="city">شهر محل سکونت <span class="required">*</span></label><input id="city" name="city" required maxlength="60" value="آبادان"></div>
 <div class="field"><label for="guardianName">نام و نام خانوادگی ولی قانونی <span class="required">*</span></label><input id="guardianName" name="guardianName" required maxlength="70"></div>
 <div class="field"><label for="guardianPhone">شماره همراه ولی قانونی <span class="required">*</span></label><input id="guardianPhone" name="guardianPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" required placeholder="مثلاً 09123456789"><small>شماره ۱۱ رقمی همراه با ۰۹</small></div>
@@ -1029,6 +1029,23 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   e.preventDefault();e.stopImmediatePropagation();
   window.launchNewPromiseEffect();
  },true);
+})();
+</script>
+<script id="school-custom-field-handler">
+(function(){
+ const choice=document.getElementById('schoolChoice');
+ const custom=document.getElementById('schoolCustom');
+ const hidden=document.getElementById('school');
+ if(!choice||!custom||!hidden)return;
+ function sync(){
+  const free=choice.value==='دلخواه';
+  custom.hidden=!free;
+  custom.required=free;
+  if(free){hidden.value=custom.value.trim();}else{custom.value='';hidden.value=choice.value;}
+ }
+ choice.addEventListener('change',sync);
+ custom.addEventListener('input',function(){hidden.value=custom.value.trim();});
+ sync();
 })();
 </script>
 </body></html>
