@@ -464,14 +464,18 @@ function restoreGalleryPosition(){
  if(!galleryReturnPosition)return;
  const saved=galleryReturnPosition;
  const gallery=document.getElementById('publicGallery');
+ if(gallery)gallery.style.scrollSnapType='none';
  const restore=()=>{
+  if(saved.card&&saved.card.isConnected){
+   saved.card.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+  }
   window.scrollTo({left:saved.pageX,top:saved.pageY,behavior:'instant'});
-  if(gallery)gallery.scrollLeft=saved.galleryX;
  };
  requestAnimationFrame(()=>{
   restore();
   requestAnimationFrame(()=>{
    restore();
+   if(gallery)gallery.style.scrollSnapType='';
    galleryReturnPosition=null;
   });
  });
@@ -490,8 +494,7 @@ function openFocusedCard(card){
  if(focusedCard===card){closeFocusedCard();return;}
  if(focusedCard)closeFocusedCard();
  if(card.closest('#publicGallery')){
-  const gallery=document.getElementById('publicGallery');
-  galleryReturnPosition={pageX:window.scrollX,pageY:window.scrollY,galleryX:gallery?gallery.scrollLeft:0};
+  galleryReturnPosition={pageX:window.scrollX,pageY:window.scrollY,card:card};
  }
  focusedCard=card;
  card.classList.add('focused-card');
