@@ -440,6 +440,8 @@ focusBackdrop.className='card-focus-backdrop';
 focusBackdrop.setAttribute('aria-hidden','true');
 document.body.appendChild(focusBackdrop);
 let focusedCard=null;
+let focusedCardScrollY=0;
+let focusedCardBodyStyles=null;
 function closeFocusedCard(){
  if(!focusedCard)return;
  if(focusedCard.matches('#faq .faq details'))focusedCard.open=false;
@@ -447,15 +449,32 @@ function closeFocusedCard(){
  focusedCard.setAttribute('aria-pressed','false');
  focusedCard=null;
  focusBackdrop.classList.remove('visible');
- document.body.style.overflow='';
+ if(focusedCardBodyStyles){
+  document.body.style.position=focusedCardBodyStyles.position;
+  document.body.style.top=focusedCardBodyStyles.top;
+  document.body.style.width=focusedCardBodyStyles.width;
+  document.body.style.overflow=focusedCardBodyStyles.overflow;
+  focusedCardBodyStyles=null;
+ }
+ window.scrollTo(0,focusedCardScrollY);
 }
 function openFocusedCard(card){
  if(focusedCard===card){closeFocusedCard();return;}
  if(focusedCard)closeFocusedCard();
+ focusedCardScrollY=window.scrollY||window.pageYOffset||0;
+ focusedCardBodyStyles={
+  position:document.body.style.position,
+  top:document.body.style.top,
+  width:document.body.style.width,
+  overflow:document.body.style.overflow
+ };
  focusedCard=card;
  card.classList.add('focused-card');
  card.setAttribute('aria-pressed','true');
  focusBackdrop.classList.add('visible');
+ document.body.style.position='fixed';
+ document.body.style.top=(-focusedCardScrollY)+'px';
+ document.body.style.width='100%';
  document.body.style.overflow='hidden';
 }
 focusCards.forEach(card=>{
