@@ -113,6 +113,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .theme-choice:hover,.theme-choice[aria-pressed="true"]{background:#eaf1e9;transform:translateX(-2px)}
 .theme-swatch{width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:2px solid #0002;box-shadow:0 1px 4px #0002}
 .theme-choice[aria-pressed="true"] .theme-swatch{outline:2px solid #d8b45d;outline-offset:2px}
+/* تم سبز پررنگ و کاملاً برجسته */
+html[data-theme="green"]{--teal:#00865f;--deep:#004b36;--jade:#00a875;--gold:#e4c34d;--gold2:#fff0a3;--cream:#e4f7ed;--paper:#fafffc;--ink:#103d2d;--muted:#456f5b;--line:#8ed6ad;--shadow:0 18px 50px #007b4930}
+html[data-theme="green"] body{background-color:#e4f7ed;background-image:radial-gradient(#00a87518 1.2px,transparent 1.2px);background-size:18px 18px}
+html[data-theme="green"] .topline{height:6px;background:linear-gradient(90deg,#00a875,#b7f36b,#e4c34d,#00a875);background-size:220% 100%}
+html[data-theme="green"] header{background:linear-gradient(100deg,#003d2bfa,#007c52fa,#00a875f2);border-bottom:2px solid #a8edbd;box-shadow:0 8px 26px #004b3638}
+html[data-theme="green"] .brand-mark{background:#00a875;color:#fff;border-color:#c5f58a;box-shadow:0 0 0 4px #ffffff18,0 0 22px #55f0a0a0}
+html[data-theme="green"] nav a:hover,html[data-theme="green"] nav a.active{color:#d5ff82}
+html[data-theme="green"] .hero{background:radial-gradient(ellipse at 82% 18%,#31f0a477,transparent 38%),radial-gradient(ellipse at 12% 90%,#b5f45b35,transparent 35%),linear-gradient(125deg,#003d2b,#007c52 48%,#00a875 78%,#55c94f);border-bottom:5px solid #b6ec6a}
+html[data-theme="green"] .hero h1 span{color:#d5ff82;text-shadow:0 0 22px #b6ff6a66}
+html[data-theme="green"] .pill{color:#eaffb0;border-color:#c7ff7c;background:#ffffff20}
+html[data-theme="green"] .location,html[data-theme="green"] .form-section{background:linear-gradient(130deg,#c8f2d8,#e8ffe9 55%,#d1f5bd);border-color:#65c88c}
+html[data-theme="green"] .section-title,html[data-theme="green"] .card h3,html[data-theme="green"] .step h3,html[data-theme="green"] .location-panel h3{color:#005438}
+html[data-theme="green"] .kicker,html[data-theme="green"] .step-num{color:#00865f}
+html[data-theme="green"] .card,html[data-theme="green"] .step,html[data-theme="green"] .location-panel,html[data-theme="green"] .form-shell,html[data-theme="green"] .faq details{background:#fafffc;border:1px solid #8ed6ad;box-shadow:0 12px 30px #007b4920}
+html[data-theme="green"] .card:hover{border-color:#00a875;box-shadow:0 18px 38px #007b4940}
+html[data-theme="green"] .card-icon{background:linear-gradient(145deg,#00a875,#72d95a);color:white;box-shadow:0 6px 16px #00865f45}
+html[data-theme="green"] .location-art{background:radial-gradient(circle at center,#28bd7e,#00865f 65%,#004b36);box-shadow:0 18px 40px #007b4945}
+html[data-theme="green"] .form-banner{background:linear-gradient(110deg,#004b36,#00865f,#00a875)}
+html[data-theme="green"] .form-note{background:#e2f8d8;border:1px solid #8bcf69;color:#24552f}
+html[data-theme="green"] .field label{color:#006344}
+html[data-theme="green"] .field input,html[data-theme="green"] .field select,html[data-theme="green"] .field textarea{border-color:#9bd9b3}
+html[data-theme="green"] .field input:focus,html[data-theme="green"] .field select:focus,html[data-theme="green"] .field textarea:focus{border-color:#00a875;box-shadow:0 0 0 3px #00a87525}
+html[data-theme="green"] .btn:not(.outline){background:linear-gradient(120deg,#d9f76b,#f2d65a);color:#06452e;box-shadow:0 9px 26px #003d2b55}
+html[data-theme="green"] footer{background:linear-gradient(110deg,#003d2b,#006b49,#00865f);border-top:4px solid #a9e85d}
+html[data-theme="green"] .theme-choice[aria-pressed="true"]{background:#d9f8df;color:#005438}
 html[data-theme="white"]{--teal:#555b59;--deep:#343938;--jade:#737b77;--gold:#a6a6a6;--gold2:#e9e9e9;--cream:#fff;--paper:#fff;--ink:#252927;--muted:#626b66;--line:#dedede;--shadow:0 18px 50px #0000000d}
 html[data-theme="white"] header{background:#343938f5}
 html[data-theme="white"] .hero{background:linear-gradient(135deg,#454b48,#737b77)}
