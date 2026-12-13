@@ -569,6 +569,12 @@ document.querySelectorAll('#faq .faq details').forEach(item=>{
   popup.append(question,answer);
   document.body.appendChild(popup);
   faqFocusCard=popup;
+  /* لمس خود پنجره یا متن پاسخ نیز پنجره را می‌بندد */
+  popup.addEventListener('click',e=>{
+   e.preventDefault();
+   e.stopPropagation();
+   closeFaqFocus();
+  });
   focusBackdrop.classList.add('visible');
   document.body.style.overflow='hidden';
  });
