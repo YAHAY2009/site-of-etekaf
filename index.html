@@ -441,9 +441,44 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 <section class="form-section" id="register" style="scroll-margin-top:90px">
 <div class="wrap">
 <div class="section-head reveal"><div class="kicker">فرم رسمی پیش‌ثبت‌نام</div><h2 class="section-title">فرم ثبت‌نام اعتکاف</h2><p class="lead">تمام صفحات فرم در همین بخش قابل مشاهده است. برای مشاهده تمام صفحه‌ها، داخل نمایشگر پیمایش کنید.</p></div>
-<div id="registration-pdf" style="width:100%;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 16px 45px rgba(0,0,0,.12)">
-<iframe title="فرم کامل ثبت‌نام اعتکاف" src="https://d2ol7oe51mr4n6.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/6c4fd5af-20d7-4f1c-b930-fac34286a852.pdf#view=FitH" style="display:block;width:100%;height:min(88vh,1050px);min-height:680px;border:0;background:#fff" loading="lazy"></iframe>
+<div id="registration-pdf" style="width:100%;overflow:auto;max-height:88vh;border:1px solid var(--line);border-radius:18px;background:#e8e8e8;box-shadow:0 16px 45px rgba(0,0,0,.12);padding:12px;overscroll-behavior:contain">
+<div id="registration-pdf-status" role="status" style="padding:18px;text-align:center;color:#26352e;font-weight:800">در حال بارگذاری تمام صفحه‌های فرم…</div>
+<div id="registration-pdf-pages" style="display:flex;flex-direction:column;align-items:center;gap:14px"></div>
 </div>
+<script id="registration-pdf-renderer">
+(function(){
+ const url="https://d2ol7oe51mr4n6.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/6c4fd5af-20d7-4f1c-b930-fac34286a852.pdf";
+ const status=document.getElementById('registration-pdf-status');
+ const pages=document.getElementById('registration-pdf-pages');
+ if(!status||!pages)return;
+ function fail(){status.textContent='نمایشگر داخلی در این مرورگر در دسترس نیست. از دکمه «باز کردن فایل کامل PDF» پایین صفحه استفاده کنید.';}
+ function render(){
+  if(!window.pdfjsLib){fail();return;}
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  window.pdfjsLib.getDocument({url,withCredentials:false}).promise.then(async pdf=>{
+   status.textContent='در حال آماده‌سازی '+pdf.numPages+' صفحه فرم…';
+   for(let n=1;n<=pdf.numPages;n++){
+    const page=await pdf.getPage(n);
+    const base=page.getViewport({scale:1});
+    const width=Math.max(280,Math.min(pages.clientWidth||720,900));
+    const viewport=page.getViewport({scale:width/base.width});
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.floor(viewport.width*devicePixelRatio);
+    canvas.height=Math.floor(viewport.height*devicePixelRatio);
+    canvas.style.cssText='display:block;width:100%;height:auto;background:white;box-shadow:0 3px 14px #0002;border-radius:4px';
+    canvas.setAttribute('aria-label','صفحه '+n+' از '+pdf.numPages);
+    pages.appendChild(canvas);
+    await page.render({canvasContext:canvas.getContext('2d'),viewport:page.getViewport({scale:viewport.scale*devicePixelRatio})}).promise;
+   }
+   status.textContent='همه '+pdf.numPages+' صفحه فرم ثبت‌نام بارگذاری شد.';
+  }).catch(fail);
+ }
+ if(window.pdfjsLib){render();return;}
+ const script=document.createElement('script');
+ script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+ script.onload=render;script.onerror=fail;document.head.appendChild(script);
+})();
+</script>
 <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0">
 <a class="btn" href="https://d2ol7oe51mr4n6.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/6c4fd5af-20d7-4f1c-b930-fac34286a852.pdf" target="_blank" rel="noopener">باز کردن فایل کامل PDF</a>
 <a class="btn outline" href="https://d2ol7oe51mr4n6.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/6c4fd5af-20d7-4f1c-b930-fac34286a852.pdf" download="فرم-ثبت-نام-اعتکاف.pdf">دریافت فایل PDF</a>
