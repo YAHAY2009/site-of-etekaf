@@ -93,16 +93,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(prefers-reduced-motion:reduce){.topline,.hero:after,.hero-inner,.hero h1 span,.hero .actions .btn:first-child,.hero .actions .btn:first-child:after,.hero-particle,.section-head .kicker,.location-art img{animation:none!important}}
 
 
-/* جلوه‌ی اختصاصی: حرم طلایی که با هر کلیک از کنار کنترل پرواز می‌کند */
-.shrine-flight{position:fixed;z-index:999999;width:66px;height:76px;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 13px #d8b45d88);transform:translate3d(0,0,0) scale(.35) rotate(-12deg)}
-.shrine-flight.go{animation:shrineTakeoff 1.18s cubic-bezier(.18,.72,.24,1) forwards}
-.shrine-flight svg{width:100%;height:100%;overflow:visible}
-.shrine-flight .shrine-glow{animation:shrineGlow .55s ease-in-out infinite alternate;transform-origin:44px 48px}
-@keyframes shrineTakeoff{0%{opacity:0;transform:translate3d(0,12px,0) scale(.35) rotate(-14deg)}15%{opacity:1;transform:translate3d(0,0,0) scale(1.12) rotate(5deg)}42%{opacity:1;transform:translate3d(65px,-55px,0) scale(1.28) rotate(12deg)}75%{opacity:.82;transform:translate3d(145px,-118px,0) scale(.95) rotate(23deg)}100%{opacity:0;transform:translate3d(225px,-185px,0) scale(.48) rotate(35deg)}}
-@keyframes shrineGlow{from{filter:drop-shadow(0 0 2px #fff0b0)}to{filter:drop-shadow(0 0 12px #f4d47d)}}
-@media(prefers-reduced-motion:reduce){.shrine-flight{display:none!important}}
-
-
 /* انتخاب‌گر چهار تم رنگی سایت */
 .theme-picker{position:relative;flex:0 0 auto}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:42px;padding:0 11px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff0b;color:#fff;font-weight:800;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
@@ -186,6 +176,9 @@ html[data-theme="yellow"] footer{background:#493600}
 @media(prefers-reduced-motion:reduce){.intro-dialog[open]{animation:none}}
 
 
+
+/* جلوگیری قطعی از باقی‌ماندن لایه‌های قدیمی روی صفحه */
+.card-focus-backdrop,.shrine-flight{display:none!important;pointer-events:none!important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -300,7 +293,6 @@ introDialog.addEventListener('click',e=>{if(e.target===introDialog)introDialog.c
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.addEventListener('click',e=>{const target=e.target.closest('a,button,summary,[role="button"]');if(!target||target.hasAttribute('disabled')||target.closest('.theme-picker'))return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),380);if(target.matches('a,button')){const r=target.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';target.appendChild(s);setTimeout(()=>s.remove(),700);}});
 document.getElementById('registrationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]');if(!form.reportValidity())return;if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY||window.ETEKAF_SUPABASE_URL.includes('YOUR_')){status.textContent='سامانه ثبت‌نام هنوز توسط مسئول فنی پیکربندی نشده است.';return;}button.disabled=true;status.textContent='در حال ارسال امن اطلاعات...';try{const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const data=Object.fromEntries(new FormData(form).entries());const payload={student_name:data.studentName?.trim(),grade:data.grade,school:data.school?.trim(),city:data.city?.trim()||'آبادان',guardian_name:data.guardianName?.trim(),guardian_phone:data.guardianPhone?.trim(),student_phone:data.studentPhone?.trim()||null,experience:data.experience||null,notes:data.notes?.trim()||null};const {error}=await client.from('registrations').insert([payload]);if(error)throw error;form.reset();status.textContent='پیش‌ثبت‌نام با موفقیت دریافت شد. نتیجه بررسی از سوی برگزارکنندگان اطلاع‌رسانی خواهد شد.';}catch(err){console.error('Registration submission failed:',err);status.textContent='ارسال انجام نشد. لطفاً بعداً دوباره تلاش کنید یا با مسئول ثبت‌نام تماس بگیرید.';}finally{button.disabled=false;}});
 
 document.getElementById('paymentForm').addEventListener('submit',async e=>{
@@ -323,28 +315,5 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 
 (async()=>{const box=document.getElementById('publicGallery');try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const img=document.createElement('img');img.loading='lazy';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;box.appendChild(img);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
 </script>
-<script>
-
-(()=>{ 
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced)return;
- const svg='<svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="shrineGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3bd"/><stop offset=".48" stop-color="#e6bd58"/><stop offset="1" stop-color="#a97922"/></linearGradient></defs><g class="shrine-glow" fill="url(#shrineGold)" stroke="#fff1b8" stroke-width="1.2" stroke-linejoin="round"><path d="M9 74V31h7v43M7 31h11l-5.5-9zM72 74V31h7v43M70 31h11l-5.5-9z"/><path d="M4 75h80v5H4zM18 74V54q26-28 52 0v20z"/><path d="M28 54q16-31 32 0z"/><path d="M43 23q-2-9 1-15 3 6 1 15zM44 8l7 3-7 2z"/><path d="M38 74V61q6-10 12 0v13z" fill="#07594f"/><path d="M21 74V59h5v15M62 74V59h5v15" fill="#07594f"/></g><g fill="#fff0b1"><circle cx="7" cy="12" r="2"/><circle cx="78" cy="15" r="1.8"/><path d="M29 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>';
- document.addEventListener('click',event=>{
-  if(!event.isTrusted)return;
-  const target=event.target.closest('a,button,summary,[role="button"]');
-  if(!target||target.disabled||target.getAttribute('aria-disabled')==='true'||target.closest('.theme-picker'))return;
-  const rect=target.getBoundingClientRect();
-  const x=Math.max(8,Math.min(window.innerWidth-74,rect.left+Math.min(12,rect.width*.12)));
-  const y=Math.max(8,Math.min(window.innerHeight-84,rect.top+rect.height*.12));
-  const flyer=document.createElement('span');
-  flyer.className='shrine-flight';flyer.setAttribute('aria-hidden','true');flyer.innerHTML=svg;
-  flyer.style.left=x+'px';flyer.style.top=y+'px';
-  document.body.appendChild(flyer);
-  requestAnimationFrame(()=>flyer.classList.add('go'));
-  flyer.addEventListener('animationend',()=>flyer.remove(),{once:true});
-  window.setTimeout(()=>flyer.remove(),1500);
- },true);
-})();
-
 </script>
 </body></html>
