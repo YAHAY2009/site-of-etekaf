@@ -487,7 +487,6 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 
 
 (async()=>{const box=document.getElementById('publicGallery');try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const img=document.createElement('img');img.loading='lazy';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;box.appendChild(img);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
-</script>
 
 (async()=>{
  const box=document.getElementById('publicServants');
