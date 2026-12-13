@@ -725,7 +725,7 @@ window.launchWorshipFriendshipEffect=function(){
    <button class="wf-close" type="button" aria-label="بستن">×</button>
    <div class="wf-stage wf-prayer">
     <div class="wf-caption">دو دوست، ایستاده در حال قنوت</div>
-    <div class="wf-boys"><div class="wf-boy wf-qanoot-boy"><span>🧍🏻‍♂️</span><b>🤲🏻</b><small>دوست اول</small></div><div class="wf-boy wf-qanoot-boy"><span>🧍🏽‍♂️</span><b>🤲🏻</b><small>دوست دوم</small></div></div>
+    <div class="wf-boys wf-qanoot-pair"><div class="wf-boy wf-qanoot-boy"><span class="wf-person"><i class="wf-head"></i><i class="wf-body"></i><i class="wf-arm wf-arm-left"></i><i class="wf-arm wf-arm-right"></i><i class="wf-hand wf-hand-left"></i><i class="wf-hand wf-hand-right"></i><i class="wf-leg wf-leg-left"></i><i class="wf-leg wf-leg-right"></i></span><small>دوست اول</small></div><div class="wf-boy wf-qanoot-boy"><span class="wf-person wf-person-two"><i class="wf-head"></i><i class="wf-body"></i><i class="wf-arm wf-arm-left"></i><i class="wf-arm wf-arm-right"></i><i class="wf-hand wf-hand-left"></i><i class="wf-hand wf-hand-right"></i><i class="wf-leg wf-leg-left"></i><i class="wf-leg wf-leg-right"></i></span><small>دوست دوم</small></div></div>
     <div class="wf-subtitle">دست‌ها رو به آسمان؛ در حال دعا</div>
    </div>
    <div class="wf-stage wf-quran">
@@ -757,7 +757,7 @@ window.launchWorshipFriendshipEffect=function(){
   .wf-prayer{animation:wfPrayer 10s linear both}
   .wf-quran{animation:wfQuran 10s linear both}
   .wf-greeting{animation:wfGreeting 10s linear both}
-  .wf-qanoot-boy{position:relative;gap:0}.wf-qanoot-boy span{font-size:58px}.wf-qanoot-boy b{font-size:30px;line-height:1;margin-top:-8px;filter:drop-shadow(0 2px 3px #b58b3d55)}
+  .wf-qanoot-pair{gap:54px!important;align-items:flex-end!important}.wf-qanoot-boy{gap:8px!important}.wf-person{position:relative;display:block!important;width:76px;height:118px;animation:wfPrayerSway 1.8s ease-in-out infinite alternate}.wf-person i{position:absolute;display:block}.wf-head{width:25px;height:25px;border-radius:50%;background:#c98759;top:2px;left:25px;border:2px solid #925c3c}.wf-body{width:29px;height:48px;top:29px;left:23px;border-radius:12px 12px 7px 7px;background:#176b50;border:2px solid #0b513b}.wf-person-two .wf-body{background:#386b9b;border-color:#244e78}.wf-arm{width:12px;height:39px;top:31px;border-radius:10px;background:#c98759;transform-origin:50% 5px}.wf-arm-left{left:18px;transform:rotate(38deg)}.wf-arm-right{right:18px;transform:rotate(-38deg)}.wf-hand{width:10px;height:16px;top:13px;border-radius:8px;background:#c98759}.wf-hand-left{left:3px;transform:rotate(-18deg)}.wf-hand-right{right:3px;transform:rotate(18deg)}.wf-leg{width:12px;height:38px;top:75px;border-radius:5px;background:#263f53}.wf-leg-left{left:25px}.wf-leg-right{right:25px}.wf-qanoot-boy small{font-size:12px!important}.wf-qanoot-boy{animation:none!important}@keyframes wfPrayerSway{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
   .wf-quran-book{display:flex;flex-direction:column;align-items:center;font-size:66px;animation:wfBook 1.2s ease-in-out infinite alternate}
   .wf-handshake{font-size:48px;animation:wfShake .7s ease-in-out infinite alternate}
   .wf-accepted{font-size:29px;font-weight:1000;color:#a47719;text-shadow:0 2px 0 #fff;animation:wfPop .6s ease both}
