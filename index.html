@@ -459,17 +459,40 @@ focusBackdrop.className='card-focus-backdrop';
 focusBackdrop.setAttribute('aria-hidden','true');
 document.body.appendChild(focusBackdrop);
 let focusedCard=null;
+let galleryReturnPosition=null;
+function restoreGalleryPosition(){
+ if(!galleryReturnPosition)return;
+ const saved=galleryReturnPosition;
+ const gallery=document.getElementById('publicGallery');
+ const restore=()=>{
+  window.scrollTo({left:saved.pageX,top:saved.pageY,behavior:'instant'});
+  if(gallery)gallery.scrollLeft=saved.galleryX;
+ };
+ requestAnimationFrame(()=>{
+  restore();
+  requestAnimationFrame(()=>{
+   restore();
+   galleryReturnPosition=null;
+  });
+ });
+}
 function closeFocusedCard(){
  if(!focusedCard)return;
+ const wasGalleryCard=focusedCard.closest('#publicGallery');
  if(focusedCard.matches('#faq .faq details'))focusedCard.open=false;
  focusedCard.classList.remove('focused-card');
  focusedCard.setAttribute('aria-pressed','false');
  focusedCard=null;
  focusBackdrop.classList.remove('visible');
+ if(wasGalleryCard)restoreGalleryPosition();
 }
 function openFocusedCard(card){
  if(focusedCard===card){closeFocusedCard();return;}
  if(focusedCard)closeFocusedCard();
+ if(card.closest('#publicGallery')){
+  const gallery=document.getElementById('publicGallery');
+  galleryReturnPosition={pageX:window.scrollX,pageY:window.scrollY,galleryX:gallery?gallery.scrollLeft:0};
+ }
  focusedCard=card;
  card.classList.add('focused-card');
  card.setAttribute('aria-pressed','true');
@@ -579,3 +602,4 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 })();
 </script>
 </body></html>
+<style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
