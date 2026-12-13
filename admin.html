@@ -69,6 +69,22 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
 
 <div class="panel"><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
 
+
+<div class="panel" id="servantsManager">
+ <h2>مدیریت خادمان اعتکاف</h2>
+ <p class="muted">نام، مسئولیت، توضیحات کوتاه و عکس خادمان را ثبت کنید. موارد منتشرشده در صفحه اصلی برای همه قابل مشاهده خواهند بود.</p>
+ <form id="servantForm">
+  <input type="hidden" id="servantId">
+  <label for="servantName">نام و نام خانوادگی</label><input id="servantName" maxlength="90" required placeholder="مثلاً: علی رضایی">
+  <label for="servantRole">مسئولیت / عنوان خدمت</label><input id="servantRole" maxlength="100" required placeholder="مثلاً: خادم اجرایی">
+  <label for="servantBio">توضیحات و مشخصات</label><textarea id="servantBio" maxlength="500" rows="3" placeholder="توضیح کوتاه درباره مسئولیت یا معرفی خادم"></textarea>
+  <label for="servantPhoto">عکس خادم (JPG، PNG یا WEBP؛ حداکثر ۵ مگابایت)</label><input id="servantPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+  <p class="muted">برای ثبت خادم جدید عکس الزامی است؛ هنگام ویرایش می‌توانید عکس قبلی را نگه دارید. فقط عکس و اطلاعاتی را منتشر کنید که فرد برای انتشار عمومی آن رضایت داده است.</p>
+  <button id="servantSaveButton" type="submit">ثبت و انتشار خادم</button> <button id="servantCancelEdit" class="secondary hidden" type="button">لغو ویرایش</button>
+ </form>
+ <div id="servantAdminStatus" class="status" role="status"></div>
+ <div id="servantAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px"></div>
+</div>
 <div class="panel"><h2>مدیریت گالری تصاویر سایت</h2><p class="muted">فقط مدیر واردشده می‌تواند تصویر اضافه یا حذف کند. تصاویر منتشرشده در صفحه اصلی برای همه قابل مشاهده‌اند.</p><form id="galleryUploadForm"><label for="galleryFiles">انتخاب تصاویر (JPG، PNG یا WEBP؛ هر تصویر حداکثر ۸ مگابایت)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button id="galleryUploadButton" type="submit">بارگذاری و انتشار تصاویر</button></form><div id="galleryAdminStatus" class="status" role="status"></div><div id="galleryAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px"></div></div>
 </section>
 </main>
@@ -88,7 +104,7 @@ button:hover{box-shadow:0 0 0 4px #d8b45d44,0 12px 28px #063e3530}
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await loadRows();await loadPayments();await loadGalleryAdmin();
+   showDashboard();await loadRows();await loadPayments();await loadGalleryAdmin();await loadServantsAdmin();
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
