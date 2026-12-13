@@ -343,6 +343,22 @@ html[data-theme="black"] .gallery-zoom-hint p{color:#f5f7f6}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* محافظت بازدارنده از تصاویر و واترمارک نمایشی */
+img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-select:none!important;-webkit-user-select:none!important}
+#publicGallery .gallery-zoom-card,#publicServants .servant-card{position:relative!important;overflow:hidden!important}
+#publicGallery .gallery-zoom-card::after,#publicServants .servant-card::after{
+ content:"اعتکاف دانش‌آموزی | مسجد ثامن‌الائمه آبادان";
+ position:absolute;z-index:4;right:10px;bottom:10px;max-width:calc(100% - 20px);
+ padding:5px 9px;border-radius:7px;color:#fff;background:rgba(0,0,0,.62);
+ font-size:clamp(9px,2.4vw,12px);font-weight:800;line-height:1.6;
+ text-shadow:0 1px 2px #000;pointer-events:none;
+}
+.location-art .image-watermark{
+ position:absolute;z-index:5;right:10px;bottom:10px;max-width:calc(100% - 20px);
+ padding:5px 9px;border-radius:7px;color:#fff;background:rgba(0,0,0,.62);
+ font-size:11px;font-weight:800;line-height:1.6;pointer-events:none;
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -381,7 +397,7 @@ html[data-theme="black"] .gallery-zoom-hint p{color:#f5f7f6}
 <section class="location" id="mosque"><div class="wrap location-grid">
 <div class="reveal"><div class="kicker">میزبان ضیافت بندگی</div><h2 class="section-title">مسجد ثامن‌الائمه(ع) آبادان</h2><p class="lead" style="text-align:right">این پایگاه برای اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه(ع) آبادان آماده شده است.</p>
 <div class="location-panel" style="margin-top:20px"><div class="info-row"><b>شهر</b><span>آبادان، استان خوزستان</span></div><div class="info-row"><b>مسجد</b><span>ثامن‌الائمه(ع)</span></div><div class="info-row"><b>گروه هدف</b><span>دانش‌آموزان پسر پایه هفتم تا دهم</span></div><div class="info-row"><b>زمان و نشانی دقیق</b><span>کوی کارگر / پشت استخر ۵ مهر</span></div></div></div>
-<a class="location-art reveal" href="https://nshn.ir/b9sbPvlwy5aeeA" target="_blank" rel="noopener noreferrer" aria-label="باز کردن موقعیت مسجد ثامن‌الائمه در نشان"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/fe5cd5e3-3d8f-435f-98a9-45d7c3585e25.jpg" alt="نشان مسجد ثامن‌الائمه علیه‌السلام"></a><div class="map-caption" style="display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:relative!important;inset:auto!important;margin:12px auto 0;text-align:center;color:#07594f;font-weight:900;font-size:16px;padding:8px 14px;min-height:58px"><span aria-hidden="true" style="display:block!important;visibility:visible!important;opacity:1!important;font-size:38px;line-height:1;color:#b38a32;font-weight:900;text-shadow:0 1px 2px #ffffff">⬆</span><span style="display:block">نشانی مسجد در نقشه</span></div>
+<a class="location-art reveal" href="https://nshn.ir/b9sbPvlwy5aeeA" target="_blank" rel="noopener noreferrer" aria-label="باز کردن موقعیت مسجد ثامن‌الائمه در نشان"><img draggable="false" loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Jji9dQF9WoXF4MwhB1usfrkqvp/fe5cd5e3-3d8f-435f-98a9-45d7c3585e25.jpg" alt="نشان مسجد ثامن‌الائمه علیه‌السلام"><span class="image-watermark" aria-hidden="true">اعتکاف دانش‌آموزی | مسجد ثامن‌الائمه آبادان</span></a><div class="map-caption" style="display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:relative!important;inset:auto!important;margin:12px auto 0;text-align:center;color:#07594f;font-weight:900;font-size:16px;padding:8px 14px;min-height:58px"><span aria-hidden="true" style="display:block!important;visibility:visible!important;opacity:1!important;font-size:38px;line-height:1;color:#b38a32;font-weight:900;text-shadow:0 1px 2px #ffffff">⬆</span><span style="display:block">نشانی مسجد در نقشه</span></div>
 </div></section>
 <section id="program"><div class="wrap"><div class="section-head reveal"><div class="kicker">همراه با برنامه‌های معنوی و فرهنگی</div><h2 class="section-title">در این چند روز چه می‌گذرد؟</h2><p class="lead">این بخش معرفی کلی است؛ جدول قطعی برنامه‌ها پس از تأیید مسئولان مسجد منتشر خواهد شد.</p></div>
 <div class="steps"><article class="step reveal"><div class="step-num">مرحله اول</div><h3>ورود و آشنایی</h3><p>پذیرش، استقرار، آشنایی با قوانین مسجد و شروع برنامه‌های عبادی.</p></article><article class="step reveal"><div class="step-num">مرحله دوم</div><h3>عبادت و رفاقت</h3><p>قرائت قرآن، دعا، حلقه‌های معرفتی و برنامه‌های فرهنگی نوجوانان.</p></article><article class="step reveal"><div class="step-num">مرحله سوم</div><h3>جمع‌بندی و عهد تازه</h3><p>مرور تجربه اعتکاف و انتخاب قدم‌های کوچک برای ادامه مسیر معنوی.</p></article></div>
@@ -594,7 +610,7 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 });
 
 
-(async()=>{const box=document.getElementById('publicGallery');box.addEventListener('click',e=>{const card=e.target.closest('.gallery-zoom-card');if(!card||!box.contains(card))return;e.preventDefault();e.stopPropagation();if(focusedCard===card){closeFocusedCard();return;}openFocusedCard(card);});box.addEventListener('keydown',e=>{const card=e.target.closest('.gallery-zoom-card');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFocusedCard(card);}});try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const card=document.createElement('article');card.className='gallery-zoom-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label','برای بزرگ‌نمایی تصویر لمس کنید');const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;card.appendChild(img);box.appendChild(card);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
+(async()=>{const box=document.getElementById('publicGallery');box.addEventListener('click',e=>{const card=e.target.closest('.gallery-zoom-card');if(!card||!box.contains(card))return;e.preventDefault();e.stopPropagation();if(focusedCard===card){closeFocusedCard();return;}openFocusedCard(card);});box.addEventListener('keydown',e=>{const card=e.target.closest('.gallery-zoom-card');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFocusedCard(card);}});try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)throw new Error('not configured');const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error)throw error;const images=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&/\.(jpe?g|png|webp)$/i.test(f.name));box.replaceChildren();if(!images.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='هنوز تصویری در گالری منتشر نشده است.';box.appendChild(p);return;}for(const f of images){const card=document.createElement('article');card.className='gallery-zoom-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label','برای بزرگ‌نمایی تصویر لمس کنید');const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.draggable=false;img.alt='تصویر گالری اعتکاف';img.src=client.storage.from('site-gallery').getPublicUrl(f.name).data.publicUrl;card.appendChild(img);box.appendChild(card);}}catch(e){console.error('Gallery load failed:',e);box.innerHTML='<p class="gallery-empty">گالری در حال حاضر در دسترس نیست.</p>';}})();
 
 (async()=>{
  const box=document.getElementById('publicServants');
@@ -609,7 +625,7 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   if(!data?.length){const p=document.createElement('p');p.className='gallery-empty';p.textContent='اطلاعات خادمان پس از ثبت توسط مدیر در این بخش نمایش داده می‌شود.';box.append(p);return;}
   for(const person of data){
    const card=document.createElement('article');card.className='form-shell servant-card';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed','false');card.setAttribute('aria-label',(person.name||'خادم اعتکاف')+'؛ برای بزرگ‌نمایی کلیک کنید');card.style.cssText='overflow:hidden;max-width:340px;width:100%;margin-inline:auto;cursor:zoom-in';
-   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='تصویر '+person.name;img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.style.cssText='width:100%;height:240px;object-fit:cover;display:block';
+   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.draggable=false;img.alt='تصویر '+person.name;img.src=client.storage.from('servant-photos').getPublicUrl(person.photo_path).data.publicUrl;img.style.cssText='width:100%;height:240px;object-fit:cover;display:block';
    const body=document.createElement('div');body.className='form-body';body.style.padding='18px';
    const name=document.createElement('h3');name.textContent=person.name;name.style.cssText='margin:0 0 4px;color:var(--deep)';
    const role=document.createElement('b');role.textContent=person.role;role.style.color='var(--jade)';
@@ -619,5 +635,6 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
  }catch(err){console.error('Servants load failed:',err);box.innerHTML='<p class="gallery-empty">فهرست خادمان در حال حاضر در دسترس نیست.</p>';}
 })();
 </script>
+<script>(()=>{const isImage=e=>e.target instanceof Element&&e.target.closest('img');['contextmenu','dragstart'].forEach(type=>document.addEventListener(type,e=>{if(isImage(e)){e.preventDefault();e.stopPropagation();}},true));})();</script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
