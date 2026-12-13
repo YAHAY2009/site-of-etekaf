@@ -213,6 +213,25 @@ html[data-theme="black"] #mosque .location-panel {
   background: #1c2420 !important;
 }
 
+/* همان افکت بزرگ‌نمایی و مات‌شدن اطراف برای پرسش‌های متداول */
+#faq .faq details{cursor:zoom-in}
+#faq .faq details.focused-card{
+ position:fixed!important;display:block!important;z-index:91!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ width:min(90vw,620px)!important;max-width:calc(100vw - 32px)!important;
+ max-height:78vh!important;overflow:auto!important;margin:0!important;
+ opacity:1!important;visibility:visible!important;
+ transform:translate(-50%,-50%) scale(1.04)!important;
+ background:var(--paper)!important;border:2px solid var(--gold)!important;
+ border-radius:20px!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 0 5px rgba(240,217,155,.25)!important;
+ animation:cardFocusIn .32s cubic-bezier(.16,1,.3,1) both!important;
+ cursor:zoom-out!important;
+}
+#faq .faq details.focused-card summary{font-size:1.05em;padding-bottom:8px}
+#faq .faq details.focused-card p{line-height:2}
+@media(prefers-reduced-motion:reduce){#faq .faq details.focused-card{animation:none!important;transition:none!important}}
+
 /* تقویت اختصاصی افکت بزرگ‌نمایی کارت‌های بخش برنامه */
 #program .steps .step.focused-card{
  position:fixed!important;display:block!important;z-index:91!important;
@@ -341,7 +360,7 @@ introDialog.addEventListener('click',e=>{if(e.target===introDialog)introDialog.c
 
 
 /* افکت فوکوس برای سه کارت معرفی؛ بدون لایه‌ی مزاحم دائمی */
-const focusCards=[...document.querySelectorAll('.cards .card, #program .steps .step')];
+const focusCards=[...document.querySelectorAll('.cards .card, #program .steps .step, #faq .faq details')];
 const focusBackdrop=document.createElement('div');
 focusBackdrop.className='card-focus-backdrop';
 focusBackdrop.setAttribute('aria-hidden','true');
@@ -368,7 +387,7 @@ focusCards.forEach(card=>{
  card.setAttribute('role','button');
  card.setAttribute('tabindex','0');
  card.setAttribute('aria-pressed','false');
- card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'کارت معرفی')+'؛ برای بزرگ‌نمایی کلیک کنید');
+ card.setAttribute('aria-label',(card.querySelector('h3, summary')?.textContent||'کارت معرفی')+'؛ برای بزرگ‌نمایی کلیک کنید');
  card.addEventListener('click',e=>{
   if(focusedCard===card){closeFocusedCard();return;}
   openFocusedCard(card);
