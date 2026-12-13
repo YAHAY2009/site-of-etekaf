@@ -102,6 +102,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @keyframes shrineGlow{from{filter:drop-shadow(0 0 2px #fff0b0)}to{filter:drop-shadow(0 0 12px #f4d47d)}}
 @media(prefers-reduced-motion:reduce){.shrine-flight{display:none!important}}
 
+
+/* انتخاب‌گر چهار تم رنگی سایت */
+.theme-picker{position:relative;flex:0 0 auto}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:42px;padding:0 11px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff0b;color:#fff;font-weight:800;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.theme-toggle:hover,.theme-toggle[aria-expanded="true"]{background:#ffffff20;transform:translateY(-2px);box-shadow:0 0 0 3px #ffffff18}
+.theme-options{position:absolute;right:0;top:calc(100% + 11px);z-index:60;width:190px;padding:9px;background:#fffefa;color:#193b35;border:1px solid #e8e1cf;border-radius:15px;box-shadow:0 18px 42px #001e1938;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .2s,transform .2s,visibility .2s}
+.theme-options.open{opacity:1;visibility:visible;transform:none}
+.theme-choice{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0;border:0;border-radius:10px;background:transparent;color:inherit;text-align:right;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s}
+.theme-choice:hover,.theme-choice[aria-pressed="true"]{background:#eaf1e9;transform:translateX(-2px)}
+.theme-swatch{width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:2px solid #0002;box-shadow:0 1px 4px #0002}
+.theme-choice[aria-pressed="true"] .theme-swatch{outline:2px solid #d8b45d;outline-offset:2px}
+html[data-theme="white"]{--teal:#555b59;--deep:#343938;--jade:#737b77;--gold:#a6a6a6;--gold2:#e9e9e9;--cream:#fff;--paper:#fff;--ink:#252927;--muted:#626b66;--line:#dedede;--shadow:0 18px 50px #0000000d}
+html[data-theme="white"] header{background:#343938f5}
+html[data-theme="white"] .hero{background:linear-gradient(135deg,#454b48,#737b77)}
+html[data-theme="white"] .location,html[data-theme="white"] .form-section{background:#f4f4f4;border-color:#e1e1e1}
+html[data-theme="white"] .card,html[data-theme="white"] .step,html[data-theme="white"] .location-panel,html[data-theme="white"] .form-shell,html[data-theme="white"] .faq details{background:#fff;border-color:#dedede}
+html[data-theme="white"] .card-icon{background:#eeeeee;color:#4e5652}
+html[data-theme="white"] .form-note{background:#f4f4f4;border-color:#ddd;color:#424846}
+html[data-theme="white"] footer{background:#343938}
+html[data-theme="black"]{--teal:#17211f;--deep:#090d0c;--jade:#347d6b;--gold:#e4c45c;--gold2:#ffe9a0;--cream:#101312;--paper:#1c2220;--ink:#f2f5f3;--muted:#b8c5bf;--line:#39433e;--shadow:0 18px 50px #0008}
+html[data-theme="black"] body{background-color:var(--cream);background-image:radial-gradient(#e4c45c12 1px,transparent 1px)}
+html[data-theme="black"] header{background:#080c0bf5}
+html[data-theme="black"] .hero{background:radial-gradient(ellipse at 82% 18%,#245e5066,transparent 36%),linear-gradient(135deg,#050807,#14231e 65%,#1b493b)}
+html[data-theme="black"] .location,html[data-theme="black"] .form-section{background:#151b18;border-color:#303a35}
+html[data-theme="black"] .card,html[data-theme="black"] .step,html[data-theme="black"] .location-panel,html[data-theme="black"] .form-shell,html[data-theme="black"] .faq details{background:#1c2420;border-color:#39443e}
+html[data-theme="black"] .section-title,html[data-theme="black"] .card h3,html[data-theme="black"] .step h3,html[data-theme="black"] .location-panel h3,html[data-theme="black"] .faq summary{color:#f2f5f3}
+html[data-theme="black"] .field label{color:#d4e5dc}
+html[data-theme="black"] .field input,html[data-theme="black"] .field select,html[data-theme="black"] .field textarea{background:#101613;color:#f2f5f3;border-color:#46534b}
+html[data-theme="black"] .form-note{background:#302b1c;border-color:#68572c;color:#f4e3ad}
+html[data-theme="black"] .card-icon{background:#263b32;color:#b9e2d0}
+html[data-theme="black"] footer{background:#050807}
+html[data-theme="yellow"]{--teal:#876300;--deep:#624800;--jade:#a47a00;--gold:#d5a500;--gold2:#fff0a5;--cream:#fff5c5;--paper:#fffbea;--ink:#3d3000;--muted:#75632c;--line:#ead88e;--shadow:0 18px 50px #76590018}
+html[data-theme="yellow"] header{background:#574000f5}
+html[data-theme="yellow"] .hero{background:radial-gradient(ellipse at 80% 18%,#dba90066,transparent 38%),linear-gradient(135deg,#674b00,#987000 62%,#bd8e00)}
+html[data-theme="yellow"] .location,html[data-theme="yellow"] .form-section{background:#fff0a8;border-color:#ead88e}
+html[data-theme="yellow"] .card,html[data-theme="yellow"] .step,html[data-theme="yellow"] .location-panel,html[data-theme="yellow"] .form-shell,html[data-theme="yellow"] .faq details{background:#fffbea;border-color:#ead88e}
+html[data-theme="yellow"] .card-icon{background:#fff0b0;color:#745500}
+html[data-theme="yellow"] .form-note{background:#fff2b7;border-color:#e8cf70;color:#644b00}
+html[data-theme="yellow"] footer{background:#493600}
+@media(max-width:760px){.theme-toggle{height:39px;padding:0 9px}.theme-options{right:auto;left:0}}
+@media(prefers-reduced-motion:reduce){.theme-options,.theme-toggle,.theme-choice{transition:none!important}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -111,6 +153,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <div class="topline"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">✦</span><span>اعتکاف دانش‌آموزی<small>مسجد ثامن‌الائمه(ع) · آبادان</small></span></a>
+<div class="theme-picker">
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر رنگ سایت" aria-expanded="false" aria-controls="themeOptions">🎨 <span>رنگ</span></button>
+<div class="theme-options" id="themeOptions" role="group" aria-label="انتخاب رنگ سایت">
+<button class="theme-choice" type="button" data-theme-choice="white" aria-pressed="false"><span class="theme-swatch" style="background:#fff"></span>سفید</button>
+<button class="theme-choice" type="button" data-theme-choice="black" aria-pressed="false"><span class="theme-swatch" style="background:#171717"></span>سیاه</button>
+<button class="theme-choice" type="button" data-theme-choice="green" aria-pressed="true"><span class="theme-swatch" style="background:#08745e"></span>سبز</button>
+<button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch" style="background:#f2cf45"></span>زرد</button>
+</div></div>
 <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
 <nav id="nav" aria-label="منوی اصلی"><a href="#about">معرفی</a><a href="#mosque">مسجد میزبان</a><a href="#program">برنامه</a><a href="#register">پیش‌ثبت‌نام</a><a href="#payment">پرداخت هزینه</a><a href="#gallery">گالری</a><a href="#faq">سؤالات</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
 </div></header>
@@ -178,6 +228,13 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 const adminMenuBtn=document.getElementById('adminMenuBtn'),adminDropdown=document.getElementById('adminDropdown');
 adminMenuBtn.addEventListener('click',()=>{const open=adminDropdown.classList.toggle('open');adminMenuBtn.setAttribute('aria-expanded',String(open));});
 document.addEventListener('click',e=>{if(!e.target.closest('.admin-menu')){adminDropdown.classList.remove('open');adminMenuBtn.setAttribute('aria-expanded','false');}});
+const themeToggle=document.getElementById('themeToggle'),themeOptions=document.getElementById('themeOptions'),themeChoices=[...document.querySelectorAll('[data-theme-choice]')];
+function setSiteTheme(name){if(!['white','black','green','yellow'].includes(name))name='green';document.documentElement.dataset.theme=name;themeChoices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===name)));const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=({white:'#454b48',black:'#090d0c',green:'#07594f',yellow:'#624800'})[name];try{localStorage.setItem('etekaf-site-theme',name)}catch(e){}}
+let savedTheme='green';try{savedTheme=localStorage.getItem('etekaf-site-theme')||'green'}catch(e){}setSiteTheme(savedTheme);
+themeToggle.addEventListener('click',()=>{const open=themeOptions.classList.toggle('open');themeToggle.setAttribute('aria-expanded',String(open));});
+themeChoices.forEach(b=>b.addEventListener('click',()=>{setSiteTheme(b.dataset.themeChoice);themeOptions.classList.remove('open');themeToggle.setAttribute('aria-expanded','false');}));
+document.addEventListener('click',e=>{if(!e.target.closest('.theme-picker')){themeOptions.classList.remove('open');themeToggle.setAttribute('aria-expanded','false');}});
+
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('click',e=>{const target=e.target.closest('a,button,summary,[role="button"]');if(!target||target.hasAttribute('disabled'))return;target.classList.remove('tap-feedback');void target.offsetWidth;target.classList.add('tap-feedback');setTimeout(()=>target.classList.remove('tap-feedback'),380);if(target.matches('a,button')){const r=target.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';target.appendChild(s);setTimeout(()=>s.remove(),700);}});
