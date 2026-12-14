@@ -503,9 +503,78 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
     <div class="section-head">
       <div class="kicker">مرحله سوم ثبت‌نام</div>
       <h2 class="section-title">بخش سوم: اطلاعات سلامت و پزشکی</h2>
+      <p class="lead">برای حفظ سلامت دانش‌آموز، لطفاً موارد زیر را دقیق و کامل پاسخ دهید.</p>
+    </div>
+    <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
+      <div class="form-banner"><h3>✦ وضعیت سلامت و پزشکی</h3><p>اطلاعات پزشکی فقط برای مراقبت و رسیدگی مناسب در طول اعتکاف دریافت می‌شود.</p></div>
+      <div class="form-body">
+        <form id="healthMedicalInfoForm" onsubmit="return false;">
+          <div class="form-grid" style="display:grid!important;gap:17px!important;">
+            <div class="field full" style="grid-column:1/-1!important;">
+              <label for="healthHasDisease">آیا دانش‌آموز بیماری یا سابقه پزشکی مهمی دارد؟</label>
+              <select id="healthHasDisease" name="healthHasDisease"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+            </div>
+            <div class="field full" id="healthDiseaseDetailsWrap" style="display:none;grid-column:1/-1!important;">
+              <label for="healthDiseaseDetails">توضیحات بیماری</label>
+              <textarea id="healthDiseaseDetails" name="healthDiseaseDetails" maxlength="1000" placeholder="لطفاً بیماری یا سابقه پزشکی مهم را توضیح دهید."></textarea>
+            </div>
+
+            <div class="field full" style="grid-column:1/-1!important;">
+              <label for="healthHasAllergy">آیا حساسیت دارویی یا غذایی دارد؟</label>
+              <select id="healthHasAllergy" name="healthHasAllergy"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+            </div>
+            <div class="field full" id="healthAllergyTypeWrap" style="display:none;grid-column:1/-1!important;">
+              <label for="healthAllergyType">نوع حساسیت</label>
+              <textarea id="healthAllergyType" name="healthAllergyType" maxlength="700" placeholder="نوع حساسیت دارویی یا غذایی را بنویسید."></textarea>
+            </div>
+
+            <div class="field full" style="grid-column:1/-1!important;">
+              <label for="healthTakesMedication">آیا داروی خاصی مصرف می‌کند؟</label>
+              <select id="healthTakesMedication" name="healthTakesMedication"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+            </div>
+            <div class="field full" id="healthMedicationDetailsWrap" style="display:none;grid-column:1/-1!important;">
+              <label for="healthMedicationDetails">نام دارو و نحوه مصرف</label>
+              <textarea id="healthMedicationDetails" name="healthMedicationDetails" maxlength="1000" placeholder="نام دارو، مقدار و زمان‌بندی مصرف را بنویسید."></textarea>
+            </div>
+
+            <div class="field full" style="grid-column:1/-1!important;">
+              <label for="healthOtherNotes">محدودیت جسمی یا پزشکی یا نکته ضروری دیگر</label>
+              <textarea id="healthOtherNotes" name="healthOtherNotes" maxlength="1000" placeholder="هر نکته ضروری دیگری را که مسئولان باید بدانند بنویسید."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  function setupHealthMedicalFields(){
+    const rules=[
+      ['healthHasDisease','healthDiseaseDetailsWrap','healthDiseaseDetails'],
+      ['healthHasAllergy','healthAllergyTypeWrap','healthAllergyType'],
+      ['healthTakesMedication','healthMedicationDetailsWrap','healthMedicationDetails']
+    ];
+    rules.forEach(function(rule){
+      const select=document.getElementById(rule[0]);
+      const wrap=document.getElementById(rule[1]);
+      const field=document.getElementById(rule[2]);
+      if(!select||!wrap||!field||select.dataset.toggleReady==='true')return;
+      function update(){
+        const show=select.value==='بله';
+        wrap.style.display=show?'block':'none';
+        wrap.hidden=!show;
+        if(!show)field.value='';
+      }
+      select.addEventListener('change',update);
+      select.dataset.toggleReady='true';
+      update();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHealthMedicalFields,{once:true});
+  else setupHealthMedicalFields();
+})();
+</script>
 
 <section id="about"><div class="wrap">
 <div class="section-head reveal"><div class="kicker">یک فرصت برای رشد</div><h2 class="section-title">اعتکاف؛ فرصتی برای ساختن خودت</h2><p class="lead">سه روز دوری از شلوغی‌های همیشگی و نزدیک‌ترشدن به خدا، قرآن و دوستانی که در مسیر خوب‌شدن همراهت هستند.</p></div>
