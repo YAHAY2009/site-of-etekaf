@@ -94,7 +94,6 @@ revoke all on function public.verify_payment_access_code(text) from public;
 revoke all on function public.submit_payment_with_access_code(text,text,text,text,text) from public;
 revoke all on function public.generate_payment_access_codes(integer) from public;
 revoke all on function public.admin_list_payment_access_codes() from public;
-revoke all on function public.consume_payment_access_code(text) from public;
 grant execute on function public.verify_payment_access_code(text) to anon,authenticated;
 grant execute on function public.submit_payment_with_access_code(text,text,text,text,text) to anon,authenticated;
 grant execute on function public.generate_payment_access_codes(integer) to authenticated;
