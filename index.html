@@ -416,6 +416,35 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
 </script>
+<style>
+/* تیتر اصلی برجسته و خوانا در نگاه اول */
+.hero{padding-top:clamp(72px,10vw,112px);padding-bottom:clamp(72px,9vw,100px)}
+.hero-inner{max-width:920px}
+.hero h1{
+  font-size:clamp(2.7rem,6.2vw,5.1rem);
+  line-height:1.32;
+  margin:24px 0 24px;
+  font-weight:1000;
+  letter-spacing:-1.5px;
+  color:#fff;
+  text-shadow:0 5px 22px #001e19a8,0 1px 2px #001e19;
+  animation:headlinePop .9s cubic-bezier(.16,1,.3,1) both;
+}
+.hero h1 span{
+  padding:0 .08em .08em;
+  filter:drop-shadow(0 5px 16px #d5ff8270);
+  text-shadow:0 0 24px #d5ff8266,0 4px 16px #001e1988;
+}
+@keyframes headlinePop{
+  from{opacity:0;transform:translateY(22px) scale(.96);filter:blur(7px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+@media(max-width:760px){
+  .hero{padding-top:72px;padding-bottom:72px}
+  .hero h1{font-size:clamp(2.35rem,9vw,3.35rem);line-height:1.42;letter-spacing:-.7px;margin:22px 0}
+}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
+</style>
 </head>
 <body>
 <div class="topline"></div>
