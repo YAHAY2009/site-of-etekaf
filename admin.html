@@ -198,7 +198,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 <div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
 </div>
 
-<div class="panel admin-section" id="paymentsPanel"><div class="section-kicker">امور مالی و تأیید پرداخت</div><div class="panel" style="margin:14px 0;background:#f8f6ee"><h3>مدیریت کدهای یک‌بارمصرف پرداخت</h3><p class="muted">برای هر دانش‌آموز یک کد مستقل بسازید. کدهای تازه فقط همان لحظه نمایش داده می‌شوند؛ آن‌ها را در جای امن نگهداری کنید.</p><div class="row"><button id="generatePaymentCodes" class="secondary" type="button">تولید ۱۰۰ کد جدید</button></div><div id="paymentCodesStatus" class="status" role="status"></div><textarea id="newPaymentCodes" rows="8" readonly placeholder="کدهای جدید پس از تولید، فقط یک‌بار اینجا نمایش داده می‌شوند." style="width:100%;margin:10px 0;padding:12px;border:1px solid #ddd;border-radius:10px;direction:ltr;text-align:left"></textarea></div><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
+<div class="panel admin-section" id="paymentsPanel"><div class="section-kicker">امور مالی و تأیید پرداخت</div><div class="panel" style="margin:14px 0;background:#f8f6ee"><h3>مدیریت کدهای یک‌بارمصرف پرداخت</h3><p class="muted">کدها پس از تولید برای همیشه در این فهرست ذخیره می‌شوند. فقط مدیران مجاز می‌توانند آن‌ها را ببینند یا جداگانه حذف کنند.</p><div class="row"><button id="generatePaymentCodes" class="secondary" type="button">تولید ۱۰۰ کد جدید</button><button id="refreshPaymentCodes" class="secondary" type="button">به‌روزرسانی فهرست کدها</button></div><div id="paymentCodesStatus" class="status" role="status"></div><div class="table-wrap" style="margin-top:12px"><table style="min-width:620px"><thead><tr><th>کد یک‌بارمصرف</th><th>وضعیت</th><th>تاریخ تولید</th><th>عملیات</th></tr></thead><tbody id="paymentCodeRows"></tbody></table><div id="paymentCodesEmpty" class="empty hidden">هنوز کدی تولید نشده است.</div></div></div><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
 
 
 <div class="panel admin-section" id="servantsManager"><div class="section-kicker">تیم اجرایی و پشتیبانی</div>
@@ -235,7 +235,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await Promise.all([loadRows(),loadPayments(),loadGalleryAdmin(),loadServantsAdmin()]);
+   showDashboard();await Promise.all([loadRows(),loadPayments(),loadPaymentCodes(),loadGalleryAdmin(),loadServantsAdmin()]);
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -322,14 +322,37 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    $('paymentStatus').textContent='رکورد پرداخت، مبلغ و عکس رسید حذف شدند.';await loadPayments();
  }
 
+  async function loadPaymentCodes(){
+  const body=$('paymentCodeRows');body.replaceChildren();$('paymentCodesEmpty').classList.add('hidden');
+  $('paymentCodesStatus').textContent='در حال دریافت فهرست کدها...';
+  const {data,error}=await client.rpc('admin_list_payment_access_codes');
+  if(error){$('paymentCodesStatus').textContent='دریافت کدها ناموفق بود؛ migration جدید را در Supabase اجرا کنید.';return;}
+  const items=data||[];$('paymentCodesEmpty').classList.toggle('hidden',items.length!==0);
+  for(const item of items){
+   const tr=document.createElement('tr');
+   const codeCell=document.createElement('td');codeCell.style.direction='ltr';codeCell.style.textAlign='left';codeCell.style.fontFamily='monospace';codeCell.style.fontWeight='800';codeCell.textContent=item.code||('کد قدیمی · ...'+(item.code_hint||'----'));tr.appendChild(codeCell);
+   const statusCell=document.createElement('td');statusCell.textContent=item.is_used?'مصرف‌شده':'قابل استفاده';tr.appendChild(statusCell);
+   const dateCell=document.createElement('td');dateCell.textContent=item.created_at?new Date(item.created_at).toLocaleString('fa-IR'):'—';tr.appendChild(dateCell);
+   const actionCell=document.createElement('td');const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='حذف این کد';
+   del.addEventListener('click',async()=>{
+    if(!confirm('این کد برای همیشه حذف شود؟ در صورت مصرف‌شدن، اطلاعات رسید پرداخت حفظ می‌شود.'))return;
+    del.disabled=true;$('paymentCodesStatus').textContent='در حال حذف کد...';
+    const {error:deleteError}=await client.rpc('admin_delete_payment_access_code',{p_id:item.id});
+    if(deleteError){del.disabled=false;$('paymentCodesStatus').textContent='حذف کد ناموفق بود: '+deleteError.message;return;}
+    $('paymentCodesStatus').textContent='کد انتخاب‌شده حذف شد.';await loadPaymentCodes();
+   });
+   actionCell.appendChild(del);tr.appendChild(actionCell);body.appendChild(tr);
+  }
+  $('paymentCodesStatus').textContent='تعداد کدهای ذخیره‌شده: '+new Intl.NumberFormat('fa-IR').format(items.length);
+ }
+ $('refreshPaymentCodes').addEventListener('click',loadPaymentCodes);
  $('generatePaymentCodes').addEventListener('click',async()=>{
-  const btn=$('generatePaymentCodes');if(!confirm('۱۰۰ کد تازه ساخته شود؟ این کدها مستقل از کدهای قبلی هستند.'))return;
-  btn.disabled=true;$('paymentCodesStatus').textContent='در حال تولید کدها...';$('newPaymentCodes').value='';
+  const btn=$('generatePaymentCodes');if(!confirm('۱۰۰ کد تازه ساخته و برای همیشه ذخیره شوند؟'))return;
+  btn.disabled=true;$('paymentCodesStatus').textContent='در حال تولید و ذخیره کدها...';
   const {data,error}=await client.rpc('generate_payment_access_codes',{p_count:100});
   btn.disabled=false;
-  if(error){$('paymentCodesStatus').textContent='تولید کدها ناموفق بود؛ دسترسی مدیر و migration را بررسی کنید.';return;}
-  const codes=(data||[]).map(x=>x.code).filter(Boolean);$('newPaymentCodes').value=codes.join('\n');
-  $('paymentCodesStatus').textContent='تعداد '+new Intl.NumberFormat('fa-IR').format(codes.length)+' کد تولید شد. همین حالا آن‌ها را ذخیره یا کپی کنید؛ بعداً متن کامل قابل بازیابی نیست.';
+  if(error){$('paymentCodesStatus').textContent='تولید کدها ناموفق بود؛ migration جدید را در Supabase اجرا کنید.';return;}
+  $('paymentCodesStatus').textContent='۱۰۰ کد تولید و ذخیره شدند؛ در حال بارگذاری فهرست...';await loadPaymentCodes();
  });
  async function loadPayments(){
   $('paymentStatus').textContent='در حال دریافت رسیدها...';
