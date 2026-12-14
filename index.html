@@ -430,7 +430,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch" style="background:#f2cf45"></span>زرد</button>
 </div></div>
 <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="منوی اصلی"><a href="#student-personal-info">مرحله اول: مشخصات فردی دانش‌آموز</a><a href="#parent-guardian-info">مرحله دوم: اطلاعات والدین و سرپرست</a><a href="#health-medical-info">مرحله سوم: اطلاعات سلامت و پزشکی</a><a href="#interests-cultural-educational">مرحله چهارم: علایق و نیازهای فرهنگی و تربیتی</a><a href="#about">آشنایی با اعتکاف</a><a href="#mosque">مکان میزبانی اعتکاف</a><a href="#program">برنامه‌های اعتکاف</a><a href="#payment">پرداخت هزینه ورودی</a><a href="#gallery">گالری اعتکاف</a><a href="#faq">سؤالات متداول</a><a href="#servants">خادمین اعتکاف</a><a href="#contact">ارتباط با ما</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
+<nav id="nav" aria-label="منوی اصلی"><a href="#student-personal-info">مرحله اول: مشخصات فردی دانش‌آموز</a><a href="#health-medical-info">مرحله سوم: اطلاعات سلامت و پزشکی</a><a href="#interests-cultural-educational">مرحله چهارم: علایق و نیازهای فرهنگی و تربیتی</a><a href="#about">آشنایی با اعتکاف</a><a href="#mosque">مکان میزبانی اعتکاف</a><a href="#program">برنامه‌های اعتکاف</a><a href="#payment">پرداخت هزینه ورودی</a><a href="#gallery">گالری اعتکاف</a><a href="#faq">سؤالات متداول</a><a href="#servants">خادمین اعتکاف</a><a href="#contact">ارتباط با ما</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
@@ -479,37 +479,11 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
   </div>
 </section>
 
-<section class="form-section" id="parent-guardian-info" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;scroll-margin-top:100px!important;padding:42px 0!important;">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">مرحله دوم ثبت‌نام</div>
-      <h2 class="section-title">بخش دوم: اطلاعات والدین و سرپرست</h2>
-      <p class="lead">اطلاعات تماس والدین و فرد پاسخ‌گو در شرایط اضطراری را وارد کنید.</p>
-    </div>
-    <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
-      <div class="form-banner"><h3>✦ اطلاعات والدین و سرپرست</h3><p>لطفاً شماره‌های تماس را با دقت وارد کنید.</p></div>
-      <div class="form-body">
-        <form id="parentGuardianInfoForm" onsubmit="return false;">
-          <div class="form-grid" style="display:grid!important;gap:17px!important;">
-            <div class="field"><label for="parentFatherName">نام و نام خانوادگی پدر</label><input id="parentFatherName" name="parentFatherName" type="text" maxlength="120" autocomplete="name" placeholder="نام و نام خانوادگی پدر"></div>
-            <div class="field"><label for="parentFatherPhone">شماره تماس پدر</label><input id="parentFatherPhone" name="parentFatherPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
-            <div class="field"><label for="parentMotherName">نام و نام خانوادگی مادر</label><input id="parentMotherName" name="parentMotherName" type="text" maxlength="120" placeholder="نام و نام خانوادگی مادر"></div>
-            <div class="field"><label for="parentMotherPhone">شماره تماس مادر</label><input id="parentMotherPhone" name="parentMotherPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
-            <div class="field"><label for="emergencyContactPhone">شماره تماس اضطراری (غیر از والدین)</label><input id="emergencyContactPhone" name="emergencyContactPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
-            <div class="field"><label for="emergencyContactRelation">نسبت</label><input id="emergencyContactRelation" name="emergencyContactRelation" type="text" maxlength="80" placeholder="مثلاً عمو، خاله یا پدربزرگ"></div>
-            <div class="field full" style="grid-column:1/-1!important;"><label for="emergencyPreferredContact">در شرایط اضطراری با کدام یک تماس گرفته شود؟</label><select id="emergencyPreferredContact" name="emergencyPreferredContact"><option value="">انتخاب کنید</option><option value="پدر">پدر</option><option value="مادر">مادر</option><option value="سرپرست قانونی">سرپرست قانونی</option></select></div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="form-section" id="health-medical-info" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;scroll-margin-top:100px!important;padding:42px 0!important;">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">مرحله سوم ثبت‌نام</div>
-      <h2 class="section-title">بخش سوم: اطلاعات سلامت و پزشکی</h2>
+      <div class="kicker">مرحله دوم ثبت‌نام</div>
+      <h2 class="section-title">بخش دوم: اطلاعات سلامت و پزشکی</h2>
       <p class="lead">برای حفظ سلامت دانش‌آموز، لطفاً موارد زیر را دقیق و کامل پاسخ دهید.</p>
     </div>
     <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
@@ -587,8 +561,8 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <section class="form-section" id="interests-cultural-educational" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;scroll-margin-top:100px!important;padding:42px 0!important;">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">مرحله چهارم ثبت‌نام</div>
-      <h2 class="section-title">بخش چهارم: علایق و نیازهای فرهنگی و تربیتی</h2>
+      <div class="kicker">مرحله سوم ثبت‌نام</div>
+      <h2 class="section-title">بخش سوم: علایق و نیازهای فرهنگی و تربیتی</h2>
       <p class="lead">لطفاً علایق، توانمندی‌ها و برنامه‌های موردنظر خود را مشخص کنید.</p>
     </div>
     <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
