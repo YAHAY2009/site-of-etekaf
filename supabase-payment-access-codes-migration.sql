@@ -95,13 +95,13 @@ as $$
 $$;
 
 -- اگر نسخه قبلی تابع مصرف جداگانه نصب شده باشد، آن را از دسترس عمومی خارج کن.
-do $
+do $$
 begin
  if to_regprocedure('public.consume_payment_access_code(text)') is not null then
   execute 'revoke all on function public.consume_payment_access_code(text) from public, anon, authenticated';
  end if;
 end;
-$;
+$$;
 
 revoke all on function public.verify_payment_access_code(text) from public;
 revoke all on function public.submit_payment_with_access_code(text,text,text,text,text) from public;
