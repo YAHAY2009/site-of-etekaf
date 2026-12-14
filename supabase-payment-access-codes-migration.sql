@@ -17,6 +17,10 @@ grant usage on schema public to anon, authenticated;
 
 alter table public.payment_submissions add column if not exists access_code_id uuid references public.payment_access_codes(id);
 alter table public.payment_submissions add column if not exists tracking_code text;
+-- مبلغ جدید فرم ۱٬۲۰۰٬۰۰۰ تومان است؛ رکوردهای قدیمی ۲٬۰۰۰٬۰۰۰ تومانی نیز معتبر باقی می‌مانند.
+alter table public.payment_submissions alter column amount_toman set default 1200000;
+alter table public.payment_submissions drop constraint if exists payment_submissions_amount_toman_check;
+alter table public.payment_submissions add constraint payment_submissions_amount_toman_check check (amount_toman in (1200000,2000000));
 create unique index if not exists payment_submissions_access_code_uidx on public.payment_submissions(access_code_id) where access_code_id is not null;
 create unique index if not exists payment_submissions_tracking_code_uidx on public.payment_submissions(tracking_code) where tracking_code is not null;
 
@@ -53,7 +57,7 @@ begin
  where code_hash=v_hash and is_used=false returning id into v_id;
  if v_id is null then raise exception 'invalid or already used access code'; end if;
  insert into public.payment_submissions(payer_name,guardian_phone,receipt_path,tracking_code,amount_toman,status,access_code_id)
- values(trim(p_payer_name),p_guardian_phone,p_receipt_path,p_tracking_code,2000000,'pending',v_id);
+ values(trim(p_payer_name),p_guardian_phone,p_receipt_path,p_tracking_code,1200000,'pending',v_id);
  return true;
 end;
 $$;
