@@ -480,6 +480,15 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 }
 @keyframes noticeEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 </style>
+<style>
+/* تأیید و ذخیره مستقل سه بخش ثبت‌نام */
+.registration-save-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#e6e1d5)}
+.registration-save-button{min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#0b7657,#064b3d);color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #064b3d22}
+.registration-save-button:disabled{opacity:.6;cursor:wait}
+.registration-save-status{font-size:13px;font-weight:800;color:var(--teal,#0b7657);line-height:1.9}
+.registration-save-status.error{color:#b43c32}
+.registration-save-status.success{color:#16734c}
+</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -558,7 +567,9 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
             <div class="field"><label for="studentEtekafHistory">سابقه شرکت در اعتکاف</label><select id="studentEtekafHistory" name="studentEtekafHistory"><option value="">انتخاب کنید</option><option>اولین بار</option><option>بیش از یک بار</option></select></div>
             <div class="field full"><label for="studentExecutiveExperience">در صورت حضور قبلی، در کدام بخش اجرایی فعالیت داشته‌اید؟</label><textarea id="studentExecutiveExperience" name="studentExecutiveExperience" maxlength="500" placeholder="نام بخش یا نوع فعالیت خود را بنویسید؛ در صورت نداشتن سابقه خالی بگذارید."></textarea></div>
           </div>
-          <p class="privacy">این قسمت فعلاً برای دریافت اطلاعات فردی نمایش داده می‌شود؛ ارسال و ذخیره نهایی اطلاعات پس از اتصال به فرایند ثبت‌نام فعال خواهد شد.</p>
+          <p class="privacy">پس از تکمیل اطلاعات، دکمه زیر را بزنید. پرونده شما ایجاد می‌شود و اطلاعات این بخش در سامانه ذخیره خواهد شد.</p>
+          <div class="registration-save-actions"><button class="registration-save-button" id="saveRegistrationSection1" type="button">✓ تأیید و ذخیره بخش اول</button><span class="registration-save-status" id="registrationSection1Status" role="status" aria-live="polite"></span></div>
+          <button type="button" id="startNewRegistrationRecord" class="btn outline" style="margin-top:12px;background:#fff;color:#31584e;border:1px solid #dcded5;box-shadow:none">شروع ثبت‌نام دانش‌آموز جدید در همین دستگاه</button>
         </form>
       </div>
     </div>
@@ -609,6 +620,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
               <textarea id="healthOtherNotes" name="healthOtherNotes" maxlength="1000" placeholder="هر نکته ضروری دیگری را که مسئولان باید بدانند بنویسید."></textarea>
             </div>
           </div>
+          <div class="registration-save-actions"><button class="registration-save-button" id="saveRegistrationSection2" type="button">✓ تأیید و ذخیره بخش دوم</button><span class="registration-save-status" id="registrationSection2Status" role="status" aria-live="polite"></span></div>
         </form>
       </div>
     </div>
@@ -696,6 +708,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
               </select>
             </div>
           </div>
+          <div class="registration-save-actions"><button class="registration-save-button" id="saveRegistrationSection3" type="button">✓ تأیید و ذخیره بخش سوم</button><span class="registration-save-status" id="registrationSection3Status" role="status" aria-live="polite"></span></div>
         </form>
       </div>
     </div>
@@ -1445,6 +1458,75 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   syncPageVisibility();
 })();
 </script>
+
+<script id="etekaf-registration-save-v1">
+(function(){
+ const KEY='etekaf_registration_record_v1';
+ const clientReady=()=>window.supabase&&window.ETEKAF_SUPABASE_URL&&window.ETEKAF_SUPABASE_ANON_KEY;
+ const client=()=>window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
+ const $=id=>document.getElementById(id);
+ function getSession(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}}
+ function setSession(value){localStorage.setItem(KEY,JSON.stringify(value))}
+ function collect(form){
+  const out={};
+  for(const el of Array.from(form.elements)){
+   if(!el||el.disabled||!['INPUT','SELECT','TEXTAREA'].includes(el.tagName)||el.type==='button'||el.type==='submit'||el.type==='file')continue;
+   const key=el.name||el.id;if(!key)continue;
+   if(el.type==='checkbox'){if(!out[key])out[key]=[];if(el.checked)out[key].push(el.value||'بله');continue}
+   if(el.type==='radio'){if(el.checked)out[key]=el.value;continue}
+   out[key]=String(el.value||'').trim();
+  }
+  Object.keys(out).forEach(k=>{if(Array.isArray(out[k])&&!out[k].length)delete out[k]});
+  return out;
+ }
+ function status(n,msg,kind){const el=$('registrationSection'+n+'Status');if(!el)return;el.textContent=msg;el.className='registration-save-status'+(kind?' '+kind:'');}
+ async function save(n){
+  const form=$(['','studentPersonalInfoForm','healthMedicalInfoForm','culturalInterestsForm'][n]);
+  const button=$('saveRegistrationSection'+n);
+  if(!form||!button)return;
+  if(!clientReady()){status(n,'اتصال پایگاه داده آماده نیست.', 'error');return}
+  const payload=collect(form);
+  if(n===1){
+   if((payload.studentFullName||'').length<2){status(n,'نام و نام خانوادگی را وارد کنید.','error');$('studentFullName')?.focus();return}
+   if(!['هفتم','هشتم','نهم','دهم'].includes(payload.studentGrade)){status(n,'پایه تحصیلی را انتخاب کنید.','error');$('studentGrade')?.focus();return}
+   const school=payload.studentSchool==='دلخواه'?payload.studentSchoolCustom:payload.studentSchool;
+   if(!school||school.length<2){status(n,'نام مدرسه را انتخاب یا وارد کنید.','error');$('studentSchool')?.focus();return}
+  }
+  button.disabled=true;status(n,'در حال ذخیره امن اطلاعات...','');
+  try{
+   const sb=client();let session=getSession();
+   if(n===1&&!session){
+    const {data,error}=await sb.rpc('create_registration_record',{p_payload:payload});
+    if(error)throw error;
+    if(!data?.id||!data?.token)throw new Error('شناسه پرونده از سرور دریافت نشد.');
+    session={id:data.id,token:data.token};setSession(session);
+   }else{
+    if(!session?.id||!session?.token)throw new Error('برای ادامه، ابتدا بخش اول را تأیید و ذخیره کنید.');
+    const {data,error}=await sb.rpc('save_registration_section',{p_id:session.id,p_token:session.token,p_section:n,p_payload:payload});
+    if(error)throw error;if(data!==true)throw new Error('ذخیره اطلاعات تأیید نشد.');
+   }
+   status(n,'اطلاعات بخش '+['','اول','دوم','سوم'][n]+' با موفقیت ذخیره شد.','success');
+  }catch(err){
+   console.error('Registration section save failed:',err);
+   status(n,err?.message||'ذخیره انجام نشد. اجرای migration پایگاه داده را بررسی کنید.','error');
+  }finally{button.disabled=false}
+ }
+ [1,2,3].forEach(n=>$('saveRegistrationSection'+n)?.addEventListener('click',()=>save(n)));
+ $('startNewRegistrationRecord')?.addEventListener('click',()=>{
+  if(!confirm('پرونده فعلی از پایگاه داده حذف نمی‌شود؛ فقط اتصال این مرورگر به آن پاک می‌شود تا دانش‌آموز جدیدی ثبت‌نام کند. ادامه می‌دهید؟'))return;
+  localStorage.removeItem(KEY);
+  [1,2,3].forEach(n=>status(n,'برای دانش‌آموز جدید، ابتدا بخش اول را ذخیره کنید.',''));
+  $('studentPersonalInfoForm')?.reset();$('healthMedicalInfoForm')?.reset();$('culturalInterestsForm')?.reset();
+  $('studentBirthDate')?.dispatchEvent(new Event('change',{bubbles:true}));
+  $('studentGrade')?.dispatchEvent(new Event('change',{bubbles:true}));
+  $('studentSchool')?.dispatchEvent(new Event('change',{bubbles:true}));
+  window.scrollTo({top:$('student-personal-info')?.offsetTop||0,behavior:'smooth'});
+ });
+ const s=getSession();
+ if(s?.id){[1,2,3].forEach(n=>status(n,n===1?'پرونده ثبت‌نام به این دستگاه متصل است.':'پس از ذخیره بخش اول، این بخش را تأیید و ذخیره کنید.',''))}
+})();
+</script>
+
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}
 
