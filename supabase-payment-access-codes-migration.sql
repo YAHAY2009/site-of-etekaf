@@ -40,11 +40,11 @@ with check (
 create or replace function public.verify_payment_access_code(p_code text)
 returns boolean
 language sql stable security definer
-set search_path=public
-as $$
+set search_path=public, extensions
+as $
   select exists (
     select 1 from public.payment_access_codes
-    where code_hash=encode(digest(upper(regexp_replace(coalesce(p_code,''),'[^A-Za-z0-9]','','g')),'sha256'),'hex')
+    where code_hash=encode(digest(upper(regexp_replace(coalesce(p_code,''),'[^A-Za-z0-9]','','g')),'sha256'::text),'hex')
       and is_used=false
   );
 $$;
@@ -52,13 +52,13 @@ $$;
 create or replace function public.consume_payment_access_code(p_code text)
 returns uuid
 language plpgsql security definer
-set search_path=public
-as $$
+set search_path=public, extensions
+as $
 declare v_id uuid;
 begin
   update public.payment_access_codes
   set is_used=true, used_at=now()
-  where code_hash=encode(digest(upper(regexp_replace(coalesce(p_code,''),'[^A-Za-z0-9]','','g')),'sha256'),'hex')
+  where code_hash=encode(digest(upper(regexp_replace(coalesce(p_code,''),'[^A-Za-z0-9]','','g')),'sha256'::text),'hex')
     and is_used=false
   returning id into v_id;
   return v_id;
@@ -68,8 +68,8 @@ $$;
 create or replace function public.generate_payment_access_codes(p_count integer default 100)
 returns table(code text)
 language plpgsql security definer
-set search_path=public
-as $$
+set search_path=public, extensions
+as $
 declare v_code text; v_hash text; i integer;
 begin
   if not public.is_etekaf_admin() then
@@ -81,7 +81,7 @@ begin
   for i in 1..p_count loop
     loop
       v_code := upper(encode(gen_random_bytes(8),'hex'));
-      v_hash := encode(digest(v_code,'sha256'),'hex');
+      v_hash := encode(digest(v_code,'sha256'::text),'hex');
       exit when not exists(select 1 from public.payment_access_codes where code_hash=v_hash);
     end loop;
     insert into public.payment_access_codes(code_hash,code_hint,created_by)
@@ -95,8 +95,8 @@ $$;
 create or replace function public.admin_list_payment_access_codes()
 returns table(code_hint text,is_used boolean,created_at timestamptz,used_at timestamptz)
 language sql stable security definer
-set search_path=public
-as $$
+set search_path=public, extensions
+as $
   select c.code_hint,c.is_used,c.created_at,c.used_at
   from public.payment_access_codes c
   where public.is_etekaf_admin()
