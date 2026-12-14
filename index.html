@@ -14,6 +14,10 @@
 <meta property="og:url" content="https://yahay2009.github.io/site-of-etekaf/">
 <title>اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم | مسجد ثامن‌الائمه آبادان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://kqpcemtbtzhcircplwrc.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//kqpcemtbtzhcircplwrc.supabase.co">
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
 <style>
@@ -405,6 +409,9 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 /* فرم مشخصات دانش‌آموز: چیدمان مستقل موبایل */
 #student-personal-info .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:760px){#student-personal-info .form-grid{grid-template-columns:1fr!important}#student-personal-info .field.full{grid-column:1!important}}
+
+/* بهینه‌سازی بی‌خطر: افکت‌ها هنگام پنهان بودن تب مکث می‌کنند و با بازگشت ادامه می‌یابند. */
+html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animation-play-state:paused!important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -1376,6 +1383,15 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGradeField,{once:true});
   else initGradeField();
+})();
+</script>
+
+<script>
+/* کاهش مصرف CPU در تب‌های پس‌زمینه بدون حذف یا تغییر افکت‌های سایت */
+(function(){
+  function syncPageVisibility(){document.documentElement.classList.toggle("page-hidden",document.visibilityState==="hidden");}
+  document.addEventListener("visibilitychange",syncPageVisibility,{passive:true});
+  syncPageVisibility();
 })();
 </script>
 </body></html>
