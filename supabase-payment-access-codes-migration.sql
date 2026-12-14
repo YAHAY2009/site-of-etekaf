@@ -41,7 +41,7 @@ create or replace function public.verify_payment_access_code(p_code text)
 returns boolean
 language sql stable security definer
 set search_path=public, extensions
-as $
+as $$
   select exists (
     select 1 from public.payment_access_codes
     where code_hash=encode(digest(upper(regexp_replace(coalesce(p_code,''),'[^A-Za-z0-9]','','g')),'sha256'::text),'hex')
@@ -53,7 +53,7 @@ create or replace function public.consume_payment_access_code(p_code text)
 returns uuid
 language plpgsql security definer
 set search_path=public, extensions
-as $
+as $$
 declare v_id uuid;
 begin
   update public.payment_access_codes
@@ -69,7 +69,7 @@ create or replace function public.generate_payment_access_codes(p_count integer 
 returns table(code text)
 language plpgsql security definer
 set search_path=public, extensions
-as $
+as $$
 declare v_code text; v_hash text; i integer;
 begin
   if not public.is_etekaf_admin() then
@@ -96,7 +96,7 @@ create or replace function public.admin_list_payment_access_codes()
 returns table(code_hint text,is_used boolean,created_at timestamptz,used_at timestamptz)
 language sql stable security definer
 set search_path=public, extensions
-as $
+as $$
   select c.code_hint,c.is_used,c.created_at,c.used_at
   from public.payment_access_codes c
   where public.is_etekaf_admin()
