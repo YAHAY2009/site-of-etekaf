@@ -477,6 +477,23 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
     <div class="section-head">
       <div class="kicker">مرحله دوم ثبت‌نام</div>
       <h2 class="section-title">بخش دوم: اطلاعات والدین و سرپرست</h2>
+      <p class="lead">اطلاعات تماس والدین و فرد پاسخ‌گو در شرایط اضطراری را وارد کنید.</p>
+    </div>
+    <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
+      <div class="form-banner"><h3>✦ اطلاعات والدین و سرپرست</h3><p>لطفاً شماره‌های تماس را با دقت وارد کنید.</p></div>
+      <div class="form-body">
+        <form id="parentGuardianInfoForm" onsubmit="return false;">
+          <div class="form-grid" style="display:grid!important;gap:17px!important;">
+            <div class="field"><label for="parentFatherName">نام و نام خانوادگی پدر</label><input id="parentFatherName" name="parentFatherName" type="text" maxlength="120" autocomplete="name" placeholder="نام و نام خانوادگی پدر"></div>
+            <div class="field"><label for="parentFatherPhone">شماره تماس پدر</label><input id="parentFatherPhone" name="parentFatherPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
+            <div class="field"><label for="parentMotherName">نام و نام خانوادگی مادر</label><input id="parentMotherName" name="parentMotherName" type="text" maxlength="120" placeholder="نام و نام خانوادگی مادر"></div>
+            <div class="field"><label for="parentMotherPhone">شماره تماس مادر</label><input id="parentMotherPhone" name="parentMotherPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
+            <div class="field"><label for="emergencyContactPhone">شماره تماس اضطراری (غیر از والدین)</label><input id="emergencyContactPhone" name="emergencyContactPhone" type="tel" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div>
+            <div class="field"><label for="emergencyContactRelation">نسبت</label><input id="emergencyContactRelation" name="emergencyContactRelation" type="text" maxlength="80" placeholder="مثلاً عمو، خاله یا پدربزرگ"></div>
+            <div class="field full" style="grid-column:1/-1!important;"><label for="emergencyPreferredContact">در شرایط اضطراری با کدام یک تماس گرفته شود؟</label><select id="emergencyPreferredContact" name="emergencyPreferredContact"><option value="">انتخاب کنید</option><option value="پدر">پدر</option><option value="مادر">مادر</option><option value="سرپرست قانونی">سرپرست قانونی</option></select></div>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
