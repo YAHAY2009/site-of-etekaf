@@ -412,6 +412,12 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 
 /* بهینه‌سازی بی‌خطر: افکت‌ها هنگام پنهان بودن تب مکث می‌کنند و با بازگشت ادامه می‌یابند. */
 html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animation-play-state:paused!important}
+
+/* منوی همبرگری در سه گروه مرتب و متناسب با ترتیب بخش‌های سایت */
+#nav .nav-group{display:flex;flex-direction:column;gap:3px}
+#nav .nav-group-title{padding:9px 13px 5px;color:#d5ff82;font-size:12px;font-weight:1000;letter-spacing:.1px}
+#nav .nav-group+.nav-group{margin-top:5px;padding-top:7px;border-top:1px solid #ffffff25}
+#nav a{white-space:normal;line-height:1.75}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -488,7 +494,29 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch" style="background:#f2cf45"></span>زرد</button>
 </div></div>
 <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="منوی اصلی"><a href="#student-personal-info">مرحله اول: مشخصات فردی دانش‌آموز</a><a href="#health-medical-info">مرحله سوم: اطلاعات سلامت و پزشکی</a><a href="#interests-cultural-educational">مرحله چهارم: علایق و نیازهای فرهنگی و تربیتی</a><a href="#about">آشنایی با اعتکاف</a><a href="#mosque">مکان میزبانی اعتکاف</a><a href="#program">برنامه‌های اعتکاف</a><a href="#payment">پرداخت هزینه ورودی</a><a href="#gallery">گالری اعتکاف</a><a href="#faq">سؤالات متداول</a><a href="#servants">خادمین اعتکاف</a><a href="#contact">ارتباط با ما</a></nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
+<nav id="nav" aria-label="منوی اصلی">
+<div class="nav-group">
+  <div class="nav-group-title">۱. ثبت‌نام و پرداخت</div>
+  <a href="#student-personal-info">بخش اول: مشخصات فردی دانش‌آموز</a>
+  <a href="#health-medical-info">بخش دوم: اطلاعات سلامت و پزشکی</a>
+  <a href="#interests-cultural-educational">بخش سوم: علایق و نیازهای فرهنگی و تربیتی</a>
+  <a href="#payment">پرداخت هزینه ورودی</a>
+  <a href="#payment-status">پیگیری وضعیت پرداخت</a>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title">۲. معرفی اعتکاف</div>
+  <a href="#about">آشنایی با اعتکاف</a>
+  <a href="#mosque">مکان میزبانی اعتکاف</a>
+  <a href="#program">برنامه‌های اعتکاف</a>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title">۳. گالری و ارتباط</div>
+  <a href="#gallery">گالری اعتکاف</a>
+  <a href="#faq">سؤالات متداول</a>
+  <a href="#servants">خادمین اعتکاف</a>
+  <a href="#contact">ارتباط با ما</a>
+</div>
+</nav><div class="admin-menu"><button class="dots-btn" id="adminMenuBtn" aria-label="گزینه‌های بیشتر" aria-expanded="false" aria-controls="adminDropdown">⋮</button><div class="admin-dropdown" id="adminDropdown"><a href="./admin.html">🔐 پنل مدیریت</a></div></div>
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
