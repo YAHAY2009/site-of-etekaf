@@ -41,7 +41,7 @@ declare
   v_token uuid := gen_random_uuid();
   v_name text := btrim(coalesce(p_payload->>'studentFullName',''));
   v_grade text := btrim(coalesce(p_payload->>'studentGrade',''));
-  v_school text := btrim(coalesce(p_payload->>'studentSchoolCustom', p_payload->>'studentSchool',''));
+  v_school text := coalesce(nullif(btrim(p_payload->>'studentSchoolCustom'),''), nullif(btrim(p_payload->>'studentSchool'),''), '');
 begin
   if p_payload is null or jsonb_typeof(p_payload) <> 'object' then
     raise exception 'اطلاعات بخش اول معتبر نیست';
@@ -80,7 +80,7 @@ as $$
 declare
   v_rows integer;
 begin
-  if p_section not between 1 and 3 then
+  if p_section is null or p_section not between 1 and 3 then
     raise exception 'شماره بخش ثبت‌نام معتبر نیست';
   end if;
   if p_payload is null or jsonb_typeof(p_payload) <> 'object' or octet_length(p_payload::text) > 20000 then
