@@ -582,9 +582,101 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
     <div class="section-head">
       <div class="kicker">مرحله چهارم ثبت‌نام</div>
       <h2 class="section-title">بخش چهارم: علایق و نیازهای فرهنگی و تربیتی</h2>
+      <p class="lead">لطفاً علایق، توانمندی‌ها و برنامه‌های موردنظر خود را مشخص کنید.</p>
+    </div>
+    <div class="form-shell" style="display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;">
+      <div class="form-banner"><h3>✦ علایق و مشارکت فرهنگی و تربیتی</h3><p>پاسخ‌های شما به برنامه‌ریزی بهتر و استفاده از توانمندی‌های شرکت‌کنندگان کمک می‌کند.</p></div>
+      <div class="form-body">
+        <form id="culturalInterestsForm" onsubmit="return false;">
+          <div class="form-grid" style="display:grid!important;gap:20px!important;">
+            <fieldset class="field full" style="border:1px solid #dcded5;border-radius:13px;padding:16px;min-width:0;">
+              <legend style="padding:0 7px;font-size:14px;font-weight:800;color:#31584e;">۱. انگیزه اصلی شرکت در اعتکاف</legend>
+              <small>یک گزینه را انتخاب کنید.</small>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;">
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="نزدیکی به خدا" required><span>نزدیکی به خدا</span></label>
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="خودسازی"><span>خودسازی</span></label>
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="آرامش معنوی"><span>آرامش معنوی</span></label>
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="دوستی و فعالیت گروهی"><span>دوستی و فعالیت گروهی</span></label>
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="کارگاه‌های تخصصی"><span>کارگاه‌های تخصصی</span></label>
+                <label class="checkline" style="margin:0"><input type="radio" name="culturalMainMotivation" value="حضور در جمع خادمین برگزارکننده اعتکاف"><span>حضور در جمع خادمین برگزارکننده اعتکاف</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field full" style="border:1px solid #dcded5;border-radius:13px;padding:16px;min-width:0;">
+              <legend style="padding:0 7px;font-size:14px;font-weight:800;color:#31584e;">۲. در کدام‌یک از موارد زیر قادر به همکاری هستید؟</legend>
+              <small>می‌توانید چند گزینه را انتخاب کنید.</small>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;">
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="رسانه"><span>رسانه</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="تبلیغات"><span>تبلیغات</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="روایت‌گری شهدا"><span>روایت‌گری شهدا</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="قرائت‌های مراسم"><span>قرائت‌های مراسم</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="پشتیبانی"><span>پشتیبانی</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="فرهنگی"><span>فرهنگی</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field full" style="border:1px solid #dcded5;border-radius:13px;padding:16px;min-width:0;">
+              <legend style="padding:0 7px;font-size:14px;font-weight:800;color:#31584e;">۳. برنامه‌های مورد علاقه</legend>
+              <small>می‌توانید چند گزینه را انتخاب کنید.</small>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;">
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="قرآن و تدبر"><span>قرآن و تدبر</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="احکام"><span>احکام</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="حلقه معرفتی"><span>حلقه معرفتی</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="مشاوره"><span>مشاوره</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="مسابقه و بازی"><span>مسابقه و بازی</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalFavoritePrograms" value="مناجات"><span>مناجات</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="culturalTopics">۴. موضوع یا دغدغه‌ای که مایلید در برنامه‌ها به آن پرداخته شود:</label>
+              <textarea id="culturalTopics" name="culturalTopics" maxlength="1500" placeholder="موضوع یا دغدغه موردنظر خود را بنویسید."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="dezhfulRetreatInterest">۵. آیا مایل به حضور در اردوی دو روزه دزفول ویژه منتخبین اعتکاف هستید؟</label>
+              <select id="dezhfulRetreatInterest" name="dezhfulRetreatInterest">
+                <option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option>
+              </select>
+            </div>
+            <div class="field full" id="dezhfulRetreatDetailsWrap" style="display:none;">
+              <label for="dezhfulRetreatDetails">توضیحات یا نکته‌ای درباره حضور در اردو (اختیاری)</label>
+              <textarea id="dezhfulRetreatDetails" name="dezhfulRetreatDetails" maxlength="1000" placeholder="اگر توضیحی دارید، اینجا بنویسید."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="futureProgramsInterest">۶. آیا علاقه‌مند هستید در ادامه برنامه‌های تفریحی، ورزشی و فرهنگی ویژه شرکت‌کنندگان اعتکاف در مسجد حضور داشته باشید؟</label>
+              <select id="futureProgramsInterest" name="futureProgramsInterest">
+                <option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  function setupCulturalInterestFields(){
+    const select=document.getElementById('dezhfulRetreatInterest');
+    const wrap=document.getElementById('dezhfulRetreatDetailsWrap');
+    const field=document.getElementById('dezhfulRetreatDetails');
+    if(!select||!wrap||!field||select.dataset.toggleReady==='true')return;
+    function update(){
+      const show=select.value==='بله';
+      wrap.style.display=show?'flex':'none';
+      wrap.hidden=!show;
+      if(!show)field.value='';
+    }
+    select.addEventListener('change',update);
+    select.dataset.toggleReady='true';
+    update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupCulturalInterestFields,{once:true});
+  else setupCulturalInterestFields();
+})();
+</script>
 
 <section id="about"><div class="wrap">
 <div class="section-head reveal"><div class="kicker">یک فرصت برای رشد</div><h2 class="section-title">اعتکاف؛ فرصتی برای ساختن خودت</h2><p class="lead">سه روز دوری از شلوغی‌های همیشگی و نزدیک‌ترشدن به خدا، قرآن و دوستانی که در مسیر خوب‌شدن همراهت هستند.</p></div>
