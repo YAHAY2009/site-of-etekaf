@@ -454,12 +454,13 @@ img{-webkit-user-drag:none!important;-webkit-touch-callout:none!important;user-s
 
             <div class="field"><label for="studentSchool">نام مدرسه</label><select id="studentSchool" name="studentSchool"><option value="">انتخاب مدرسه</option><option value="مدرسه پویش">مدرسه پویش</option><option value="مدرسه شهدای آموزش و پرورش">مدرسه شهدای آموزش و پرورش</option><option value="مدرسه صدرا">مدرسه صدرا</option><option value="مدرسه ابن سینا">مدرسه ابن سینا</option><option value="دلخواه">مدرسه دلخواه</option></select><input id="studentSchoolCustom" name="studentSchoolCustom" type="text" maxlength="120" placeholder="نام مدرسه را وارد کنید" style="display:none;margin-top:9px" aria-label="نام مدرسه دلخواه"></div>
             <div class="field"><label for="studentGrade">پایه تحصیلی</label><select id="studentGrade" name="studentGrade"><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option></select></div>
+            <div class="field" id="studentFieldWrap" style="display:none"><label for="studentField">رشته تحصیلی</label><input id="studentField" name="studentField" type="text" maxlength="100" placeholder="رشته تحصیلی پایه دهم"></div>
             <div class="field"><label for="studentCurrentAverage">آخرین معدل درسی در سال تحصیلی جدید</label><input id="studentCurrentAverage" name="studentCurrentAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۹٫۵۰"></div>
             <div class="field"><label for="studentPreviousAverage">آخرین معدل درسی در سال تحصیلی گذشته</label><input id="studentPreviousAverage" name="studentPreviousAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۸٫۷۵"></div>
             
             <div class="field"><label for="studentMobile">شماره همراه مجازی دانش‌آموز</label><input id="studentMobile" name="studentMobile" type="tel" inputmode="tel" placeholder="09xxxxxxxxx" maxlength="15"></div>
             <div class="field full" style="grid-column:1/-1!important;"><label for="studentAddress">شهر و نشانی محل سکونت</label><textarea id="studentAddress" name="studentAddress" maxlength="500" placeholder="شهر، منطقه و نشانی محل سکونت"></textarea></div>
-            <div class="field"><label for="studentField">رشته تحصیلی پایه دهم</label><input id="studentField" name="studentField" type="text" maxlength="100" placeholder="ویژه دانش‌آموزان پایه دهم"></div>
+            
             <div class="field"><label for="studentEtekafHistory">سابقه شرکت در اعتکاف</label><select id="studentEtekafHistory" name="studentEtekafHistory"><option value="">انتخاب کنید</option><option>اولین بار</option><option>بیش از یک بار</option></select></div>
             <div class="field full"><label for="studentExecutiveExperience">در صورت حضور قبلی، در کدام بخش اجرایی فعالیت داشته‌اید؟</label><textarea id="studentExecutiveExperience" name="studentExecutiveExperience" maxlength="500" placeholder="نام بخش یا نوع فعالیت خود را بنویسید؛ در صورت نداشتن سابقه خالی بگذارید."></textarea></div>
           </div>
@@ -1147,6 +1148,27 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initStudentSchool,{once:true});
   else initStudentSchool();
+})();
+</script>
+
+<script>
+(function(){
+  function initGradeField(){
+    const grade=document.getElementById('studentGrade');
+    const wrap=document.getElementById('studentFieldWrap');
+    const field=document.getElementById('studentField');
+    if(!grade||!wrap||!field)return;
+    function update(){
+      const show=grade.value==='دهم';
+      wrap.style.display=show?'block':'none';
+      field.required=show;
+      if(!show)field.value='';
+    }
+    grade.addEventListener('change',update);
+    update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGradeField,{once:true});
+  else initGradeField();
 })();
 </script>
 </body></html>
