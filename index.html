@@ -574,7 +574,20 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 
             
 
-            <div class="field full">
+                        <fieldset class="field full" style="border:1px solid #dcded5;border-radius:13px;padding:16px;min-width:0;">
+              <legend style="padding:0 7px;font-size:14px;font-weight:800;color:#31584e;">۱. در کدام‌یک از موارد زیر قادر به همکاری هستید؟</legend>
+              <small>می‌توانید چند گزینه را انتخاب کنید.</small>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;">
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="رسانه"><span>رسانه</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="تبلیغات"><span>تبلیغات</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="روایت‌گری شهدا"><span>روایت‌گری شهدا</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="قرائت‌های مراسم"><span>قرائت‌های مراسم</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="پشتیبانی"><span>پشتیبانی</span></label>
+                <label class="checkline" style="margin:0"><input type="checkbox" name="culturalCooperation" value="فرهنگی"><span>فرهنگی</span></label>
+              </div>
+            </fieldset>
+
+<div class="field full">
               <label for="culturalTopics">۱. موضوع یا دغدغه‌ای که مایلید در برنامه‌ها به آن پرداخته شود:</label>
               <textarea id="culturalTopics" name="culturalTopics" maxlength="1500" placeholder="موضوع یا دغدغه موردنظر خود را بنویسید."></textarea>
             </div>
