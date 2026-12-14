@@ -445,6 +445,34 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 }
 @media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
 </style>
+<style>
+/* اطلاعیه مهم ثبت‌نام؛ برجسته‌تر از متن‌های معمولی صفحه */
+.hero .registration-notice{
+ display:flex;flex-direction:column;gap:9px;
+ max-width:850px;margin:26px 0 30px;padding:20px 22px;
+ color:#183e35;background:linear-gradient(120deg,#fff8df,#fff0bd);
+ border:2px solid #e8c66c;border-right:8px solid #b98a25;
+ border-radius:17px;box-shadow:0 12px 32px #001e1940,0 0 0 5px #f0d99b22;
+ font-size:clamp(15px,2vw,18px);font-weight:800;line-height:2;
+ text-shadow:none;position:relative;overflow:hidden;
+}
+.hero .registration-notice strong{
+ display:block;color:#8a5c08;font-size:clamp(17px,2.4vw,21px);
+ font-weight:1000;padding-bottom:7px;border-bottom:1px solid #d6b65d88;
+}
+.hero .registration-notice span{display:block;color:#25483d}
+.hero .registration-notice:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:5px;
+ background:linear-gradient(180deg,#fff0b3,#c18e25,#fff0b3);
+}
+@media(max-width:760px){
+ .hero .registration-notice{padding:16px 15px;margin:22px 0 26px;border-right-width:6px;line-height:1.95}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .registration-notice{animation:noticeEnter .85s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes noticeEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -465,7 +493,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <section class="hero"><div class="wrap hero-inner">
 <div class="pill">✧ ویژه نوجوانان پسر · پایه هفتم تا دهم</div>
 <h1>چند روز برای <span>خودت، دلت و خدا</span></h1>
-<p>قابل توجه ثبت نام کنندگان عزیز و گرامی؛ مرحله اول ثبت نام به صورت حضوری می‌باشد و بعد از ثبت نام حضوری، پیامک تأییدیه ثبت نام خدمت شما ارسال می‌گردد. لذا بعد از دریافت پیامک تأییدیه، در سامانه ثبت نام مسجد ثامن‌الائمه ثبت نام کرده و هزینه را پرداخت نمایید.</p>
+<p class="registration-notice"><strong>📢 اطلاعیه مهم ثبت‌نام</strong><span>قابل توجه ثبت نام کنندگان عزیز و گرامی؛ مرحله اول ثبت نام به صورت حضوری می‌باشد و بعد از ثبت نام حضوری، پیامک تأییدیه ثبت نام خدمت شما ارسال می‌گردد. لذا بعد از دریافت پیامک تأییدیه، در سامانه ثبت نام مسجد ثامن‌الائمه ثبت نام کرده و هزینه را پرداخت نمایید.</span></p>
 <div class="actions"><a class="btn outline" href="#mosque">آشنایی با محل برگزاری</a></div>
 <div class="stats"><div class="stat"><b>۷ تا ۱۰</b> پایه‌های تحصیلی</div><div class="stat"><b>پسرانه</b> گروه مخاطب</div><div class="stat"><b>آبادان</b> شهر برگزاری</div></div>
 <div class="actions"><a class="btn student-form-hero-link" href="#student-personal-info">تکمیل بخش اول ثبت‌نام</a></div>
