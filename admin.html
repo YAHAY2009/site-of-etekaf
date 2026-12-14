@@ -189,15 +189,20 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 <section id="dashboard" class="hidden">
 <nav class="admin-nav" aria-label="دسترسی سریع پنل">
  <a href="#registrationsPanel"><span>۰۱</span> پیش‌ثبت‌نام‌ها</a>
- <a href="#paymentsPanel"><span>۰۲</span> رسیدهای پرداخت</a>
- <a href="#servantsManager"><span>۰۳</span> خادمان</a>
- <a href="#galleryAdminPanel"><span>۰۴</span> گالری تصاویر</a>
+ <a href="#registrationRecordsPanel"><span>۰۲</span> پرونده‌های سه‌بخشی</a>
+ <a href="#paymentsPanel"><span>۰۳</span> رسیدهای پرداخت</a>
+ <a href="#servantsManager"><span>۰۴</span> خادمان</a>
+ <a href="#galleryAdminPanel"><span>۰۵</span> گالری تصاویر</a>
 </nav>
 <div class="panel admin-section" id="registrationsPanel"><div class="section-kicker">مدیریت شرکت‌کنندگان</div><div class="row"><div><h2>مدیریت پیش‌ثبت‌نام‌ها</h2><p class="muted">اطلاعات فقط پس از احراز هویت و تأیید دسترسی مدیر از پایگاه داده خوانده می‌شود.</p></div><div><label for="filter">فیلتر وضعیت</label><select id="filter"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div><div><button id="refresh" class="secondary">به‌روزرسانی فهرست</button></div></div>
 <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل درخواست‌ها</span></div><div class="stat"><b id="pendingCount">۰</b><span>در انتظار بررسی</span></div><div class="stat"><b id="approvedCount">۰</b><span>تأییدشده</span></div></div>
 <div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
 </div>
 
+<div class="panel admin-section" id="registrationRecordsPanel">
+ <div class="section-kicker">ذخیره مستقل فرم‌ها</div><div class="row"><div><h2>پرونده‌های سه‌بخشی ثبت‌نام</h2><p class="muted">اطلاعات هر سه بخش در یک پرونده ذخیره می‌شود. بخش سلامت فقط برای مدیران مجاز نمایش داده می‌شود.</p></div><button id="refreshRegistrationRecords" class="secondary" type="button">به‌روزرسانی پرونده‌ها</button></div>
+ <div id="registrationRecordsStatus" class="status" role="status"></div><div id="registrationRecordsList" style="display:grid;gap:12px;margin-top:12px"></div>
+</div>
 <div class="panel admin-section" id="paymentsPanel"><div class="section-kicker">امور مالی و تأیید پرداخت</div><div class="panel" style="margin:10px 0;padding:12px;background:#f8f6ee"><h3 style="margin:0 0 6px">مدیریت کدهای یک‌بارمصرف پرداخت</h3><p class="muted" style="margin:0 0 8px">هر کد فقط با ثبت موفق یک رسید مصرف می‌شود. فهرست فشرده است و می‌توانی چند کد را هم‌زمان انتخاب و حذف کنی.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button id="generatePaymentCodes" class="secondary" type="button">تولید ۱۰۰ کد جدید</button><button id="refreshPaymentCodes" class="secondary" type="button">به‌روزرسانی فهرست</button><button id="selectAllPaymentCodes" class="secondary" type="button">انتخاب همه</button><button id="deleteSelectedPaymentCodes" class="danger" type="button" disabled>حذف انتخاب‌شده‌ها</button></div><div id="paymentCodesStatus" class="status" role="status"></div><div class="table-wrap" style="margin-top:8px;max-height:260px;overflow:auto"><table style="min-width:420px;font-size:13px"><thead style="position:sticky;top:0;background:#fff"><tr><th>انتخاب</th><th>کد</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody id="paymentCodeRows"></tbody></table><div id="paymentCodesEmpty" class="empty hidden">هنوز کدی تولید نشده است.</div></div></div><div class="row"><div><h2>رسیدهای پرداخت</h2><p class="muted">تصویر رسید فقط برای مدیران مجاز قابل مشاهده است.</p></div><div><button id="refreshPayments" class="secondary">به‌روزرسانی رسیدها</button></div></div><div class="table-wrap"><table style="min-width:700px"><thead><tr><th>پرداخت‌کننده</th><th>شماره همراه</th><th>مبلغ</th><th>تاریخ</th><th>تصویر رسید</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="paymentRows"></tbody></table><div id="paymentEmpty" class="empty hidden">هنوز رسیدی ارسال نشده است.</div></div><div id="paymentStatus" class="status" role="status"></div></div>
 
 
@@ -235,7 +240,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await Promise.all([loadRows(),loadPayments(),loadPaymentCodes(),loadGalleryAdmin(),loadServantsAdmin()]);
+   showDashboard();await Promise.all([loadRows(),loadRegistrationRecords(),loadPayments(),loadPaymentCodes(),loadGalleryAdmin(),loadServantsAdmin()]);
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -244,6 +249,37 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    await verifyAndLoad();
  });
  $('logout').addEventListener('click',async()=>{await client.auth.signOut();showLogin();});
+
+ async function loadRegistrationRecords(){
+  const box=$('registrationRecordsList');if(!box)return;box.replaceChildren();$('registrationRecordsStatus').textContent='در حال دریافت پرونده‌ها...';
+  const fields='id,student_name,grade,school,section1_data,section2_data,section3_data,section1_saved_at,section2_saved_at,section3_saved_at,created_at,updated_at';
+  const {data,error}=await client.from('registration_records').select(fields).order('created_at',{ascending:false}).limit(500);
+  if(error){$('registrationRecordsStatus').textContent='دریافت پرونده‌ها ناموفق بود. ابتدا فایل supabase-registration-sections-migration.sql را در Supabase اجرا کنید. ('+error.message+')';return;}
+  if(!data?.length){box.textContent='هنوز پرونده سه‌بخشی ثبت نشده است.';$('registrationRecordsStatus').textContent='تعداد پرونده‌ها: ۰';return;}
+  const labels={studentFullName:'نام و نام خانوادگی',studentFatherName:'نام پدر',studentNationalCode:'کد ملی',studentBirthDate:'تاریخ تولد',studentSchool:'مدرسه',studentSchoolCustom:'نام مدرسه دلخواه',studentGrade:'پایه تحصیلی',studentField:'رشته تحصیلی',studentCurrentAverage:'معدل امسال',studentPreviousAverage:'معدل سال گذشته',studentAddress:'نشانی محل سکونت',studentMobile:'شماره همراه دانش‌آموز',studentEtekafHistory:'سابقه اعتکاف',studentExecutiveExperience:'سابقه فعالیت اجرایی',healthHasDisease:'سابقه بیماری',healthDiseaseDetails:'توضیحات بیماری',healthHasAllergy:'حساسیت دارویی یا غذایی',healthAllergyType:'نوع حساسیت',healthTakesMedication:'مصرف داروی خاص',healthMedicationDetails:'نام و نحوه مصرف دارو',healthOtherNotes:'محدودیت یا نکته پزشکی',culturalCooperation:'زمینه‌های همکاری',culturalTopics:'موضوعات و دغدغه‌ها',dezhfulRetreatInterest:'علاقه به اردوی دزفول',dezhfulRetreatDetails:'توضیحات اردو',futureProgramsInterest:'علاقه به برنامه‌های آینده'};
+  const faDate=v=>v?new Date(v).toLocaleString('fa-IR'):'ذخیره نشده';
+  for(const r of data){
+   const card=document.createElement('article');card.style.cssText='border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:14px;background:var(--panel,#fff)';
+   const head=document.createElement('div');head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap';
+   const title=document.createElement('b');title.textContent=(r.student_name||'بدون نام')+' · '+(r.grade||'—')+' · '+(r.school||'—');
+   const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='حذف پرونده';del.addEventListener('click',async()=>{if(!confirm('پرونده «'+r.student_name+'» و هر سه بخش آن برای همیشه حذف شود؟'))return;del.disabled=true;const {error:de}=await client.from('registration_records').delete().eq('id',r.id);if(error||de){del.disabled=false;$('registrationRecordsStatus').textContent='حذف پرونده انجام نشد: '+(de?.message||'خطای نامشخص');return;}await loadRegistrationRecords();});
+   head.append(title,del);card.append(head);
+   const statuses=document.createElement('div');statuses.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:10px 0';
+   [1,2,3].forEach(n=>{const done=!!r['section'+n+'_saved_at'];const badge=document.createElement('span');badge.textContent='بخش '+['','اول','دوم','سوم'][n]+': '+(done?'ذخیره‌شده':'تکمیل‌نشده');badge.style.cssText='padding:5px 9px;border-radius:9px;font-size:12px;font-weight:800;background:'+(done?'#e4f5e9':'#fff2d6')+';color:'+(done?'#17633d':'#805b14');statuses.append(badge);});card.append(statuses);
+   [1,2,3].forEach(n=>{
+    const details=document.createElement('details');details.style.cssText='border-top:1px solid var(--line,#e5e5e5);padding:9px 0';
+    const summary=document.createElement('summary');summary.textContent='مشاهده اطلاعات بخش '+['','اول','دوم','سوم'][n]+' · '+faDate(r['section'+n+'_saved_at']);summary.style.cursor='pointer';details.append(summary);
+    const payload=r['section'+n+'_data']||{};const list=document.createElement('dl');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0';
+    const entries=Object.entries(payload).filter(([k,v])=>v!==''&&v!==null&&v!==undefined);
+    if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='هنوز اطلاعاتی برای این بخش ذخیره نشده است.';details.append(empty)}
+    for(const [k,v] of entries){const item=document.createElement('div');item.style.cssText='padding:8px;border-radius:8px;background:var(--surface,#f6f7f5)';const dt=document.createElement('dt');dt.style.fontWeight='800';dt.textContent=labels[k]||k;const dd=document.createElement('dd');dd.style.cssText='margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere';dd.textContent=Array.isArray(v)?v.join('، '):String(v);item.append(dt,dd);list.append(item)}
+    details.append(list);card.append(details);
+   });
+   box.append(card);
+  }
+  $('registrationRecordsStatus').textContent='تعداد پرونده‌های ذخیره‌شده: '+new Intl.NumberFormat('fa-IR').format(data.length);
+ }
+
  async function loadRows(){
    $('dashboardStatus').textContent='در حال دریافت اطلاعات...';
    const {data,error}=await client.from('registrations').select('id,student_name,grade,school,guardian_name,guardian_phone,student_phone,experience,notes,status,created_at').order('created_at',{ascending:false}).limit(500);
@@ -409,7 +445,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    const item=allRows.find(x=>x.id===id);if(item)item.status=status;render();
  }
   /* افکت‌های ripple سراسری حذف شدند تا هر کلیک باعث layout و ساخت عنصر تازه نشود. */
- $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await Promise.all([loadRows(),loadPayments()]);});$('refreshPayments').addEventListener('click',loadPayments);
+ $('filter').addEventListener('change',render);$('refresh').addEventListener('click',async()=>{await Promise.all([loadRows(),loadPayments()]);});$('refreshPayments').addEventListener('click',loadPayments);$('refreshRegistrationRecords')?.addEventListener('click',loadRegistrationRecords);
  client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
  verifyAndLoad();
 })();
