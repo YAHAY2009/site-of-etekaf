@@ -14,7 +14,7 @@ drop index if exists public.payment_submissions_access_code_uidx;
 
 -- کدهای قدیمی یک‌بارمصرف می‌مانند؛ فقط این کد جدید ۲۰۰ بار اعتبار دارد.
 insert into public.payment_access_codes(code_hash,code_hint,code_plain,is_used,uses_count,max_uses)
-values ('cde2895150e5da9865ff2ce875c3631ed74802f5d71d2eec5e1deee80b563fd6','FBAB','ETKAF-7A18E14D52CE591EFBAB',false,0,200)
+values ('cde2895150e5da9865ff2ce875c3631ed74802f5d71d2eec5e1deee80b563fd6','FBAB',null,false,0,200)
 on conflict (code_hash) do nothing;
 
 create or replace function public.verify_payment_access_code(p_code text)
