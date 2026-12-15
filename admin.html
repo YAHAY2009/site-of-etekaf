@@ -477,6 +477,8 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 <script id="hero-layout-admin-controls">
 (()=>{
  const $=id=>document.getElementById(id),root=$('heroLayoutManager');if(!root)return;
+ if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)return;
+ const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
  const bucket=()=>client.storage.from('site-gallery');
  const defaults=()=>({mosque:{x:0,y:0,scale:100},center:{x:0,y:0,scale:100},frame:{x:0,y:0,scale:100},logos:{}});
  let state=defaults();const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
