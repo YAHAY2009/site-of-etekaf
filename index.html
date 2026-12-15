@@ -421,6 +421,13 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 #nav a{white-space:normal;line-height:1.75}
 
 
+
+/* قاب عکس قابل مدیریت در سمت چپ بخش آغازین */
+.hero-image-frame{position:absolute;left:0;top:76px;width:clamp(118px,25vw,205px);height:clamp(150px,31vw,250px);border:2px solid #e8cf8b;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#ffffff12,#001f1b55);box-shadow:0 12px 32px #001c1838;display:flex;align-items:center;justify-content:center;z-index:2}
+.hero-image-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-image-placeholder{color:#d8e9df;text-align:center;padding:12px;font-size:13px;font-weight:800}
+@media(max-width:760px){.hero-image-frame{top:80px;width:clamp(105px,29vw,155px);height:clamp(150px,40vw,205px);left:0;border-radius:15px}.hero-inner{min-height:360px}.hero .pill,.hero h1,.hero p,.hero .actions,.hero .stats{position:relative;z-index:3}}
+@media(max-width:390px){.hero-image-frame{width:104px;height:145px;top:86px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
@@ -533,6 +540,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
+<div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
 <div class="pill">✧ ویژه نوجوانان پسر · پایه هفتم تا دهم</div>
 <h1>چند روز برای <span>خودت، دلت و خدا</span></h1>
 <p class="registration-notice"><strong>📢 اطلاعیه مهم ثبت‌نام</strong><span>قابل توجه <span class="no-break">ثبت‌نام</span> کنندگان عزیز و گرامی؛<br>مرحله اول <span class="no-break">ثبت‌نام</span> به صورت حضوری می‌باشد و بعد از <span class="no-break">ثبت‌نام</span> حضوری، پیامک تأییدیه <span class="no-break">ثبت‌نام</span> خدمت شما ارسال می‌گردد. لذا بعد از دریافت پیامک تأییدیه، در سامانه <span class="no-break">ثبت‌نام</span> مسجد ثامن‌الائمه <span class="no-break">ثبت‌نام</span> کرده و هزینه را پرداخت نمایید.</span></p>
@@ -1730,6 +1738,10 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 })();
 </script>
 
+
+<script>
+(async()=>{const frame=document.getElementById('heroImageFrame');if(!frame)return;try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)return;const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('hero-frame',{limit:10});if(error)throw error;const file=(data||[]).find(x=>x.name==='cover');if(!file)return;const img=document.createElement('img');img.src=client.storage.from('site-gallery').getPublicUrl('hero-frame/cover').data.publicUrl+'?v='+Date.now();img.alt='تصویر اعتکاف دانش‌آموزی';img.loading='eager';img.decoding='async';frame.replaceChildren(img);}catch(e){console.warn('Hero image unavailable:',e);}})();
+</script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}
 
