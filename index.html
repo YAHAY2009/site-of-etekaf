@@ -1677,13 +1677,21 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
    const reply=document.createElement('textarea');reply.maxLength=2000;reply.value=item.reply||'';reply.placeholder='پاسخ را بنویسید...';
    const actions=document.createElement('div');actions.className='support-admin-actions';
    const save=document.createElement('button');save.type='button';save.className='action';save.textContent=item.reply?'ذخیره پاسخ':'ارسال پاسخ';
+   const del=document.createElement('button');del.type='button';del.className='action';del.textContent='حذف پیام';del.style.background='#a83232';
    const state=document.createElement('small');state.style.color='#657b74';state.textContent=item.reply?'پاسخ داده شده':'در انتظار پاسخ';
    save.addEventListener('click',async()=>{
     const value=reply.value.trim();if(value.length<2){state.textContent='متن پاسخ را وارد کنید.';return;}
     save.disabled=true;const {error:updateError}=await db().from('support_messages').update({reply:value,status:'replied',replied_at:new Date().toISOString()}).eq('id',item.id);save.disabled=false;
     if(updateError){state.textContent='ذخیره پاسخ ناموفق بود.';return;}state.textContent='پاسخ ذخیره شد.';save.textContent='ذخیره پاسخ';
    });
-   actions.append(save,state);card.append(head,when,msg,label,reply,actions);messages.appendChild(card);
+   del.addEventListener('click',async()=>{
+    if(!confirm('این پیام و پاسخ آن برای همیشه حذف شود؟'))return;
+    del.disabled=true;save.disabled=true;state.textContent='در حال حذف پیام...';
+    const {error:deleteError}=await db().from('support_messages').delete().eq('id',item.id);
+    if(deleteError){del.disabled=false;save.disabled=false;state.textContent='حذف انجام نشد. فایل SQL مجوز حذف را اجرا کنید.';return;}
+    card.remove();adminStatus.textContent='پیام حذف شد.';
+   });
+   actions.append(save,del,state);card.append(head,when,msg,label,reply,actions);messages.appendChild(card);
   });
   adminStatus.textContent='تعداد پیام‌ها: '+new Intl.NumberFormat('fa-IR').format(data.length);
  }
