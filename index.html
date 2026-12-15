@@ -1763,3 +1763,11 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 .required-star{display:inline-block!important;color:#d62828!important;font-weight:900!important;font-size:1.15em!important;margin-inline-start:4px!important;line-height:1!important}
 .required-fields-note{display:block;color:#b42318;font-size:12px;font-weight:800;margin:8px 0 14px;text-align:right}
 </style>
+
+<style id="hero-caption-no-overlap-fix">
+/* برای عنوان زیر قاب، فضای واقعی رزرو می‌شود تا با تیتر و اطلاعیه برخورد نکند. */
+.hero-inner > .pill{margin-top:260px!important}
+@media(max-width:760px){.hero-inner > .pill{margin-top:210px!important}}
+@media(max-width:390px){.hero-inner > .pill{margin-top:140px!important}}
+.hero-image-caption{white-space:normal;overflow-wrap:anywhere}
+</style>
