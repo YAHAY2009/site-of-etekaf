@@ -429,10 +429,10 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 @media(max-width:760px){.hero-image-frame{top:-55px;width:clamp(120px,33vw,170px);height:clamp(150px,40vw,205px);left:0;border-radius:15px}.hero-inner{min-height:0}.hero .pill,.hero h1,.hero p,.hero .actions,.hero .stats{position:relative;z-index:3}}
 @media(max-width:390px){.hero-image-frame{width:118px;height:145px;top:-55px}}
 
-/* عنوان مستقل زیر قاب عکس؛ در جریان صفحه فضا می‌گیرد تا با متن‌ها تداخل نکند */
-.hero-image-caption{display:block;width:clamp(135px,27vw,220px);margin-top:clamp(103px,calc(31vw - 47px),203px);margin-bottom:14px;text-align:center;color:#fff4cf;font-size:clamp(12px,1.35vw,16px);font-weight:900;line-height:1.8;text-shadow:0 2px 8px #001c18;position:relative;z-index:3}
-@media(max-width:760px){.hero-image-caption{width:clamp(120px,33vw,170px);margin-top:clamp(103px,calc(40vw - 47px),158px);margin-bottom:12px;font-size:clamp(11px,3vw,14px)}}
-@media(max-width:390px){.hero-image-caption{width:118px;margin-top:98px;font-size:11px}}
+/* عنوان دقیقاً زیر قاب؛ موقعیت مطلق تا چیدمان متن‌های دیگر تغییر نکند */
+.hero-image-caption{position:absolute;left:0;top:calc(-55px + clamp(150px,31vw,250px) + 12px);display:block;width:clamp(135px,27vw,220px);margin:0;text-align:center;color:#fff4cf;font-size:clamp(12px,1.35vw,16px);font-weight:900;line-height:1.8;text-shadow:0 2px 8px #001c18;z-index:3}
+@media(max-width:760px){.hero-image-caption{top:calc(-55px + clamp(150px,40vw,205px) + 10px);width:clamp(120px,33vw,170px);font-size:clamp(11px,3vw,14px)}}
+@media(max-width:390px){.hero-image-caption{top:102px;width:118px;font-size:11px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"اعتکاف دانش‌آموزی پسران مسجد ثامن‌الائمه آبادان","url":"https://yahay2009.github.io/site-of-etekaf/","inLanguage":"fa-IR","description":"پایگاه اطلاع‌رسانی اعتکاف دانش‌آموزی پسران پایه هفتم تا دهم در مسجد ثامن‌الائمه آبادان"}
