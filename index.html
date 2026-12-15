@@ -1498,7 +1498,6 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   const form=$(['','studentPersonalInfoForm','healthMedicalInfoForm','culturalInterestsForm'][n]);
   const button=$('saveRegistrationSection'+n);
   if(!form||!button)return;
-  if(!clientReady()){status(n,'اتصال پایگاه داده آماده نیست.', 'error');return}
   const payload=collect(form);
   if(n===1){
    const requiredFields=[
@@ -1530,6 +1529,8 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
     }
    }
   }
+  if(!form.reportValidity()){status(n,'لطفاً همه فیلدهای اجباری را تکمیل کنید.','error');return}
+  if(!clientReady()){status(n,'اتصال پایگاه داده آماده نیست.', 'error');return}
   button.disabled=true;status(n,'در حال ذخیره امن اطلاعات...','');
   try{
    const sb=client();let session=getSession();
