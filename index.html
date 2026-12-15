@@ -546,7 +546,46 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
 <div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
-<div class="hero-frame-flowers" id="hero-frame-colorful-flowers" aria-hidden="true"><span class="flower f1">🌸</span><span class="flower f2">🌼</span><span class="flower f3">🌺</span><span class="flower f4">🌷</span><span class="flower f5">🌻</span><span class="flower f6">🌹</span><span class="flower f7">🪻</span><span class="flower f8">💐</span><span class="flower f9">🌸</span><span class="flower f10">🌼</span></div>
+<div class="hero-frame-flowers" id="hero-frame-colorful-flowers" aria-hidden="true">
+<svg viewBox="0 0 300 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="bloom-pink"><ellipse cy="-8" rx="5.3" ry="8" fill="#f7a9c5"/><ellipse cy="-8" rx="5.3" ry="8" fill="#f28eae" transform="rotate(72)"/><ellipse cy="-8" rx="5.3" ry="8" fill="#ffd0dc" transform="rotate(144)"/><ellipse cy="-8" rx="5.3" ry="8" fill="#f28eae" transform="rotate(216)"/><ellipse cy="-8" rx="5.3" ry="8" fill="#ffc0d2" transform="rotate(288)"/><circle r="4.1" fill="#f7d66c"/><circle r="1.5" fill="#9b653b"/></g>
+ <g id="bloom-yellow"><ellipse cy="-8" rx="4.8" ry="8" fill="#ffe18a"/><ellipse cy="-8" rx="4.8" ry="8" fill="#ffc94e" transform="rotate(60)"/><ellipse cy="-8" rx="4.8" ry="8" fill="#fff0b5" transform="rotate(120)"/><ellipse cy="-8" rx="4.8" ry="8" fill="#ffd15c" transform="rotate(180)"/><ellipse cy="-8" rx="4.8" ry="8" fill="#fff0b5" transform="rotate(240)"/><ellipse cy="-8" rx="4.8" ry="8" fill="#ffd15c" transform="rotate(300)"/><circle r="4.2" fill="#9b6734"/></g>
+ <g id="bloom-lilac"><ellipse cy="-8" rx="5" ry="8" fill="#c6a5ed"/><ellipse cy="-8" rx="5" ry="8" fill="#e1c9ff" transform="rotate(72)"/><ellipse cy="-8" rx="5" ry="8" fill="#b68add" transform="rotate(144)"/><ellipse cy="-8" rx="5" ry="8" fill="#e6d5ff" transform="rotate(216)"/><ellipse cy="-8" rx="5" ry="8" fill="#c6a5ed" transform="rotate(288)"/><circle r="3.8" fill="#f6d46f"/></g>
+ <g id="leaf"><path d="M0 0 Q-11 -12 -18 -3 Q-12 8 0 0Z" fill="#5c9b68" stroke="#36734b" stroke-width="1"/><path d="M-1 0L-14 -3" stroke="#d4e5a5" stroke-width=".8" fill="none"/></g>
+</defs>
+<!-- شاخه‌های باریک و برگ‌های طبیعی در حاشیه بیرونی قاب -->
+<g fill="none" stroke="#548b5b" stroke-width="2.2" stroke-linecap="round">
+ <path d="M25 25 Q10 75 20 125 T18 235 Q10 285 25 325"/>
+ <path d="M275 25 Q290 75 280 125 T282 235 Q290 285 275 325"/>
+ <path d="M28 25 Q75 8 125 20 T272 25"/>
+ <path d="M28 325 Q75 342 125 330 T272 325"/>
+</g>
+<g>
+ <use href="#leaf" transform="translate(20 62) rotate(25)"/><use href="#leaf" transform="translate(18 105) rotate(195)"/>
+ <use href="#leaf" transform="translate(21 151) rotate(20)"/><use href="#leaf" transform="translate(18 207) rotate(195)"/>
+ <use href="#leaf" transform="translate(22 267) rotate(25)"/><use href="#leaf" transform="translate(280 62) rotate(155)"/>
+ <use href="#leaf" transform="translate(282 105) rotate(-15)"/><use href="#leaf" transform="translate(279 151) rotate(160)"/>
+ <use href="#leaf" transform="translate(282 207) rotate(-15)"/><use href="#leaf" transform="translate(278 267) rotate(160)"/>
+ <use href="#leaf" transform="translate(65 20) rotate(5)"/><use href="#leaf" transform="translate(120 18) rotate(185)"/>
+ <use href="#leaf" transform="translate(185 20) rotate(5)"/><use href="#leaf" transform="translate(235 20) rotate(185)"/>
+ <use href="#leaf" transform="translate(65 330) rotate(185)"/><use href="#leaf" transform="translate(120 332) rotate(5)"/>
+ <use href="#leaf" transform="translate(185 330) rotate(185)"/><use href="#leaf" transform="translate(235 330) rotate(5)"/>
+</g>
+<!-- شکوفه‌های ریز و درشت در چهار طرف قاب، بیرون از سطح عکس -->
+<g>
+ <use href="#bloom-pink" transform="translate(43 13) scale(1.05)"/><use href="#bloom-yellow" transform="translate(91 13) scale(.72)"/>
+ <use href="#bloom-lilac" transform="translate(151 13) scale(.95)"/><use href="#bloom-pink" transform="translate(211 13) scale(.78)"/>
+ <use href="#bloom-yellow" transform="translate(259 13) scale(1.05)"/>
+ <use href="#bloom-lilac" transform="translate(13 78) scale(.9)"/><use href="#bloom-pink" transform="translate(13 139) scale(.78)"/>
+ <use href="#bloom-yellow" transform="translate(13 207) scale(1.02)"/><use href="#bloom-lilac" transform="translate(13 273) scale(.78)"/>
+ <use href="#bloom-pink" transform="translate(287 78) scale(.9)"/><use href="#bloom-yellow" transform="translate(287 139) scale(.78)"/>
+ <use href="#bloom-lilac" transform="translate(287 207) scale(1.02)"/><use href="#bloom-pink" transform="translate(287 273) scale(.78)"/>
+ <use href="#bloom-yellow" transform="translate(43 337) scale(.9)"/><use href="#bloom-lilac" transform="translate(91 337) scale(.75)"/>
+ <use href="#bloom-pink" transform="translate(151 337) scale(1.05)"/><use href="#bloom-yellow" transform="translate(211 337) scale(.75)"/>
+ <use href="#bloom-lilac" transform="translate(259 337) scale(.95)"/>
+</g>
+</svg></div>
 <div class="hero-image-caption">سردار شهید محمود سرخیلی</div>
 <div class="pill">✧ ویژه نوجوانان پسر · پایه هفتم تا دهم</div>
 <h1>چند روز برای <span>خودت، دلت و خدا</span></h1>
@@ -1785,18 +1824,11 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 
 
 <style id="hero-frame-colorful-flowers">
-/* گل‌های رنگارنگ تزئینی دور قاب؛ بدون تغییر جای قاب، عنوان یا سایر محتوا */
-.hero-frame-flowers{position:absolute;left:50%;top:-67px;transform:translateX(-50%);width:calc(clamp(135px,27vw,220px) + 26px);height:calc(clamp(150px,31vw,250px) + 24px);z-index:4;pointer-events:none}
-.hero-frame-flowers .flower{position:absolute;display:block;font-size:clamp(17px,2.3vw,24px);line-height:1;filter:drop-shadow(0 2px 3px #001c1870);animation:frameFlowerSway 3.8s ease-in-out infinite alternate}
-.hero-frame-flowers .f1{top:-15px;left:12%}.hero-frame-flowers .f2{top:-15px;left:43%;animation-delay:-.8s}.hero-frame-flowers .f3{top:-15px;right:9%;animation-delay:-1.4s}
-.hero-frame-flowers .f4{top:29%;left:-13px;animation-delay:-.5s}.hero-frame-flowers .f5{top:52%;right:-13px;animation-delay:-1.1s}
-.hero-frame-flowers .f6{bottom:18%;left:-13px;animation-delay:-1.7s}.hero-frame-flowers .f7{bottom:16%;right:-13px;animation-delay:-.9s}
-.hero-frame-flowers .f8{bottom:-9px;left:23%;animation-delay:-1.3s}.hero-frame-flowers .f9{bottom:-10px;right:21%;animation-delay:-.4s}.hero-frame-flowers .f10{top:-15px;left:72%;animation-delay:-2s}
-@keyframes frameFlowerSway{from{rotate:-9deg}to{rotate:9deg}}
+/* قاب گل‌دار گیاهی؛ شکوفه‌ها و برگ‌ها فقط در حاشیه بیرونی قاب قرار می‌گیرند */
+.hero-frame-flowers{position:absolute;left:50%;top:-79px;transform:translateX(-50%);width:calc(clamp(135px,27vw,220px) + 50px);height:calc(clamp(150px,31vw,250px) + 50px);z-index:4;pointer-events:none;filter:drop-shadow(0 2px 2px #001c1830)}
+.hero-frame-flowers svg{display:block;width:100%;height:100%;overflow:visible}
 @media(max-width:760px){
- .hero-frame-flowers{width:calc(clamp(120px,33vw,170px) + 24px);height:calc(clamp(150px,40vw,205px) + 24px)}
- .hero-frame-flowers .flower{font-size:clamp(16px,4.4vw,21px)}
+ .hero-frame-flowers{top:-79px;width:calc(clamp(120px,33vw,170px) + 48px);height:calc(clamp(150px,40vw,205px) + 48px)}
 }
-@media(max-width:390px){.hero-frame-flowers{width:142px;height:169px}}
-@media(prefers-reduced-motion:reduce){.hero-frame-flowers .flower{animation:none}}
+@media(max-width:390px){.hero-frame-flowers{top:-79px;width:166px;height:193px}}
 </style>
