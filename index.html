@@ -552,21 +552,21 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
       <div class="form-body">
         <form id="studentPersonalInfoForm" onsubmit="return false;">
           <div class="form-grid" style="display:grid!important;gap:17px!important;">
-            <div class="field"><label for="studentFullName">نام و نام خانوادگی</label><input id="studentFullName" name="studentFullName" type="text" autocomplete="name" maxlength="100" placeholder="نام و نام خانوادگی دانش‌آموز"></div>
-            <div class="field"><label for="studentFatherName">نام پدر</label><input id="studentFatherName" name="studentFatherName" type="text" maxlength="80"></div>
+            <div class="field"><label for="studentFullName">نام و نام خانوادگی</label><input id="studentFullName" name="studentFullName" type="text" required autocomplete="name" maxlength="100" placeholder="نام و نام خانوادگی دانش‌آموز"></div>
+            <div class="field"><label for="studentFatherName">نام پدر</label><input id="studentFatherName" name="studentFatherName" type="text" required maxlength="80"></div>
             
-            <div class="field"><label for="studentNationalCode">کد ملی</label><input id="studentNationalCode" name="studentNationalCode" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم"></div>
-            <div class="field"><label for="studentBirthDay">تاریخ تولد</label><div class="birth-date-selects" style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px"><select id="studentBirthDay" aria-label="روز تولد"><option value="">روز</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="studentBirthMonth" aria-label="ماه تولد"><option value="">ماه</option><option value="01">فروردین</option><option value="02">اردیبهشت</option><option value="03">خرداد</option><option value="04">تیر</option><option value="05">مرداد</option><option value="06">شهریور</option><option value="07">مهر</option><option value="08">آبان</option><option value="09">آذر</option><option value="10">دی</option><option value="11">بهمن</option><option value="12">اسفند</option></select><select id="studentBirthYear" aria-label="سال تولد"><option value="">سال</option><option value="1380">1380</option><option value="1381">1381</option><option value="1382">1382</option><option value="1383">1383</option><option value="1384">1384</option><option value="1385">1385</option><option value="1386">1386</option><option value="1387">1387</option><option value="1388">1388</option><option value="1389">1389</option><option value="1390">1390</option><option value="1391">1391</option><option value="1392">1392</option><option value="1393">1393</option><option value="1394">1394</option><option value="1395">1395</option><option value="1396">1396</option><option value="1397">1397</option><option value="1398">1398</option><option value="1399">1399</option><option value="1400">1400</option><option value="1401">1401</option><option value="1402">1402</option><option value="1403">1403</option><option value="1404">1404</option><option value="1405">1405</option><option value="1406">1406</option><option value="1407">1407</option><option value="1408">1408</option><option value="1409">1409</option><option value="1410">1410</option><option value="1411">1411</option><option value="1412">1412</option><option value="1413">1413</option><option value="1414">1414</option><option value="1415">1415</option></select></div><input id="studentBirthDate" name="studentBirthDate" type="hidden" value=""><small style="display:block;margin-top:6px;color:var(--muted,#777)">روز، ماه و سال تولد را انتخاب کنید.</small></div>
+            <div class="field"><label for="studentNationalCode">کد ملی</label><input id="studentNationalCode" name="studentNationalCode" type="text" required inputmode="numeric" maxlength="10" placeholder="۱۰ رقم"></div>
+            <div class="field"><label for="studentBirthDay">تاریخ تولد</label><div class="birth-date-selects" style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px"><select id="studentBirthDay" aria-label="روز تولد" required><option value="">روز</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="studentBirthMonth" aria-label="ماه تولد" required><option value="">ماه</option><option value="01">فروردین</option><option value="02">اردیبهشت</option><option value="03">خرداد</option><option value="04">تیر</option><option value="05">مرداد</option><option value="06">شهریور</option><option value="07">مهر</option><option value="08">آبان</option><option value="09">آذر</option><option value="10">دی</option><option value="11">بهمن</option><option value="12">اسفند</option></select><select id="studentBirthYear" aria-label="سال تولد" required><option value="">سال</option><option value="1380">1380</option><option value="1381">1381</option><option value="1382">1382</option><option value="1383">1383</option><option value="1384">1384</option><option value="1385">1385</option><option value="1386">1386</option><option value="1387">1387</option><option value="1388">1388</option><option value="1389">1389</option><option value="1390">1390</option><option value="1391">1391</option><option value="1392">1392</option><option value="1393">1393</option><option value="1394">1394</option><option value="1395">1395</option><option value="1396">1396</option><option value="1397">1397</option><option value="1398">1398</option><option value="1399">1399</option><option value="1400">1400</option><option value="1401">1401</option><option value="1402">1402</option><option value="1403">1403</option><option value="1404">1404</option><option value="1405">1405</option><option value="1406">1406</option><option value="1407">1407</option><option value="1408">1408</option><option value="1409">1409</option><option value="1410">1410</option><option value="1411">1411</option><option value="1412">1412</option><option value="1413">1413</option><option value="1414">1414</option><option value="1415">1415</option></select></div><input id="studentBirthDate" name="studentBirthDate" type="hidden" value=""><small style="display:block;margin-top:6px;color:var(--muted,#777)">روز، ماه و سال تولد را انتخاب کنید.</small></div>
 
-            <div class="field"><label for="studentSchool">نام مدرسه</label><select id="studentSchool" name="studentSchool"><option value="">انتخاب مدرسه</option><option value="مدرسه پویش">مدرسه پویش</option><option value="مدرسه شهدای آموزش و پرورش">مدرسه شهدای آموزش و پرورش</option><option value="مدرسه صدرا">مدرسه صدرا</option><option value="مدرسه ابن سینا">مدرسه ابن سینا</option><option value="دلخواه">مدرسه دلخواه</option></select><input id="studentSchoolCustom" name="studentSchoolCustom" type="text" maxlength="120" placeholder="نام مدرسه را وارد کنید" style="display:none;margin-top:9px" aria-label="نام مدرسه دلخواه"></div>
-            <div class="field"><label for="studentGrade">پایه تحصیلی</label><select id="studentGrade" name="studentGrade"><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option></select></div>
+            <div class="field"><label for="studentSchool">نام مدرسه</label><select id="studentSchool" name="studentSchool" required><option value="">انتخاب مدرسه</option><option value="مدرسه پویش">مدرسه پویش</option><option value="مدرسه شهدای آموزش و پرورش">مدرسه شهدای آموزش و پرورش</option><option value="مدرسه صدرا">مدرسه صدرا</option><option value="مدرسه ابن سینا">مدرسه ابن سینا</option><option value="دلخواه">مدرسه دلخواه</option></select><input id="studentSchoolCustom" name="studentSchoolCustom" type="text" maxlength="120" placeholder="نام مدرسه را وارد کنید" style="display:none;margin-top:9px" aria-label="نام مدرسه دلخواه"></div>
+            <div class="field"><label for="studentGrade">پایه تحصیلی</label><select id="studentGrade" name="studentGrade" required><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option></select></div>
             <div class="field" id="studentFieldWrap" style="display:none!important"><label for="studentField">رشته تحصیلی</label><input id="studentField" name="studentField" type="text" maxlength="100" placeholder="رشته تحصیلی پایه دهم"></div>
             <div class="field"><label for="studentCurrentAverage">آخرین معدل درسی در سال تحصیلی جدید</label><input id="studentCurrentAverage" name="studentCurrentAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۹٫۵۰"></div>
             <div class="field"><label for="studentPreviousAverage">آخرین معدل درسی در سال تحصیلی گذشته</label><input id="studentPreviousAverage" name="studentPreviousAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۸٫۷۵"></div>
             
             
-            <div class="field full" style="grid-column:1/-1!important;"><label for="studentAddress">شهر و نشانی محل سکونت</label><textarea id="studentAddress" name="studentAddress" maxlength="500" placeholder="شهر، منطقه و نشانی محل سکونت"></textarea></div>
-            <div class="field"><label for="studentMobile">شماره همراه مجازی دانش‌آموز</label><input id="studentMobile" name="studentMobile" type="tel" inputmode="tel" placeholder="09xxxxxxxxx" maxlength="15"></div>
+            <div class="field full" style="grid-column:1/-1!important;"><label for="studentAddress">شهر و نشانی محل سکونت</label><textarea id="studentAddress" name="studentAddress" required maxlength="500" placeholder="شهر، منطقه و نشانی محل سکونت"></textarea></div>
+            <div class="field"><label for="studentMobile">شماره همراه مجازی دانش‌آموز</label><input id="studentMobile" name="studentMobile" type="tel" required inputmode="tel" placeholder="09xxxxxxxxx" maxlength="15"></div>
             
             <div class="field"><label for="studentEtekafHistory">سابقه شرکت در اعتکاف</label><select id="studentEtekafHistory" name="studentEtekafHistory"><option value="">انتخاب کنید</option><option>اولین بار</option><option>بیش از یک بار</option></select></div>
             <div class="field full"><label for="studentExecutiveExperience">در صورت حضور قبلی، در کدام بخش اجرایی فعالیت داشته‌اید؟</label><textarea id="studentExecutiveExperience" name="studentExecutiveExperience" maxlength="500" placeholder="نام بخش یا نوع فعالیت خود را بنویسید؛ در صورت نداشتن سابقه خالی بگذارید."></textarea></div>
@@ -594,7 +594,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
           <div class="form-grid" style="display:grid!important;gap:17px!important;">
             <div class="field full" style="grid-column:1/-1!important;">
               <label for="healthHasDisease">آیا دانش‌آموز بیماری یا سابقه پزشکی مهمی دارد؟</label>
-              <select id="healthHasDisease" name="healthHasDisease"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+              <select id="healthHasDisease" name="healthHasDisease" required><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
             </div>
             <div class="field full" id="healthDiseaseDetailsWrap" style="display:none;grid-column:1/-1!important;">
               <label for="healthDiseaseDetails">توضیحات بیماری</label>
@@ -603,7 +603,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 
             <div class="field full" style="grid-column:1/-1!important;">
               <label for="healthHasAllergy">آیا حساسیت دارویی یا غذایی دارد؟</label>
-              <select id="healthHasAllergy" name="healthHasAllergy"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+              <select id="healthHasAllergy" name="healthHasAllergy" required><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
             </div>
             <div class="field full" id="healthAllergyTypeWrap" style="display:none;grid-column:1/-1!important;">
               <label for="healthAllergyType">نوع حساسیت</label>
@@ -1501,10 +1501,34 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
   if(!clientReady()){status(n,'اتصال پایگاه داده آماده نیست.', 'error');return}
   const payload=collect(form);
   if(n===1){
-   if((payload.studentFullName||'').length<2){status(n,'نام و نام خانوادگی را وارد کنید.','error');$('studentFullName')?.focus();return}
-   if(!['هفتم','هشتم','نهم','دهم'].includes(payload.studentGrade)){status(n,'پایه تحصیلی را انتخاب کنید.','error');$('studentGrade')?.focus();return}
+   const requiredFields=[
+    ['studentFullName','نام و نام خانوادگی دانش‌آموز را وارد کنید.'],
+    ['studentFatherName','نام پدر را وارد کنید.'],
+    ['studentNationalCode','کد ملی را وارد کنید.'],
+    ['studentBirthDay','روز تولد را انتخاب کنید.'],
+    ['studentBirthMonth','ماه تولد را انتخاب کنید.'],
+    ['studentBirthYear','سال تولد را انتخاب کنید.'],
+    ['studentSchool','نام مدرسه را انتخاب کنید.'],
+    ['studentGrade','پایه تحصیلی را انتخاب کنید.'],
+    ['studentAddress','شهر و نشانی محل سکونت را وارد کنید.'],
+    ['studentMobile','شماره همراه دانش‌آموز را وارد کنید.']
+   ];
+   for(const [id,message] of requiredFields){
+    const field=$(id);
+    if(!field||!String(field.value||'').trim()){
+     status(n,message,'error');field?.focus();field?.scrollIntoView({behavior:'smooth',block:'center'});return;
+    }
+   }
    const school=payload.studentSchool==='دلخواه'?payload.studentSchoolCustom:payload.studentSchool;
-   if(!school||school.length<2){status(n,'نام مدرسه را انتخاب یا وارد کنید.','error');$('studentSchool')?.focus();return}
+   if(!school||school.trim().length<2){status(n,'نام مدرسه را انتخاب یا وارد کنید.','error');$('studentSchool')?.focus();return}
+  }
+  if(n===2){
+   for(const [id,message] of [['healthHasDisease','مشخص کنید دانش‌آموز بیماری یا سابقه پزشکی مهم دارد یا خیر.'],['healthHasAllergy','مشخص کنید دانش‌آموز حساسیت دارویی یا غذایی دارد یا خیر.']]){
+    const field=$(id);
+    if(!field||!String(field.value||'').trim()){
+     status(n,message,'error');field?.focus();field?.scrollIntoView({behavior:'smooth',block:'center'});return;
+    }
+   }
   }
   button.disabled=true;status(n,'در حال ذخیره امن اطلاعات...','');
   try{
