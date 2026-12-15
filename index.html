@@ -622,8 +622,8 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
-<div class="hero-mosque-panel" aria-label="نشان مسجد و هیئت محبان ثامن‌الائمه">
-<img class="hero-mosque-logo" src="./assets/mosque-logo.png" alt="لوگوی مسجد">
+<div class="hero-mosque-panel" id="heroMosquePanel" aria-label="نشان مسجد و هیئت محبان ثامن‌الائمه">
+<img class="hero-mosque-logo" id="heroMosqueLogo" src="./assets/mosque-logo.png" alt="لوگوی مسجد">
 <div class="hero-mosque-caption">هیئت محبان ثامن‌الائمه (ع)</div>
 </div>
 <div class="hero-center-content">
@@ -633,9 +633,9 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <div class="actions"><a class="btn outline" href="#mosque">آشنایی با محل برگزاری</a></div>
 <div class="stats"><div class="stat"><b>۷ تا ۱۰</b> پایه‌های تحصیلی</div><div class="stat"><b>پسرانه</b> گروه مخاطب</div><div class="stat"><b>آبادان</b> شهر برگزاری</div></div>
 <div class="actions"><a class="btn student-form-hero-link" href="#student-personal-info">تکمیل بخش اول ثبت‌نام</a></div>
-<div class="hero-center-emblem" aria-label="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><img src="./assets/sepah-logo.png" alt="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><span>پایگاه مقاومت بسیج شهید محمود سرخیلی</span></div>
+<div class="hero-center-emblem" id="heroCenterEmblem" aria-label="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><img id="heroBasijLogo" src="./assets/sepah-logo.png" alt="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><span>پایگاه مقاومت بسیج شهید محمود سرخیلی</span></div>
 </div>
-<div class="hero-visual" aria-label="قاب تصویر سردار شهید محمود سرخیلی">
+<div class="hero-visual" id="heroVisual" aria-label="قاب تصویر سردار شهید محمود سرخیلی">
 <div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
 <div class="hero-image-caption">سردار شهید محمود سرخیلی</div>
 </div>
@@ -1833,6 +1833,10 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 
 <script>
 (async()=>{const frame=document.getElementById('heroImageFrame');if(!frame)return;try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)return;const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);const {data,error}=await client.storage.from('site-gallery').list('hero-frame',{limit:10});if(error)throw error;const file=(data||[]).find(x=>x.name==='cover');if(!file)return;const img=document.createElement('img');img.src=client.storage.from('site-gallery').getPublicUrl('hero-frame/cover').data.publicUrl+'?v='+Date.now();img.alt='تصویر اعتکاف دانش‌آموزی';img.loading='eager';img.decoding='async';frame.replaceChildren(img);}catch(e){console.warn('Hero image unavailable:',e);}})();
+</script>
+
+<script id="hero-layout-public-runtime">
+(async()=>{try{if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)return;const c=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY),url=c.storage.from('site-gallery').getPublicUrl('layout-control/config.json').data.publicUrl,res=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!res.ok)return;const cfg=await res.json();for(const [key,id] of [['mosque','heroMosquePanel'],['center','heroCenterEmblem'],['frame','heroVisual']]){const el=document.getElementById(id),v=cfg.areas?.[key];if(el&&v){const x=Math.max(-60,Math.min(60,Number(v.x)||0)),y=Math.max(-50,Math.min(50,Number(v.y)||0)),scale=Math.max(70,Math.min(140,Number(v.scale)||100));el.style.transform='translate('+x+'px,'+y+'px) scale('+(scale/100)+')';el.style.transformOrigin='center center';}}for(const [key,id] of [['mosque','heroMosqueLogo'],['basij','heroBasijLogo']]){const img=document.getElementById(id),asset=cfg.logos?.[key]?.url;if(img&&asset)img.src=asset+'?v='+encodeURIComponent(cfg.updated_at||'1');}}catch(e){console.warn('Hero layout settings unavailable:',e);}})();
 </script>
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}
