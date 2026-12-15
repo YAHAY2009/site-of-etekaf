@@ -561,14 +561,14 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
             <div class="field"><label for="studentSchool">نام مدرسه</label><select id="studentSchool" name="studentSchool" required><option value="">انتخاب مدرسه</option><option value="مدرسه پویش">مدرسه پویش</option><option value="مدرسه شهدای آموزش و پرورش">مدرسه شهدای آموزش و پرورش</option><option value="مدرسه صدرا">مدرسه صدرا</option><option value="مدرسه ابن سینا">مدرسه ابن سینا</option><option value="دلخواه">مدرسه دلخواه</option></select><input id="studentSchoolCustom" name="studentSchoolCustom" type="text" maxlength="120" placeholder="نام مدرسه را وارد کنید" style="display:none;margin-top:9px" aria-label="نام مدرسه دلخواه"></div>
             <div class="field"><label for="studentGrade">پایه تحصیلی</label><select id="studentGrade" name="studentGrade" required><option value="">انتخاب پایه</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option></select></div>
             <div class="field" id="studentFieldWrap" style="display:none!important"><label for="studentField">رشته تحصیلی</label><input id="studentField" name="studentField" type="text" maxlength="100" placeholder="رشته تحصیلی پایه دهم"></div>
-            <div class="field"><label for="studentCurrentAverage">آخرین معدل درسی در سال تحصیلی جدید</label><input id="studentCurrentAverage" name="studentCurrentAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۹٫۵۰"></div>
-            <div class="field"><label for="studentPreviousAverage">آخرین معدل درسی در سال تحصیلی گذشته</label><input id="studentPreviousAverage" name="studentPreviousAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۸٫۷۵"></div>
+            <div class="field"><label for="studentCurrentAverage">آخرین معدل درسی در سال تحصیلی جدید</label><input id="studentCurrentAverage" name="studentCurrentAverage" type="number" required min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۹٫۵۰"></div>
+            <div class="field"><label for="studentPreviousAverage">آخرین معدل درسی در سال تحصیلی گذشته</label><input id="studentPreviousAverage" name="studentPreviousAverage" type="number" required min="0" max="20" step="0.01" inputmode="decimal" placeholder="مثلاً ۱۸٫۷۵"></div>
             
             
             <div class="field full" style="grid-column:1/-1!important;"><label for="studentAddress">شهر و نشانی محل سکونت</label><textarea id="studentAddress" name="studentAddress" required maxlength="500" placeholder="شهر، منطقه و نشانی محل سکونت"></textarea></div>
             <div class="field"><label for="studentMobile">شماره همراه مجازی دانش‌آموز</label><input id="studentMobile" name="studentMobile" type="tel" required inputmode="tel" placeholder="09xxxxxxxxx" maxlength="15"></div>
             
-            <div class="field"><label for="studentEtekafHistory">سابقه شرکت در اعتکاف</label><select id="studentEtekafHistory" name="studentEtekafHistory"><option value="">انتخاب کنید</option><option>اولین بار</option><option>بیش از یک بار</option></select></div>
+            <div class="field"><label for="studentEtekafHistory">سابقه شرکت در اعتکاف</label><select id="studentEtekafHistory" name="studentEtekafHistory" required><option value="">انتخاب کنید</option><option>اولین بار</option><option>بیش از یک بار</option></select></div>
             <div class="field full"><label for="studentExecutiveExperience">در صورت حضور قبلی، در کدام بخش اجرایی فعالیت داشته‌اید؟</label><textarea id="studentExecutiveExperience" name="studentExecutiveExperience" maxlength="500" placeholder="نام بخش یا نوع فعالیت خود را بنویسید؛ در صورت نداشتن سابقه خالی بگذارید."></textarea></div>
           </div>
           <p class="privacy">پس از تکمیل اطلاعات، دکمه زیر را بزنید. پرونده شما ایجاد می‌شود و اطلاعات این بخش در سامانه ذخیره خواهد شد.</p>
@@ -612,7 +612,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 
             <div class="field full" style="grid-column:1/-1!important;">
               <label for="healthTakesMedication">آیا داروی خاصی مصرف می‌کند؟</label>
-              <select id="healthTakesMedication" name="healthTakesMedication"><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
+              <select id="healthTakesMedication" name="healthTakesMedication" required><option value="">انتخاب کنید</option><option value="بله">بله</option><option value="خیر">خیر</option></select>
             </div>
             <div class="field full" id="healthMedicationDetailsWrap" style="display:none;grid-column:1/-1!important;">
               <label for="healthMedicationDetails">نام دارو و نحوه مصرف</label>
@@ -1509,8 +1509,11 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
     ['studentBirthYear','سال تولد را انتخاب کنید.'],
     ['studentSchool','نام مدرسه را انتخاب کنید.'],
     ['studentGrade','پایه تحصیلی را انتخاب کنید.'],
+    ['studentCurrentAverage','معدل درسی سال تحصیلی جدید را وارد کنید.'],
+    ['studentPreviousAverage','معدل درسی سال تحصیلی گذشته را وارد کنید.'],
     ['studentAddress','شهر و نشانی محل سکونت را وارد کنید.'],
-    ['studentMobile','شماره همراه دانش‌آموز را وارد کنید.']
+    ['studentMobile','شماره همراه دانش‌آموز را وارد کنید.'],
+    ['studentEtekafHistory','سابقه شرکت در اعتکاف را انتخاب کنید.']
    ];
    for(const [id,message] of requiredFields){
     const field=$(id);
@@ -1522,7 +1525,7 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
    if(!school||school.trim().length<2){status(n,'نام مدرسه را انتخاب یا وارد کنید.','error');$('studentSchool')?.focus();return}
   }
   if(n===2){
-   for(const [id,message] of [['healthHasDisease','مشخص کنید دانش‌آموز بیماری یا سابقه پزشکی مهم دارد یا خیر.'],['healthHasAllergy','مشخص کنید دانش‌آموز حساسیت دارویی یا غذایی دارد یا خیر.']]){
+   for(const [id,message] of [['healthHasDisease','مشخص کنید دانش‌آموز بیماری یا سابقه پزشکی مهم دارد یا خیر.'],['healthHasAllergy','مشخص کنید دانش‌آموز حساسیت دارویی یا غذایی دارد یا خیر.'],['healthTakesMedication','مشخص کنید دانش‌آموز داروی خاصی مصرف می‌کند یا خیر.']]){
     const field=$(id);
     if(!field||!String(field.value||'').trim()){
      status(n,message,'error');field?.focus();field?.scrollIntoView({behavior:'smooth',block:'center'});return;
