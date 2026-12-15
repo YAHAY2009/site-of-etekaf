@@ -225,29 +225,16 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 </div>
 
 <div class="panel admin-section" id="heroFrameManager"><div class="section-kicker">تصویر صفحه اصلی</div><h2>مدیریت قاب عکس بالای صفحه</h2><p class="muted">از این قسمت یک عکس انتخاب و منتشر کن. تصویر در قاب سمت چپ عنوان اصلی سایت نمایش داده می‌شود و با بارگذاری عکس جدید جایگزین خواهد شد.</p><form id="heroFrameUploadForm"><label for="heroFrameFile">انتخاب عکس (JPG، PNG یا WEBP؛ حداکثر ۸ مگابایت)</label><input id="heroFrameFile" type="file" accept="image/jpeg,image/png,image/webp" required><div id="heroFramePreview" style="margin-top:12px;max-width:220px"></div><button id="heroFrameUploadButton" type="submit">بارگذاری و نمایش در صفحه اصلی</button></form><button id="heroFrameDeleteButton" class="danger" type="button">حذف عکس قاب</button><div id="heroFrameStatus" class="status" role="status"></div></div>
-<div class="panel admin-section" id="heroLayoutManager">
-<div class="section-kicker">ویرایش آسان صفحه اصلی</div><h2>ویرایشگر لمسی صفحه اصلی</h2>
-<p class="muted">در پیش‌نمایش، بخش موردنظر را با انگشت بکش تا جابه‌جا شود. برای تغییر اندازه از دکمه‌های بزرگ‌تر و کوچک‌تر استفاده کن. برای تغییر نوشته، روی نوشته بزن و متن جدید را وارد کن.</p>
-<div style="border:1px solid #dce8df;border-radius:16px;overflow:hidden;background:#073f38">
-<div style="padding:9px 12px;color:#fff;font-size:12px">پیش‌نمایش زنده صفحه اصلی · لمس و کشیدن برای جابه‌جایی</div>
-<iframe id="heroEditorPreview" title="پیش‌نمایش قابل ویرایش صفحه اصلی" src="./?editorPreview=1" style="display:block;width:100%;height:520px;border:0;background:#fff"></iframe>
-</div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
-<button id="editorSmaller" class="secondary" type="button">− کوچک‌تر</button><button id="editorBigger" class="secondary" type="button">＋ بزرگ‌تر</button><button id="editorReset" class="secondary" type="button">بازگشت به حالت اولیه</button>
-</div>
-<div style="margin-top:14px;padding:14px;border:1px solid #e1e9e2;border-radius:14px;background:#f8fbf8">
-<b>ویرایش نوشته انتخاب‌شده</b><p id="editorSelectionHint" class="muted">برای انتخاب نوشته، روی آن در پیش‌نمایش بزن.</p>
-<textarea id="editorTextValue" rows="3" maxlength="1200" placeholder="متن انتخاب‌شده..." style="width:100%;margin-top:8px"></textarea>
-<button id="editorApplyText" type="button">اعمال متن در پیش‌نمایش</button>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="saveHeroLayout" type="button">ذخیره و انتشار تغییرات</button></div>
-<div id="heroLayoutStatus" class="status" role="status"></div>
-<div style="margin-top:16px;padding:14px;border:1px solid #e1e9e2;border-radius:14px;background:#f8fbf8">
-<b>تعویض آرم‌ها</b><p class="muted">برای بارگذاری لوگوی جدید، تصویر را انتخاب کن.</p>
-<form id="mosqueLogoUploadForm"><label for="mosqueLogoFile">آرم مسجد و هیئت</label><input id="mosqueLogoFile" type="file" accept="image/jpeg,image/png,image/webp" required><button id="uploadMosqueLogo" type="submit">بارگذاری آرم مسجد</button></form>
-<form id="basijLogoUploadForm" style="margin-top:12px"><label for="basijLogoFile">آرم پایگاه مقاومت بسیج</label><input id="basijLogoFile" type="file" accept="image/jpeg,image/png,image/webp" required><button id="uploadBasijLogo" type="submit">بارگذاری آرم پایگاه</button></form>
-<div id="heroLogoStatus" class="status" role="status"></div>
-</div></div>
+<div class="panel admin-section" id="heroLayoutManager"><div class="section-kicker">شخصی‌سازی صفحه اصلی</div><h2>تنظیم اندازه، جایگاه و لوگوهای صفحه اصلی</h2><p class="muted">تغییرات پس از ذخیره برای همه بازدیدکنندگان سایت اعمال می‌شود. متن اطلاعیه و نوشته‌های سایت از این بخش ویرایش نمی‌شوند.</p>
+<div class="panel" style="padding:14px;margin:12px 0;background:#f8fbf8"><h3>تنظیم جایگاه و اندازه بخش‌ها</h3><p class="muted">جابجایی افقی و عمودی برحسب پیکسل است؛ اندازه از ۷۰ تا ۱۴۰ درصد.</p>
+<div id="heroLayoutControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+<div class="panel" style="padding:12px;margin:0"><b>بخش راست: آرم مسجد</b><label>جابجایی افقی <output id="mosque-x-value">۰</output></label><input type="range" min="-60" max="60" value="0" data-area="mosque" data-prop="x"><label>جابجایی عمودی <output id="mosque-y-value">۰</output></label><input type="range" min="-50" max="50" value="0" data-area="mosque" data-prop="y"><label>اندازه <output id="mosque-scale-value">۱۰۰٪</output></label><input type="range" min="70" max="140" value="100" data-area="mosque" data-prop="scale"></div>
+<div class="panel" style="padding:12px;margin:0"><b>بخش وسط: متن‌ها و آرم پایگاه</b><label>جابجایی افقی <output id="center-x-value">۰</output></label><input type="range" min="-60" max="60" value="0" data-area="center" data-prop="x"><label>جابجایی عمودی <output id="center-y-value">۰</output></label><input type="range" min="-50" max="50" value="0" data-area="center" data-prop="y"><label>اندازه <output id="center-scale-value">۱۰۰٪</output></label><input type="range" min="70" max="140" value="100" data-area="center" data-prop="scale"></div>
+<div class="panel" style="padding:12px;margin:0"><b>بخش چپ: قاب عکس شهید</b><label>جابجایی افقی <output id="frame-x-value">۰</output></label><input type="range" min="-60" max="60" value="0" data-area="frame" data-prop="x"><label>جابجایی عمودی <output id="frame-y-value">۰</output></label><input type="range" min="-50" max="50" value="0" data-area="frame" data-prop="y"><label>اندازه <output id="frame-scale-value">۱۰۰٪</output></label><input type="range" min="70" max="140" value="100" data-area="frame" data-prop="scale"></div>
+</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="saveHeroLayout" type="button">ذخیره و انتشار چیدمان</button><button id="resetHeroLayout" class="secondary" type="button">بازگشت به حالت اولیه</button></div><div id="heroLayoutStatus" class="status" role="status"></div></div>
+<div class="panel" style="padding:14px;margin:12px 0;background:#f8fbf8"><h3>بارگذاری و تعویض آرم‌ها</h3><p class="muted">تصویر هر آرم را جداگانه انتخاب کن؛ JPG، PNG یا WEBP تا ۸ مگابایت.</p>
+<form id="mosqueLogoUploadForm"><label for="mosqueLogoFile">آرم مسجد و هیئت (بخش راست)</label><input id="mosqueLogoFile" type="file" accept="image/jpeg,image/png,image/webp" required><div id="mosqueLogoPreview" style="max-width:130px;margin:8px 0"></div><button id="uploadMosqueLogo" type="submit">بارگذاری آرم مسجد</button></form><hr style="margin:16px 0;border:0;border-top:1px solid #dce8df">
+<form id="basijLogoUploadForm"><label for="basijLogoFile">آرم پایگاه مقاومت بسیج (بخش وسط)</label><input id="basijLogoFile" type="file" accept="image/jpeg,image/png,image/webp" required><div id="basijLogoPreview" style="max-width:130px;margin:8px 0"></div><button id="uploadBasijLogo" type="submit">بارگذاری آرم پایگاه</button></form><div id="heroLogoStatus" class="status" role="status"></div></div></div>
 
 <div class="panel admin-section" id="galleryAdminPanel"><div class="section-kicker">رسانه و خاطرات</div><h2>مدیریت گالری تصاویر سایت</h2><p class="muted">فقط مدیر واردشده می‌تواند تصویر اضافه یا حذف کند. تصاویر منتشرشده در صفحه اصلی برای همه قابل مشاهده‌اند.</p><form id="galleryUploadForm"><label for="galleryFiles">انتخاب تصاویر (JPG، PNG یا WEBP؛ هر تصویر حداکثر ۸ مگابایت)</label><input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><button id="galleryUploadButton" type="submit">بارگذاری و انتشار تصاویر</button></form><div id="galleryAdminStatus" class="status" role="status"></div><div id="galleryAdminList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px"></div></div>
 </section>
@@ -489,48 +476,22 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 
 <script id="hero-layout-admin-controls">
 (()=>{
- const $=id=>document.getElementById(id),root=$('heroLayoutManager'),frame=$('heroEditorPreview');if(!root||!frame)return;
+ const $=id=>document.getElementById(id),root=$('heroLayoutManager');if(!root)return;
  if(!window.supabase||!window.ETEKAF_SUPABASE_URL||!window.ETEKAF_SUPABASE_ANON_KEY)return;
- const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY),bucket=()=>client.storage.from('site-gallery');
- const defaults=()=>({mosque:{x:0,y:0,scale:100},center:{x:0,y:0,scale:100},frame:{x:0,y:0,scale:100},logos:{},texts:{}});
- let state=defaults(),selectedArea='center',selectedTextKey=null,doc=null,drag=null;
- const selectors={
-  'mosque-caption':'.hero-mosque-caption',
-  'main-pill':'.hero-center-content .pill',
-  'main-title':'.hero-center-content h1',
-  'registration-notice':'.hero-center-content .registration-notice',
-  'mosque-caption-text':'.hero-mosque-caption',
-  'basij-caption':'.hero-center-emblem span',
-  'frame-caption':'.hero-image-caption',
-  'first-button':'.hero-center-content .actions .btn'
- };
- const areaSelectors={mosque:'#heroMosquePanel',center:'.hero-center-content',frame:'#heroVisual'};
- const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
- function areaElement(area){return doc?.querySelector(areaSelectors[area]);}
- function applyArea(area){const el=areaElement(area),v=state[area];if(el&&v)el.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+(v.scale/100)+')';}
- function applyTexts(){if(!doc)return;for(const [key,value] of Object.entries(state.texts||{})){const el=doc.querySelector(selectors[key]);if(el)el.textContent=value;}}
- function status(t){$('heroLayoutStatus').textContent=t;}
- function updateHint(){ $('editorSelectionHint').textContent=selectedTextKey?'متن انتخاب‌شده: '+selectedTextKey:'برای انتخاب نوشته، روی آن در پیش‌نمایش بزن.';}
- async function loadConfig(){try{const u=bucket().getPublicUrl('layout-control/config.json').data.publicUrl,r=await fetch(u+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();for(const a of ['mosque','center','frame'])if(d.areas?.[a])state[a]={...state[a],...d.areas[a]};state.logos=d.logos||{};state.texts=d.texts||{};}}catch(e){console.warn(e);} }
- async function writeConfig(){const b=bucket(),payload={version:2,areas:{mosque:state.mosque,center:state.center,frame:state.frame},logos:state.logos,texts:state.texts,updated_at:new Date().toISOString()};const {error:rm}=await b.remove(['layout-control/config.json']);if(rm)throw rm;const {error}=await b.upload('layout-control/config.json',new Blob([JSON.stringify(payload)],{type:'application/json'}),{contentType:'application/json',upsert:false,cacheControl:'0'});if(error)throw error;}
- function setSelection(el){const pair=Object.entries(selectors).find(([,sel])=>{try{return !!el.closest(sel);}catch(e){return false;}});if(!pair)return;selectedTextKey=pair[0];const target=doc.querySelector(pair[1]);$('editorTextValue').value=state.texts[selectedTextKey]??target.textContent.trim();updateHint();}
- function setupFrame(){try{doc=frame.contentDocument;if(!doc||!doc.querySelector('.hero'))return;doc.querySelectorAll('img').forEach(x=>{x.draggable=false;});for(const [key,sel] of Object.entries(selectors)){const el=doc.querySelector(sel);if(el){el.dataset.editorTextKey=key;el.style.cursor='text';}}
-  const style=doc.createElement('style');style.textContent='.hero-mosque-panel,.hero-center-content,.hero-visual{outline:1px dashed #f3d37b;outline-offset:3px;touch-action:none;cursor:grab}.hero-mosque-panel:active,.hero-center-content:active,.hero-visual:active{cursor:grabbing} [data-editor-text-key]{outline:1px dotted #ffe08a;outline-offset:2px;cursor:text!important}';doc.head.append(style);
-  for(const a of ['mosque','center','frame'])applyArea(a);applyTexts();
-  doc.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-editor-text-key]');if(t){selectedTextKey=t.dataset.editorTextKey;$('editorTextValue').value=state.texts[selectedTextKey]??t.textContent.trim();updateHint();return;}const area=e.target.closest('#heroMosquePanel,.hero-center-content,#heroVisual');if(!area)return;selectedArea=area.id==='heroMosquePanel'?'mosque':area.id==='heroVisual'?'frame':'center';drag={x:e.clientX,y:e.clientY,baseX:state[selectedArea].x,baseY:state[selectedArea].y};e.preventDefault();});
-  doc.addEventListener('pointermove',e=>{if(!drag)return;const scale=frame.clientWidth/(doc.documentElement.clientWidth||frame.clientWidth);state[selectedArea].x=Math.max(-260,Math.min(260,Math.round(drag.baseX+(e.clientX-drag.x)*scale)));state[selectedArea].y=Math.max(-180,Math.min(180,Math.round(drag.baseY+(e.clientY-drag.y)*scale)));applyArea(selectedArea);});
-  const stop=()=>drag=null;doc.addEventListener('pointerup',stop);doc.addEventListener('pointercancel',stop);
- }catch(e){status('پیش‌نمایش بارگذاری نشد؛ صفحه را تازه‌سازی کن.');console.error(e);}}
- frame.addEventListener('load',async()=>{await loadConfig();setupFrame();}); 
- $('editorBigger').addEventListener('click',()=>{state[selectedArea].scale=Math.min(160,state[selectedArea].scale+5);applyArea(selectedArea);});
- $('editorSmaller').addEventListener('click',()=>{state[selectedArea].scale=Math.max(50,state[selectedArea].scale-5);applyArea(selectedArea);});
- $('editorReset').addEventListener('click',()=>{const logos=state.logos,texts=state.texts;state=defaults();state.logos=logos;state.texts=texts;for(const a of ['mosque','center','frame'])applyArea(a);applyTexts();status('پیش‌نمایش به حالت اولیه برگشت. برای انتشار، ذخیره را بزن.');});
- $('editorApplyText').addEventListener('click',()=>{if(!selectedTextKey){status('ابتدا یک نوشته را در پیش‌نمایش انتخاب کن.');return;}state.texts[selectedTextKey]=$('editorTextValue').value;applyTexts();status('متن در پیش‌نمایش تغییر کرد؛ برای انتشار ذخیره را بزن.');});
- $('saveHeroLayout').addEventListener('click',async()=>{const b=$('saveHeroLayout');b.disabled=true;status('در حال ذخیره و انتشار...');try{await writeConfig();status('تغییرات ذخیره شد. اگر سایت را تازه‌سازی کنی، برای همه نمایش داده می‌شود.');}catch(e){console.error(e);status('ذخیره ناموفق بود: '+(e.message||'دسترسی فضای ذخیره‌سازی را بررسی کن.'));}finally{b.disabled=false;}});
- function previewLogo(which,url){const box=$(which+'LogoPreview');if(box){const img=document.createElement('img');img.src=url;img.style.cssText='max-width:120px;max-height:90px;object-fit:contain';box.replaceChildren(img);}}
- async function uploadLogo(which){const file=$(which+'LogoFile').files?.[0];if(!file)return;const btn=$(which==='mosque'?'uploadMosqueLogo':'uploadBasijLogo');if(file.size>8388608||!['image/jpeg','image/png','image/webp'].includes(file.type)){status('فقط JPG، PNG یا WEBP تا ۸ مگابایت مجاز است.');return;}btn.disabled=true;$('heroLogoStatus').textContent='در حال بارگذاری...';try{const b=bucket(),ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path='layout-control/'+which+'-logo-'+Date.now()+'.'+ext;const {error}=await b.upload(path,file,{contentType:file.type,upsert:false,cacheControl:'0'});if(error)throw error;const old=state.logos[which]?.path;state.logos[which]={path,url:b.getPublicUrl(path).data.publicUrl};await writeConfig();if(old)await b.remove([old]);previewLogo(which,state.logos[which].url+'?v='+Date.now());$(which+'LogoFile').value='';$('heroLogoStatus').textContent='آرم جدید منتشر شد.';}catch(e){console.error(e);$('heroLogoStatus').textContent='بارگذاری ناموفق بود: '+(e.message||'مجوز ذخیره‌سازی را بررسی کن.');}finally{btn.disabled=false;}}
- $('mosqueLogoUploadForm').addEventListener('submit',e=>{e.preventDefault();uploadLogo('mosque');});$('basijLogoUploadForm').addEventListener('submit',e=>{e.preventDefault();uploadLogo('basij');});
- if(frame.contentDocument?.readyState==='complete')frame.dispatchEvent(new Event('load'));
+ const client=window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
+ const bucket=()=>client.storage.from('site-gallery');
+ const defaults=()=>({mosque:{x:0,y:0,scale:100},center:{x:0,y:0,scale:100},frame:{x:0,y:0,scale:100},logos:{}});
+ let state=defaults();const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+ function showValues(){root.querySelectorAll('input[type="range"][data-area]').forEach(el=>{const v=state[el.dataset.area][el.dataset.prop],out=$(el.dataset.area+'-'+el.dataset.prop+'-value');el.value=v;if(out)out.textContent=el.dataset.prop==='scale'?fa(v)+'٪':fa(v)+' px';});}
+ function applyPreview(){for(const area of ['mosque','center','frame']){const el=$(area==='mosque'?'heroMosquePanel':area==='center'?'heroCenterEmblem':'heroVisual');if(el){const v=state[area];el.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+(v.scale/100)+')';el.style.transformOrigin='center center';}}}
+ function previewLogo(which,url){const box=$(which==='mosque'?'mosqueLogoPreview':'basijLogoPreview');if(!box)return;const img=document.createElement('img');img.src=url;img.alt='پیش‌نمایش آرم';img.style.cssText='max-width:100%;max-height:110px;object-fit:contain';box.replaceChildren(img);}
+ async function loadConfig(){try{const url=bucket().getPublicUrl('layout-control/config.json').data.publicUrl,res=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!res.ok)return;const data=await res.json();for(const area of ['mosque','center','frame'])if(data.areas?.[area])state[area]={...state[area],...data.areas[area]};state.logos={...state.logos,...(data.logos||{})};showValues();applyPreview();if(state.logos.mosque?.url)previewLogo('mosque',state.logos.mosque.url);if(state.logos.basij?.url)previewLogo('basij',state.logos.basij.url);}catch(e){console.warn('Layout config not loaded',e);}}
+ async function writeConfig(){const b=bucket();const {error:rm}=await b.remove(['layout-control/config.json']);if(rm)throw rm;const payload={version:1,areas:{mosque:state.mosque,center:state.center,frame:state.frame},logos:state.logos,updated_at:new Date().toISOString()};const {error}=await b.upload('layout-control/config.json',new Blob([JSON.stringify(payload)],{type:'application/json'}),{contentType:'application/json',upsert:false,cacheControl:'0'});if(error)throw error;}
+ root.querySelectorAll('input[type="range"][data-area]').forEach(el=>el.addEventListener('input',()=>{state[el.dataset.area][el.dataset.prop]=Number(el.value);showValues();applyPreview();}));
+ $('resetHeroLayout').addEventListener('click',()=>{const logos=state.logos;state=defaults();state.logos=logos;showValues();applyPreview();$('heroLayoutStatus').textContent='پیش‌نمایش به حالت اولیه برگشت؛ برای انتشار، ذخیره را بزن.';});
+ $('saveHeroLayout').addEventListener('click',async()=>{const btn=$('saveHeroLayout');btn.disabled=true;$('heroLayoutStatus').textContent='در حال ذخیره...';try{await writeConfig();$('heroLayoutStatus').textContent='چیدمان ذخیره و برای همه بازدیدکنندگان منتشر شد.';}catch(e){console.error(e);$('heroLayoutStatus').textContent='ذخیره ناموفق بود: '+(e.message||'دسترسی فضای ذخیره‌سازی را بررسی کن.');}finally{btn.disabled=false;}});
+ async function uploadLogo(which){const file=$(which+'LogoFile').files?.[0];if(!file)return;const btn=$(which==='mosque'?'uploadMosqueLogo':'uploadBasijLogo');if(file.size>8388608||!['image/jpeg','image/png','image/webp'].includes(file.type)){$('heroLogoStatus').textContent='فقط JPG، PNG یا WEBP تا ۸ مگابایت مجاز است.';return;}btn.disabled=true;$('heroLogoStatus').textContent='در حال بارگذاری آرم...';try{const b=bucket(),old=state.logos[which]?.path;if(old){const {error}=await b.remove([old]);if(error)throw error;}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path='layout-control/'+which+'-logo.'+ext;const {error}=await b.upload(path,file,{contentType:file.type,upsert:false,cacheControl:'0'});if(error)throw error;state.logos[which]={path,url:b.getPublicUrl(path).data.publicUrl};previewLogo(which,state.logos[which].url+'?v='+Date.now());await writeConfig();$(which+'LogoFile').value='';$('heroLogoStatus').textContent='آرم بارگذاری و منتشر شد.';}catch(e){console.error(e);$('heroLogoStatus').textContent='بارگذاری ناموفق بود: '+(e.message||'دسترسی مخزن را بررسی کن.');}finally{btn.disabled=false;}}
+ $('mosqueLogoUploadForm').addEventListener('submit',e=>{e.preventDefault();uploadLogo('mosque');});$('basijLogoUploadForm').addEventListener('submit',e=>{e.preventDefault();uploadLogo('basij');});loadConfig();
 })();
 </script>
 </body></html>
