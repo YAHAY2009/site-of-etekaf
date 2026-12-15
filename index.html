@@ -425,6 +425,9 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 /* قاب عکس قابل مدیریت در سمت چپ بخش آغازین */
 .hero-image-frame{position:absolute;left:0;top:-55px;width:clamp(135px,27vw,220px);height:clamp(150px,31vw,250px);border:2px solid #e8cf8b;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#ffffff12,#001f1b55);box-shadow:0 12px 32px #001c1838;display:flex;align-items:center;justify-content:center;z-index:2}
 .hero-image-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.hero-image-caption{position:absolute;left:0;top:calc(-55px + clamp(150px,31vw,250px) + 8px);width:clamp(135px,27vw,220px);padding:7px 5px;border:1px solid #e8cf8b;border-radius:10px;background:#064638;color:#fff4cf;text-align:center;font-size:clamp(12px,1.5vw,16px);font-weight:1000;line-height:1.55;box-shadow:0 6px 16px #001c1838;z-index:4}
+@media(max-width:760px){.hero-image-caption{top:calc(-55px + clamp(150px,40vw,205px) + 8px);width:clamp(120px,33vw,170px);font-size:clamp(11px,3vw,14px)}}
+@media(max-width:390px){.hero-image-caption{top:98px;width:118px;font-size:11px;padding:6px 3px}}
 .hero-image-placeholder{color:#d8e9df;text-align:center;padding:12px;font-size:13px;font-weight:800}
 @media(max-width:760px){.hero-image-frame{top:-55px;width:clamp(120px,33vw,170px);height:clamp(150px,40vw,205px);left:0;border-radius:15px}.hero-inner{min-height:0}.hero .pill,.hero h1,.hero p,.hero .actions,.hero .stats{position:relative;z-index:3}}
 @media(max-width:390px){.hero-image-frame{width:118px;height:145px;top:-55px}}
@@ -541,6 +544,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
 <div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
+<div class="hero-image-caption">سردار شهید محمود سرخیلی</div>
 <div class="pill">✧ ویژه نوجوانان پسر · پایه هفتم تا دهم</div>
 <h1>چند روز برای <span>خودت، دلت و خدا</span></h1>
 <p class="registration-notice"><strong>📢 اطلاعیه مهم ثبت‌نام</strong><span>قابل توجه <span class="no-break">ثبت‌نام</span> کنندگان عزیز و گرامی؛<br>مرحله اول <span class="no-break">ثبت‌نام</span> به صورت حضوری می‌باشد و بعد از <span class="no-break">ثبت‌نام</span> حضوری، پیامک تأییدیه <span class="no-break">ثبت‌نام</span> خدمت شما ارسال می‌گردد. لذا بعد از دریافت پیامک تأییدیه، در سامانه <span class="no-break">ثبت‌نام</span> مسجد ثامن‌الائمه <span class="no-break">ثبت‌نام</span> کرده و هزینه را پرداخت نمایید.</span></p>
