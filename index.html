@@ -1771,3 +1771,13 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 @media(max-width:390px){.hero-inner > .pill{margin-top:140px!important}}
 .hero-image-caption{white-space:normal;overflow-wrap:anywhere}
 </style>
+
+<style id="center-hero-photo-and-caption">
+/* فقط قاب عکس و عنوان آن در مرکز افقی صفحه قرار می‌گیرند. */
+.hero-image-frame{left:50%!important;transform:translateX(-50%)!important}
+.hero-image-caption{left:50%!important;transform:translateX(-50%)!important}
+@media(max-width:760px){
+  .hero-image-frame{left:50%!important;transform:translateX(-50%)!important}
+  .hero-image-caption{left:50%!important;transform:translateX(-50%)!important}
+}
+</style>
