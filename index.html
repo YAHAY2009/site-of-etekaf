@@ -1830,4 +1830,21 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 /* نمایش کامل عکس بدون بریدگی؛ نسبت تصویر اصلی حفظ می‌شود */
 .hero-image-frame img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;background:#082a25}
 </style>
+<style id="lower-photo-flower-caption-group">
+/* فقط قاب، گل‌ها و نوشته زیر آن کمی پایین‌تر می‌آیند؛ چیدمان سایر بخش‌ها ثابت می‌ماند. */
+.hero-image-frame{top:-37px!important}
+.hero-frame-flowers{top:-61px!important}
+.hero-image-caption{top:calc(-55px + clamp(150px,31vw,250px) + 30px)!important}
+@media(max-width:760px){
+ .hero-image-frame{top:-41px!important}
+ .hero-frame-flowers{top:-65px!important}
+ .hero-image-caption{top:calc(-55px + clamp(150px,40vw,205px) + 24px)!important}
+}
+@media(max-width:390px){
+ .hero-image-frame{top:-43px!important}
+ .hero-frame-flowers{top:-67px!important}
+ .hero-image-caption{top:114px!important}
+}
+</style>
+
 
