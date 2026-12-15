@@ -506,14 +506,15 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 <style id="hero-visual-layout-v2">
 /* چیدمان مستقل قاب و عنوان؛ بدون هم‌پوشانی با متن‌های معرفی */
 .hero-inner{
+ direction:ltr!important;
  display:grid!important;
  grid-template-columns:minmax(0,1fr) clamp(126px,19vw,178px)!important;
  column-gap:clamp(16px,3vw,34px)!important;
  row-gap:0!important;
  align-items:start!important;
 }
-.hero-inner>.hero-visual{grid-column:2!important;grid-row:1 / span 6!important;align-self:start!important;margin-top:-38px!important;width:100%!important;position:relative!important;z-index:4!important}
-.hero-inner>:not(.hero-visual){grid-column:1!important;min-width:0!important}
+.hero-inner>.hero-visual{grid-column:1!important;grid-row:1 / span 6!important;align-self:start!important;margin-top:-38px!important;width:100%!important;position:relative!important;z-index:4!important}
+.hero-inner>:not(.hero-visual){grid-column:2!important;min-width:0!important;direction:rtl!important;text-align:right!important}
 .hero-visual .hero-image-frame{
  position:relative!important;inset:auto!important;
  width:100%!important;height:clamp(138px,17vw,174px)!important;
@@ -529,7 +530,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 }
 .hero-visual .hero-image-frame img{width:100%!important;height:100%!important;object-fit:contain!important}
 @media(max-width:760px){
- .hero-inner{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
+ .hero-inner{direction:rtl!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
  .hero-inner>.hero-visual{
   grid-column:1!important;grid-row:1!important;
   width:clamp(120px,34vw,158px)!important;
