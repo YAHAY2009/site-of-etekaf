@@ -424,10 +424,7 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 
 /* قاب عکس قابل مدیریت در سمت چپ بخش آغازین */
 .hero-image-frame{position:absolute;left:0;top:-55px;width:clamp(135px,27vw,220px);height:clamp(150px,31vw,250px);border:2px solid #e8cf8b;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#ffffff12,#001f1b55);box-shadow:0 12px 32px #001c1838;display:flex;align-items:center;justify-content:center;z-index:2}
-.hero-image-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
-.hero-image-caption{position:absolute;left:0;top:calc(-55px + clamp(150px,31vw,250px) + 8px);width:clamp(135px,27vw,220px);padding:7px 5px;border:1px solid #e8cf8b;border-radius:10px;background:#064638;color:#fff4cf;text-align:center;font-size:clamp(12px,1.5vw,16px);font-weight:1000;line-height:1.55;box-shadow:0 6px 16px #001c1838;z-index:4}
-@media(max-width:760px){.hero-image-caption{top:calc(-55px + clamp(150px,40vw,205px) + 8px);width:clamp(120px,33vw,170px);font-size:clamp(11px,3vw,14px)}}
-@media(max-width:390px){.hero-image-caption{top:98px;width:118px;font-size:11px;padding:6px 3px}}
+.hero-image-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-image-placeholder{color:#d8e9df;text-align:center;padding:12px;font-size:13px;font-weight:800}
 @media(max-width:760px){.hero-image-frame{top:-55px;width:clamp(120px,33vw,170px);height:clamp(150px,40vw,205px);left:0;border-radius:15px}.hero-inner{min-height:0}.hero .pill,.hero h1,.hero p,.hero .actions,.hero .stats{position:relative;z-index:3}}
 @media(max-width:390px){.hero-image-frame{width:118px;height:145px;top:-55px}}
@@ -502,90 +499,11 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 .registration-save-status.error{color:#b43c32}
 .registration-save-status.success{color:#16734c}
 </style>
-
-<style id="hero-visual-layout-v3">
-/* مستطیل آغازین در سه ستون مساوی: راست نشان مسجد، وسط متن‌ها، چپ قاب شهید */
-.hero-inner{
- direction:rtl!important;display:grid!important;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:clamp(10px,2vw,24px)!important;align-items:start!important;
- max-width:1120px!important;
-}
-.hero-mosque-panel{
- grid-column:1!important;grid-row:1!important;min-width:0!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:flex-start!important;text-align:center!important;
- padding:12px 8px!important;margin:0!important;
- border:1px solid #e8cf8b66!important;border-radius:16px!important;
- background:#ffffff0b!important;min-height:190px!important;
-}
-.hero-mosque-logo{
- display:block!important;width:min(100%,150px)!important;height:clamp(105px,15vw,160px)!important;
- object-fit:contain!important;background:transparent!important;
-}
-.hero-mosque-caption{
- display:block!important;color:#fff4cf!important;font-weight:900!important;
- font-size:clamp(11px,1.35vw,16px)!important;line-height:1.8!important;
- overflow-wrap:anywhere!important;margin-top:8px!important;
-}
-.hero-center-content{
- grid-column:2!important;grid-row:1!important;min-width:0!important;
- direction:rtl!important;text-align:right!important;
-}
-.hero-inner>.hero-visual{
- grid-column:3!important;grid-row:1!important;min-width:0!important;
- align-self:start!important;margin:0!important;width:100%!important;
- position:relative!important;z-index:4!important;
-}
-.hero-visual .hero-image-frame{
- position:relative!important;inset:auto!important;width:100%!important;
- height:clamp(138px,17vw,174px)!important;margin:0!important;
- border-radius:16px!important;
-}
-.hero-visual .hero-image-frame img{width:100%!important;height:100%!important;object-fit:contain!important}
-.hero-visual .hero-image-caption{
- position:relative!important;inset:auto!important;display:block!important;
- width:100%!important;margin:9px 0 0!important;padding:8px 6px!important;
- font-size:clamp(11px,1.35vw,15px)!important;line-height:1.7!important;
- white-space:normal!important;overflow-wrap:anywhere!important;z-index:1!important;
-}
-@media(max-width:760px){
- .hero-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
- .hero-mosque-panel{padding:7px 4px!important;min-height:145px!important}
- .hero-mosque-logo{height:clamp(76px,24vw,110px)!important}
- .hero-mosque-caption{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.6!important}
- .hero-inner>.hero-visual{width:100%!important;margin:0!important;justify-self:stretch!important}
- .hero-visual .hero-image-frame{height:clamp(100px,31vw,145px)!important}
- .hero-visual .hero-image-caption{font-size:clamp(9px,2.7vw,12px)!important;margin-top:6px!important;padding:5px 2px!important}
- .hero-center-content{font-size:clamp(10px,2.7vw,13px)!important;line-height:1.65!important}
- .hero-center-content .pill{font-size:9px!important;padding:4px 6px!important;white-space:normal!important}
- .hero-center-content h1{font-size:clamp(15px,4.2vw,22px)!important;line-height:1.6!important;margin:9px 0!important}
- .hero-center-content .registration-notice{font-size:10px!important;line-height:1.7!important;margin-bottom:10px!important}
- .hero-center-content .actions{gap:5px!important}
- .hero-center-content .btn{font-size:9px!important;padding:7px 5px!important;white-space:normal!important}
- .hero-center-content .stats{gap:4px!important;margin-top:9px!important}
- .hero-center-content .stat{font-size:8px!important;padding:4px!important}
- .hero-center-content .stat b{font-size:10px!important}
-}
-@media(max-width:390px){
- .hero-inner{gap:4px!important}
- .hero-mosque-panel{padding:5px 2px!important}
- .hero-mosque-caption,.hero-visual .hero-image-caption{font-size:9px!important}
- .hero-center-content .registration-notice{font-size:9px!important}
-}
-
-/* نشان پایگاه مقاومت بسیج در بخش میانی؛ بدون دست‌کاری متن‌های موجود */
-.hero-center-emblem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:12px auto 0;padding:8px;width:100%;text-align:center}
-.hero-center-emblem img{display:block;width:clamp(54px,7vw,82px);height:clamp(54px,7vw,82px);object-fit:contain}
-.hero-center-emblem span{color:#fff4cf;font-size:clamp(10px,1.1vw,13px);font-weight:900;line-height:1.6}
-@media(max-width:760px){.hero-center-emblem{margin-top:7px;padding:4px;gap:3px}.hero-center-emblem img{width:clamp(34px,10vw,52px);height:clamp(34px,10vw,52px)}.hero-center-emblem span{font-size:clamp(8px,2.1vw,10px)}}
-</style>
-
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="wrap nav">
-<div class="header-logos" aria-hidden="true"></div>
+<div class="header-logos" aria-label="نشان‌های مسجد و پایگاه مقاومت بسیج"><div class="header-logo-item"><img src="./assets/mosque-logo.png" alt="نشان مسجد ثامن‌الائمه"><span>مسجد و هیئت محبان ثامن الائمه (ع)</span></div><div class="header-logo-item"><img src="./assets/sepah-logo.png" alt="نشان سپاه پاسداران"><span>پایگاه مقاومت بسیج شهید محمود سرخیلی</span></div></div>
 <a class="brand" href="#home"><span>اعتکاف دانش‌آموزی</span></a>
 <div class="theme-picker">
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر رنگ سایت" aria-expanded="false" aria-controls="themeOptions">🎨 <span>رنگ</span></button>
@@ -622,23 +540,13 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
-<div class="hero-mosque-panel" aria-label="نشان مسجد و هیئت محبان ثامن‌الائمه">
-<img class="hero-mosque-logo" src="./assets/mosque-logo.png" alt="لوگوی مسجد">
-<div class="hero-mosque-caption">هیئت محبان ثامن‌الائمه (ع)</div>
-</div>
-<div class="hero-center-content">
+<div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
 <div class="pill">✧ ویژه نوجوانان پسر · پایه هفتم تا دهم</div>
 <h1>چند روز برای <span>خودت، دلت و خدا</span></h1>
 <p class="registration-notice"><strong>📢 اطلاعیه مهم ثبت‌نام</strong><span>قابل توجه <span class="no-break">ثبت‌نام</span> کنندگان عزیز و گرامی؛<br>مرحله اول <span class="no-break">ثبت‌نام</span> به صورت حضوری می‌باشد و بعد از <span class="no-break">ثبت‌نام</span> حضوری، پیامک تأییدیه <span class="no-break">ثبت‌نام</span> خدمت شما ارسال می‌گردد. لذا بعد از دریافت پیامک تأییدیه، در سامانه <span class="no-break">ثبت‌نام</span> مسجد ثامن‌الائمه <span class="no-break">ثبت‌نام</span> کرده و هزینه را پرداخت نمایید.</span></p>
 <div class="actions"><a class="btn outline" href="#mosque">آشنایی با محل برگزاری</a></div>
 <div class="stats"><div class="stat"><b>۷ تا ۱۰</b> پایه‌های تحصیلی</div><div class="stat"><b>پسرانه</b> گروه مخاطب</div><div class="stat"><b>آبادان</b> شهر برگزاری</div></div>
 <div class="actions"><a class="btn student-form-hero-link" href="#student-personal-info">تکمیل بخش اول ثبت‌نام</a></div>
-<div class="hero-center-emblem" aria-label="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><img src="./assets/sepah-logo.png" alt="آرم پایگاه مقاومت بسیج شهید محمود سرخیلی"><span>پایگاه مقاومت بسیج شهید محمود سرخیلی</span></div>
-</div>
-<div class="hero-visual" aria-label="قاب تصویر سردار شهید محمود سرخیلی">
-<div class="hero-image-frame" id="heroImageFrame" aria-label="قاب تصویر اعتکاف"><div class="hero-image-placeholder">قاب تصویر اعتکاف</div></div>
-<div class="hero-image-caption">سردار شهید محمود سرخیلی</div>
-</div>
 </div></section>
 <section class="form-section" id="student-personal-info" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;scroll-margin-top:100px!important;padding:42px 0!important;">
   <div class="wrap">
