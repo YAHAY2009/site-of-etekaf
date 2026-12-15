@@ -188,19 +188,12 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
 </section>
 <section id="dashboard" class="hidden">
 <nav class="admin-nav" aria-label="دسترسی سریع پنل">
- <a href="#supportMessagesPanel"><span>۰۱</span> پیام‌های پشتیبانی</a>
- <a href="#registrationsPanel"><span>۰۲</span> پیش‌ثبت‌نام‌ها</a>
+  <a href="#registrationsPanel"><span>۰۲</span> پیش‌ثبت‌نام‌ها</a>
  <a href="#registrationRecordsPanel"><span>۰۲</span> پرونده‌های سه‌بخشی</a>
  <a href="#paymentsPanel"><span>۰۳</span> رسیدهای پرداخت</a>
  <a href="#servantsManager"><span>۰۴</span> خادمان</a>
  <a href="#galleryAdminPanel"><span>۰۵</span> گالری تصاویر</a>
 </nav>
-<div class="panel admin-section" id="supportMessagesPanel">
- <div class="section-kicker">ارتباط مستقیم با بازدیدکنندگان</div>
- <div class="row"><div><h2>پیام‌های پشتیبانی سایت</h2><p class="muted">پیام‌های ارسال‌شده را ببین و پاسخ را ثبت کن؛ پاسخ در پنجره پشتیبانی همان بازدیدکننده نمایش داده می‌شود.</p></div><button id="refreshSupportMessages" class="secondary" type="button">به‌روزرسانی پیام‌ها</button></div>
- <div id="supportMessagesStatus" class="status" role="status"></div>
- <div id="supportMessagesList" style="display:grid;gap:12px;margin-top:12px"></div>
-</div>
 <div class="panel admin-section" id="registrationsPanel"><div class="section-kicker">مدیریت شرکت‌کنندگان</div><div class="row"><div><h2>مدیریت پیش‌ثبت‌نام‌ها</h2><p class="muted">اطلاعات فقط پس از احراز هویت و تأیید دسترسی مدیر از پایگاه داده خوانده می‌شود.</p></div><div><label for="filter">فیلتر وضعیت</label><select id="filter"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div><div><button id="refresh" class="secondary">به‌روزرسانی فهرست</button></div></div>
 <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل درخواست‌ها</span></div><div class="stat"><b id="pendingCount">۰</b><span>در انتظار بررسی</span></div><div class="stat"><b id="approvedCount">۰</b><span>تأییدشده</span></div></div>
 <div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>پایه</th><th>مدرسه</th><th>تماس ولی</th><th>سابقه</th><th>تاریخ ثبت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">موردی برای نمایش وجود ندارد.</div></div><div id="dashboardStatus" class="status" role="status"></div>
@@ -247,7 +240,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
    if(!session){showLogin();return;}
    const {data:admin,error}=await client.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
    if(error||!admin){await client.auth.signOut();showLogin();$('loginStatus').textContent='این حساب در فهرست مدیران مجاز نیست.';return;}
-   showDashboard();await Promise.all([loadRows(),loadRegistrationRecords(),loadPayments(),loadPaymentCodes(),loadGalleryAdmin(),loadServantsAdmin(),loadSupportMessages()]);
+   showDashboard();await Promise.all([loadRows(),loadRegistrationRecords(),loadPayments(),loadPaymentCodes(),loadGalleryAdmin(),loadServantsAdmin()]);
  }
  $('loginForm').addEventListener('submit',async e=>{
    e.preventDefault();$('loginStatus').textContent='در حال بررسی...';
@@ -258,29 +251,7 @@ td select{min-width:125px;min-height:38px;padding:6px 9px}
  $('logout').addEventListener('click',async()=>{await client.auth.signOut();showLogin();});
 
 
- async function loadSupportMessages(){
-  const box=$('supportMessagesList');if(!box)return;box.replaceChildren();$('supportMessagesStatus').textContent='در حال دریافت پیام‌ها...';
-  const {data,error}=await client.from('support_messages').select('id,sender_name,contact,message,reply,status,created_at,replied_at').order('created_at',{ascending:false}).limit(200);
-  if(error){$('supportMessagesStatus').textContent='دریافت پیام‌ها ناموفق بود. فایل supabase-support-messages-migration.sql را در Supabase اجرا کنید. ('+error.message+')';return;}
-  if(!data?.length){box.textContent='هنوز پیامی دریافت نشده است.';$('supportMessagesStatus').textContent='تعداد پیام‌ها: ۰';return;}
-  for(const item of data){
-   const card=document.createElement('article');card.style.cssText='border:1px solid #dfebe2;border-radius:14px;padding:13px;background:#fbfefb';
-   const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap';
-   const who=document.createElement('b');who.textContent=item.sender_name+(item.contact?' · '+item.contact:'');
-   const when=document.createElement('small');when.className='muted';when.textContent=new Date(item.created_at).toLocaleString('fa-IR');
-   head.append(who,when);
-   const msg=document.createElement('p');msg.style.cssText='white-space:pre-wrap;margin:10px 0';msg.textContent=item.message;
-   const label=document.createElement('label');label.textContent='پاسخ شما';
-   const reply=document.createElement('textarea');reply.rows=3;reply.maxLength=2000;reply.placeholder='پاسخ را اینجا بنویسید...';reply.value=item.reply||'';
-   const actions=document.createElement('div');actions.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap';
-   const save=document.createElement('button');save.type='button';save.textContent=item.reply?'ذخیره ویرایش پاسخ':'ارسال پاسخ';
-   const state=document.createElement('small');state.className='muted';state.textContent=item.reply?'پاسخ داده شده':'در انتظار پاسخ';
-   save.addEventListener('click',async()=>{const value=reply.value.trim();if(value.length<2){state.textContent='متن پاسخ را وارد کنید.';return;}save.disabled=true;const {error:updateError}=await client.from('support_messages').update({reply:value,status:'replied',replied_at:new Date().toISOString()}).eq('id',item.id);save.disabled=false;if(updateError){state.textContent='ذخیره پاسخ ناموفق بود: '+updateError.message;return;}item.reply=value;state.textContent='پاسخ ذخیره شد؛ برای بازدیدکننده نمایش داده می‌شود.';});
-   actions.append(save,state);card.append(head,msg,label,reply,actions);box.appendChild(card);
-  }
-  $('supportMessagesStatus').textContent='تعداد پیام‌های دریافتی: '+new Intl.NumberFormat('fa-IR').format(data.length);
- }
- $('refreshSupportMessages')?.addEventListener('click',loadSupportMessages);
+
 
  async function loadRegistrationRecords(){
   const box=$('registrationRecordsList');if(!box)return;box.replaceChildren();$('registrationRecordsStatus').textContent='در حال دریافت پرونده‌ها...';
