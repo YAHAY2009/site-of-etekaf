@@ -1541,6 +1541,85 @@ document.getElementById('paymentLookupForm').addEventListener('submit',async e=>
 })();
 </script>
 
+
+<style id="site-support-widget-styles">
+#siteSupportLauncher{position:fixed;right:18px;bottom:18px;z-index:9998;border:0;border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#f0d99b,#d1a947);color:#183e35;font:800 14px 'Vazirmatn',Tahoma,sans-serif;box-shadow:0 10px 30px #032f2b40;cursor:pointer;display:flex;align-items:center;gap:8px}
+#siteSupportLauncher span{font-size:19px}
+#siteSupportPanel{position:fixed;right:18px;bottom:82px;z-index:9999;width:min(365px,calc(100vw - 28px));max-height:min(570px,calc(100vh - 110px));overflow:auto;background:#fffefa;border:1px solid #e8e1cf;border-radius:20px;box-shadow:0 20px 60px #032f2b35;padding:16px;display:none;color:#193b35;font-family:'Vazirmatn',Tahoma,sans-serif}
+#siteSupportPanel.open{display:block;animation:supportPop .2s ease-out}
+@keyframes supportPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#siteSupportPanel .support-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#siteSupportPanel h3{margin:0;color:#043c37;font-size:17px}
+#siteSupportClose{border:0;background:#edf3e9;color:#07594f;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer}
+#siteSupportPanel p{font-size:12px;color:#657b74;margin:3px 0 12px}
+#siteSupportPanel label{display:block;font-size:12px;font-weight:800;margin:9px 0 4px;color:#31584e}
+#siteSupportPanel input,#siteSupportPanel textarea{width:100%;border:1px solid #dcded5;border-radius:10px;padding:10px;background:#fff;color:#193b35;font:13px 'Vazirmatn',Tahoma,sans-serif;box-sizing:border-box}
+#siteSupportPanel textarea{min-height:90px;resize:vertical}
+#siteSupportSend{width:100%;margin-top:11px;border:0;border-radius:10px;padding:11px;background:linear-gradient(120deg,#07594f,#0c7566);color:#fff;font:800 13px 'Vazirmatn',Tahoma,sans-serif;cursor:pointer}
+#siteSupportSend:disabled{opacity:.55;cursor:wait}
+#siteSupportStatus{font-size:12px;line-height:1.8;color:#07594f;white-space:pre-wrap;margin-top:8px}
+#siteSupportReplies{border-top:1px dashed #e2ddcf;margin-top:12px;padding-top:10px;font-size:12px;line-height:1.9}
+#siteSupportReplies .support-reply{background:#edf5ee;border-radius:10px;padding:9px;margin-top:7px;white-space:pre-wrap}
+@media(max-width:480px){#siteSupportLauncher{right:12px;bottom:12px;padding:11px 15px;font-size:13px}#siteSupportPanel{right:10px;bottom:70px;width:calc(100vw - 20px)}}
+</style>
+<button id="siteSupportLauncher" type="button" aria-expanded="false" aria-controls="siteSupportPanel"><span>💬</span> پشتیبانی سایت</button>
+<section id="siteSupportPanel" dir="rtl" aria-label="پشتیبانی سایت">
+ <div class="support-head"><h3>پشتیبانی سایت</h3><button id="siteSupportClose" type="button" aria-label="بستن">×</button></div>
+ <p>پیامت را بنویس؛ پاسخ پشتیبانی در همین بخش نمایش داده می‌شود.</p>
+ <form id="siteSupportForm">
+  <label for="siteSupportName">نام شما</label><input id="siteSupportName" maxlength="70" required autocomplete="name" placeholder="نام و نام خانوادگی">
+  <label for="siteSupportContact">شماره تماس یا راه ارتباطی (اختیاری)</label><input id="siteSupportContact" maxlength="80" placeholder="مثلاً شماره همراه">
+  <label for="siteSupportMessage">متن پیام</label><textarea id="siteSupportMessage" maxlength="2000" required placeholder="پیام خود را بنویسید..."></textarea>
+  <button id="siteSupportSend" type="submit">ارسال پیام</button>
+ </form>
+ <div id="siteSupportStatus" role="status" aria-live="polite"></div>
+ <div id="siteSupportReplies"></div>
+</section>
+<script id="site-support-widget-script">
+(()=> {
+ const $=id=>document.getElementById(id), KEY='etekaf_support_access_code_v1';
+ const launcher=$('siteSupportLauncher'),panel=$('siteSupportPanel'),form=$('siteSupportForm'),status=$('siteSupportStatus'),replies=$('siteSupportReplies');
+ const ready=()=>window.supabase&&window.ETEKAF_SUPABASE_URL&&window.ETEKAF_SUPABASE_ANON_KEY&&!String(window.ETEKAF_SUPABASE_URL).includes('YOUR_');
+ const db=()=>window.supabase.createClient(window.ETEKAF_SUPABASE_URL,window.ETEKAF_SUPABASE_ANON_KEY);
+ let polling=false;
+ function open(){panel.classList.add('open');launcher.setAttribute('aria-expanded','true');if(!polling){polling=true;loadReplies();}}
+ function close(){panel.classList.remove('open');launcher.setAttribute('aria-expanded','false');}
+ launcher.addEventListener('click',()=>panel.classList.contains('open')?close():open());
+ $('siteSupportClose').addEventListener('click',close);
+ async function loadReplies(){
+  let code='';try{code=localStorage.getItem(KEY)||''}catch(_){}
+  if(!code||!ready())return;
+  try{
+   const {data,error}=await db().rpc('get_support_replies',{p_access_code:code});
+   if(error)throw error;
+   if(!data?.length)return;
+   const item=data[0];replies.replaceChildren();
+   const sent=document.createElement('div');sent.textContent='پیام شما: '+item.message;replies.appendChild(sent);
+   if(item.reply){const answer=document.createElement('div');answer.className='support-reply';answer.textContent='پاسخ پشتیبانی: '+item.reply;replies.appendChild(answer);}
+   else{const wait=document.createElement('div');wait.className='support-reply';wait.textContent='پیام شما دریافت شد؛ پاسخ پس از بررسی اینجا نمایش داده می‌شود.';replies.appendChild(wait);}
+  }catch(e){console.warn('Support reply check failed:',e);}
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!ready()){status.textContent='اتصال پایگاه داده آماده نیست؛ لطفاً بعداً دوباره تلاش کنید.';return;}
+  const name=$('siteSupportName').value.trim(),contact=$('siteSupportContact').value.trim(),message=$('siteSupportMessage').value.trim(),button=$('siteSupportSend');
+  if(name.length<2||message.length<3){status.textContent='نام و متن پیام را کامل وارد کنید.';return;}
+  button.disabled=true;status.textContent='در حال ارسال پیام...';
+  try{
+   const {data,error}=await db().rpc('create_support_message',{p_name:name,p_contact:contact||null,p_message:message});
+   if(error)throw error;
+   if(!data)throw new Error('کد پیگیری دریافت نشد.');
+   localStorage.setItem(KEY,data);
+   form.reset();status.textContent='پیام با موفقیت ارسال شد. این دستگاه را برای دریافت پاسخ نگه دارید.';
+   await loadReplies();
+  }catch(err){console.error('Support message failed:',err);status.textContent='ارسال پیام انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.';}
+  finally{button.disabled=false;}
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&panel.classList.contains('open'))loadReplies()});
+ setInterval(()=>{if(panel.classList.contains('open'))loadReplies()},20000);
+})();
+</script>
+
 </body></html>
 <style>#publicGallery{overflow-anchor:none!important;scroll-behavior:auto!important}
 
