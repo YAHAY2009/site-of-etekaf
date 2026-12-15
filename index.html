@@ -533,15 +533,16 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
  .hero-inner{direction:rtl!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
  .hero-inner>.hero-visual{
   grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;
   width:clamp(120px,34vw,158px)!important;
-  margin:-34px auto 18px!important;
+  margin:-34px auto 18px 0!important;
  }
  .hero-visual .hero-image-frame{height:clamp(132px,39vw,174px)!important}
  .hero-visual .hero-image-caption{font-size:clamp(11px,3vw,13px)!important;margin-top:8px!important}
  .hero-inner>:not(.hero-visual){grid-column:1!important}
 }
 @media(max-width:390px){
- .hero-inner>.hero-visual{width:118px!important;margin-top:-28px!important}
+ .hero-inner>.hero-visual{width:118px!important;justify-self:start!important;margin:-28px auto 18px 0!important}
  .hero-visual .hero-image-frame{height:136px!important}
 }
 </style>
